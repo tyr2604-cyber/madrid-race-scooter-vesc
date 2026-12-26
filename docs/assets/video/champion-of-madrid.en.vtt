@@ -1,183 +1,159 @@
 WEBVTT
 
 1
-00:00:03.750 --> 00:00:04.888
+00:00:03.100 --> 00:00:04.145
 Hi, I'm Astra.
 
 2
-00:00:05.208 --> 00:00:10.072
-Today I want to show you how an ordinary electric scooter became a race
-machine in Madrid.
+00:00:04.485 --> 00:00:08.560
+This is the story of how a city e-scooter became a race machine in Madrid.
 
 3
-00:00:10.392 --> 00:00:13.968
-And why, in the end, it was the software that made the difference.
+00:00:08.900 --> 00:00:12.186
+And why, in the end, the software made the difference.
 
 4
-00:00:15.268 --> 00:00:19.425
-In Spain, electric scooters are everywhere, and so are real speed races.
+00:00:13.286 --> 00:00:18.057
+In Spain, e-scooter speed racing is real racing, and a friend of mine wanted
+in.
 
 5
-00:00:19.745 --> 00:00:22.531
-A friend of mine wanted to compete more than anything.
+00:00:18.397 --> 00:00:25.061
+His scooter was a stock sixty-volt machine, built for the city, with a
+sixteen-cell battery and a factory controller.
 
 6
-00:00:22.851 --> 00:00:23.501
-The problem?
+00:00:25.401 --> 00:00:30.951
+The goal was clear: maximum launch, stable power, and a battery that lasts
+the whole race.
 
 7
-00:00:23.821 --> 00:00:27.919
-A stock scooter is built for the city, not for full power on a race track.
+00:00:32.051 --> 00:00:37.914
+Stock controllers have thin power traces, so first we reinforced them by
+hand with solid bus bars.
 
 8
-00:00:28.239 --> 00:00:33.592
-So the goal was clear: maximum launch, stable power, and a battery that
-survives the whole race.
+00:00:38.254 --> 00:00:44.373
+It helped, but under race current even a reinforced board burned, and a
+factory controller can't be reprogrammed.
 
 9
-00:00:34.892 --> 00:00:36.738
-We started by taking everything apart.
+00:00:44.713 --> 00:00:49.325
+So the race build got a new heart: a VESC-based MKS seventy-five two
+hundred,
 
 10
-00:00:37.058 --> 00:00:40.007
-Under race loads, the stock electronics simply give up.
+00:00:49.325 --> 00:00:54.117
+rated for eighty-four volts and two hundred amps continuous, with open
+firmware.
 
 11
-00:00:40.327 --> 00:00:43.775
-Wires get hot, voltage sags, and power stages burn.
+00:00:55.217 --> 00:00:56.354
+Current needs copper.
 
 12
-00:00:44.095 --> 00:00:47.832
-This board shows exactly what happens when current has nowhere to go.
+00:00:56.694 --> 00:01:02.705
+The wiring was redone with thick, high-strand silicone cable and
+high-current XT90 connectors.
 
 13
-00:00:49.132 --> 00:00:50.467
-So step one was copper.
+00:01:03.045 --> 00:01:07.666
+Less resistance means less heat, less voltage sag, and more power at the
+wheel.
 
 14
-00:00:50.787 --> 00:00:57.030
-The original wiring was replaced with thicker, high quality silicone cable and
-solid high current connectors.
+00:01:08.766 --> 00:01:09.567
+Then the battery.
 
 15
-00:00:57.350 --> 00:01:03.526
-Lower resistance means less heat, less voltage drop, and more of the
-battery's energy actually reaching the motor.
+00:01:09.907 --> 00:01:14.504
+The cells were sorted, laid out, and spot-welded with nickel strip, cell by cell.
 
 16
-00:01:04.826 --> 00:01:12.245
-On the controller, the thin copper traces of the power stage were reinforced
-with solid bus bars, soldered by hand along every phase.
+00:01:14.844 --> 00:01:21.369
+A weld takes milliseconds, so the cells never overheat, and every joint stays
+strong and low-resistance.
 
 17
-00:01:12.565 --> 00:01:17.105
-U, V and W can now carry far more current without turning into a fuse.
+00:01:22.469 --> 00:01:26.509
+I read the schematics to connect the battery management system to the
+controller.
 
 18
-00:01:18.405 --> 00:01:20.471
-Then came the heart of it: the battery.
+00:01:26.849 --> 00:01:29.740
+Now both sides share one live picture of the pack.
 
 19
-00:01:20.791 --> 00:01:25.348
-The cells were sorted and laid out in a holder, then spot welded together with
-nickel strip.
-
-20
-00:01:25.668 --> 00:01:32.565
-Welding instead of soldering keeps heat away from the cells and gives a
-strong, low resistance connection, cell after cell.
-
-21
-00:01:33.865 --> 00:01:35.722
-A battery like this needs a brain.
-
-22
-00:01:36.042 --> 00:01:41.881
-By reading the schematics, the battery management system was wired into
-the pack and connected to the controller,
-
-23
-00:01:41.881 --> 00:01:43.844
-so both sides speak the same language.
-
-24
-00:01:44.164 --> 00:01:46.149
-Then everything was packed into the deck.
-
-25
-00:01:47.449 --> 00:01:48.518
+00:01:30.840 --> 00:01:31.955
 Now the software.
 
+20
+00:01:32.295 --> 00:01:37.310
+I wrote custom firmware logic for the VESC, in LispBM, running on the
+controller itself.
+
+21
+00:01:37.650 --> 00:01:42.074
+At launch, it ramps the motor current instead of stepping it, and it watches
+the wheel.
+
+22
+00:01:42.414 --> 00:01:49.217
+If the wheel accelerates faster than the current can explain, that's slip, so it
+backs off for a moment and ramps up again.
+
+23
+00:01:49.557 --> 00:01:54.259
+No wheelspin, no wasted energy. All the power goes into acceleration.
+
+24
+00:01:55.359 --> 00:01:57.693
+The battery side got custom firmware too.
+
+25
+00:01:58.033 --> 00:02:04.291
+It streams live data from the pilot's pack: voltage, cell voltages, current,
+temperature and charge.
+
 26
-00:01:48.838 --> 00:01:51.752
-I developed a custom firmware for the VESC motor controller.
+00:02:04.631 --> 00:02:10.981
+If the cells get too hot, power is reduced step by step, never cut, so the pilot
+still reaches the finish.
 
 27
-00:01:52.072 --> 00:01:57.807
-Its launch logic shapes the current at the start: as much torque as the tyre
-can hold, and not a bit more.
+00:02:11.321 --> 00:02:13.827
+And the team can lower the limit remotely from the pit.
 
 28
-00:01:58.127 --> 00:02:00.344
-No wheelspin, no wasted energy.
+00:02:14.927 --> 00:02:15.694
+Then we measured.
 
 29
-00:02:00.664 --> 00:02:02.894
-All the power goes into acceleration.
+00:02:16.034 --> 00:02:20.097
+Zero to sixty kilometres per hour: two point five two seconds.
 
 30
-00:02:04.194 --> 00:02:07.282
-The battery management system got its own custom firmware too.
+00:02:20.437 --> 00:02:24.648
+Zero to one hundred: under five point three seven seconds. On a scooter.
 
 31
-00:02:07.602 --> 00:02:12.687
-It streams live data from the pilot's battery, so the team can see what is
-happening during the race.
-
-32
-00:02:13.007 --> 00:02:18.615
-And if the temperature climbs too high, the power can be limited, so the pilot
-still makes it to the finish line.
-
-33
-00:02:19.915 --> 00:02:20.655
-And the result?
-
-34
-00:02:20.975 --> 00:02:24.679
-Zero to sixty kilometres per hour in two point five two seconds.
-
-35
-00:02:24.999 --> 00:02:28.226
-Zero to one hundred in under five point three seven seconds.
-
-36
-00:02:28.546 --> 00:02:29.277
-On a scooter.
-
-37
-00:02:30.577 --> 00:02:32.017
+00:02:25.748 --> 00:02:27.246
 The scooter raced in Madrid.
 
-38
-00:02:32.337 --> 00:02:37.097
-After that, companies started reaching out to me to develop software for
-their own projects.
+32
+00:02:27.586 --> 00:02:31.104
+Companies started asking me to build software for their own projects.
 
-39
-00:02:37.417 --> 00:02:44.302
-And the best part: my friend was taken into a Madrid racing team, and today
-he competes on electric unicycles and scooters.
+33
+00:02:31.444 --> 00:02:37.063
+And my friend was signed by a Madrid racing team. Today he races electric
+unicycles and scooters.
 
-40
-00:02:45.602 --> 00:02:48.086
+34
+00:02:38.163 --> 00:02:40.717
 Hardware, firmware, real results.
 
-41
-00:02:48.406 --> 00:02:51.007
-Every step is documented in this repository.
-
-42
-00:02:51.327 --> 00:02:52.276
-Thanks for watching.
+35
+00:02:41.057 --> 00:02:44.714
+Every step is documented in this repository. Thanks for watching.
 

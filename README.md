@@ -6,9 +6,9 @@
 
 # Champion of Madrid
 
-### A street e-scooter rebuilt into a race machine — from the copper up to the firmware
+### A stock e-scooter rebuilt into a race machine — from the copper up to the firmware
 
-**Custom VESC firmware · BMS telemetry with thermal power limiting · Spot-welded race battery · High-current rewiring**
+**VESC-based controller · Custom LispBM launch control · BMS telemetry with thermal power limiting · Spot-welded battery · High-current rewiring**
 
 [![0–60 km/h](https://img.shields.io/badge/0%E2%80%9360_km%2Fh-2.52_s-ff8a00?style=for-the-badge)](#-results)
 [![0–100 km/h](https://img.shields.io/badge/0%E2%80%93100_km%2Fh-%3C5.37_s-ff8a00?style=for-the-badge)](#-results)
@@ -19,9 +19,9 @@
 ![Python](https://img.shields.io/badge/tools-Python_3.10%2B-3776ab)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
-[**▶ Watch the 3-minute film**](docs/assets/video/champion-of-madrid.mp4) · [**🌐 Interactive project page**](https://tyr2604-cyber.github.io/madrid-race-scooter-vesc/) · [**📓 Engineering log**](docs/en/engineering-log.md)
+[**🌐 Interactive project page**](https://tyr2604-cyber.github.io/madrid-race-scooter-vesc/) · [**▶ 3-minute film**](docs/assets/video/champion-of-madrid.mp4) · [**📓 Engineering log**](docs/en/engineering-log.md)
 
-<img src="docs/assets/img/poster.jpg" width="860" alt="Frame from the project film: the race scooter on the left, Astra narrating on the right" />
+<img src="docs/assets/img/poster.jpg" width="860" alt="Frame from the project film: the VESC controller on the left, Astra narrating on the right" />
 
 </div>
 
@@ -29,43 +29,34 @@
 
 ## TL;DR
 
-A friend wanted to race in Madrid's electric-scooter speed series. A stock scooter is built for the city: under race loads its wiring heats up, the voltage sags and the controller's power stage burns. I rebuilt the electrical system end to end and wrote the software that controls it:
+A friend wanted to race in Madrid's e-scooter speed scene. His scooter was a stock **60 V** machine built for the city: a **16S6P** pack and a factory controller. Under race current the wiring heats up, the voltage sags and the controller burns. I rebuilt the electrical system end to end and wrote the software that controls it:
 
 | Layer | What I did | Why it mattered |
 |---|---|---|
-| **Copper** | Replaced the wiring with thicker high-strand silicone cable and high-current connectors | Less resistance → less heat and voltage drop, more energy reaches the motor |
-| **Power stage** | Reinforced the controller's phase traces with hand-soldered bus bars | Phases U/V/W carry race current without acting like a fuse |
+| **Stock limits** | Reinforced factory controller traces with hand-soldered bus bars — they still burned | Proved the factory controller had to go: no headroom, no reprogramming |
+| **Controller** | Swapped in a **VESC-based MKS ESC 75200** (84 V / 20S, 200 A continuous, 300 A peak) | Open firmware I can program, real current capability |
+| **Copper** | Thick high-strand silicone cable, XT90 high-current connectors | Less resistance → less heat and sag, more power at the wheel |
 | **Battery** | Sorted cells and **spot-welded** a custom pack with nickel strip | Strong, low-resistance joints without heat-damaging the cells |
-| **Integration** | Read the schematics and wired the **BMS ↔ controller** link | Both sides share state; the pack is protected and observable |
-| **Firmware (VESC)** | **Custom launch logic**: current shaped to the grip limit, no wheelspin | All power goes into acceleration |
-| **Firmware (BMS)** | **Live battery telemetry** + **remote thermal power limit** | The team sees the pack in real time; the pilot reaches the finish |
+| **Integration** | Read the schematics, connected **BMS ↔ controller over CAN** | Both sides share one live picture of the pack |
+| **Firmware (VESC)** | **Launch control** in LispBM: current ramp, slip detection, recovery | No wheelspin — all power goes into acceleration |
+| **Firmware (BMS side)** | **Live telemetry** + **thermal derating** + **remote power cap**, fail-safe | The team sees the pack in real time; the pilot reaches the finish |
 
-**Result:** 0–60 km/h in **2.52 s**, 0–100 km/h in **under 5.37 s**. The scooter raced in Madrid, companies started asking me to build software for their projects, and the pilot was signed by a Madrid racing team — he now races electric unicycles and scooters.
+**Result:** 0–60 km/h in **2.52 s**, 0–100 km/h in **under 5.37 s**. The scooter raced in Madrid, companies started asking me to build software for their projects, and the pilot was signed by a Madrid racing team — he now races electric unicycles and e-scooters.
 
 ---
 
 ## Contents
 
-1. [The challenge](#-the-challenge)
-2. [System architecture](#-system-architecture)
-3. [The build, step by step](#-the-build-step-by-step)
-4. [Firmware](#-firmware)
-5. [Results](#-results)
-6. [Impact](#-impact)
-7. [The film](#-the-film)
-8. [Repository structure](#-repository-structure)
-9. [Skills demonstrated](#-skills-demonstrated)
+1. [System architecture](#-system-architecture)
+2. [The build, step by step](#-the-build-step-by-step)
+3. [Firmware](#-firmware)
+4. [Results](#-results)
+5. [Impact](#-impact)
+6. [The film](#-the-film)
+7. [Repository structure](#-repository-structure)
+8. [Skills demonstrated](#-skills-demonstrated)
 
 ---
-
-## 🎯 The challenge
-
-Electric scooters are everywhere in Spain — and so are real speed races. The pilot's requirements were simple to say and hard to build:
-
-- **Maximum launch** off the line, without losing time to wheelspin
-- **Stable power** for the entire race, not just the first straight
-- **A battery that survives** race current and heat, and that the team can watch live
-- **A safety net:** if the pack overheats, reduce power instead of retiring the scooter
 
 ## 🧩 System architecture
 
@@ -73,88 +64,88 @@ Electric scooters are everywhere in Spain — and so are real speed races. The p
 flowchart LR
     subgraph Pack["Race battery (spot-welded)"]
         CELLS["Li-ion cells<br/>nickel-strip groups"]
-        BMS["BMS<br/>custom firmware"]
+        BMS["BMS"]
         CELLS -- "cell voltages<br/>temperatures" --> BMS
     end
     subgraph Drive["Drivetrain"]
-        VESC["VESC controller<br/>custom firmware"]
+        VESC["MKS ESC 75200 (VESC)<br/>launch_control.lisp<br/>bms_guard.lisp"]
         MOTOR["Hub motor"]
-        VESC -- "U / V / W<br/>reinforced phases" --> MOTOR
+        VESC -- "U / V / W" --> MOTOR
     end
     THROTTLE["Throttle / brake"] --> VESC
-    Pack -- "main current<br/>silicone wire + XT90" --> VESC
-    BMS <-- "UART / CAN<br/>telemetry + power-limit" --> VESC
-    VESC -- "live telemetry" --> TEAM["Team / pit<br/>phone app"]
-    TEAM -. "power-limit command" .-> VESC
+    Pack -- "main current<br/>silicone cable + XT90" --> VESC
+    BMS -- "CAN: voltages, temps, SoC" --> VESC
+    VESC -- "telemetry 10 Hz" --> TEAM["Team / pit<br/>phone app"]
+    TEAM -. "remote power cap" .-> VESC
 ```
 
-The key design decision: **the BMS and the motor controller talk to each other.** The BMS knows the cell temperatures and voltages; the controller knows the current. Combining both lets the firmware react *before* the pack is damaged — by scaling the current limit instead of cutting power.
+The key design decision: **the BMS and the motor controller talk to each other.** The BMS knows cell temperatures and voltages; the controller knows current and speed. Combining both lets the firmware react *before* the pack is damaged — by scaling the current limit instead of cutting power.
 
 ## 🔧 The build, step by step
 
-> Full details, decisions and lessons learned: **[Engineering log →](docs/en/engineering-log.md)**
+> Every decision and lesson in detail: **[Engineering log →](docs/en/engineering-log.md)**
 
-### 1 · Teardown — where the stock electronics fail
+### 1 · Stock limits — why the factory controller had to go
 
-<img src="docs/assets/photos/04-stock-controller-burnt.jpg" width="32%" alt="Stock controller board with burnt power stage" /> <img src="docs/assets/photos/03-controller-kit.jpg" width="32%" alt="Stock controller and cockpit kit laid out" /> <img src="docs/assets/photos/01-race-scooter-workshop.jpg" width="32%" alt="The race scooter in the workshop" />
+<img src="docs/assets/photos/05-reinforced-power-stage.jpg" width="32%" alt="Factory controller power stage reinforced with hand-soldered bus bars" /> <img src="docs/assets/photos/06-reinforced-phases.jpg" width="32%" alt="Phases U, V, W reinforced" /> <img src="docs/assets/photos/04-stock-controller-burnt.jpg" width="32%" alt="Reinforced factory controller that burned under race current" />
 
-Everything came apart first. The stock power stage showed the classic failure mode: thin traces and joints overheating until they burn. That defined the plan — **fix the current path first, then the software.**
+Factory controllers have thin power traces. I reinforced them by hand with solid bus bars along every phase — it helped, but under race current even a reinforced board burned, and a factory controller cannot be reprogrammed. That decided it: **new controller, then new software.**
 
-### 2 · Rewiring for current
+### 2 · A VESC heart
 
-<img src="docs/assets/photos/07-silicone-wire.jpg" width="32%" alt="Bundle of high-strand silicone wire" /> <img src="docs/assets/photos/08-xt90-phase-wiring.jpg" width="32%" alt="XT90 main connector and new phase wiring" />
+<img src="docs/assets/photos/08-vesc-mks-75200.jpg" width="49%" alt="MKS ESC 75200, a VESC-based motor controller" /> <img src="docs/assets/photos/03-stock-pack-16s.jpg" width="24%" alt="Stock 16S6P 60 V 24 Ah battery pack" />
 
-Thicker, high-strand silicone cable and high-current connectors replaced the original wiring. Resistive loss grows with the **square** of the current (P = I²·R), so at race currents every milliohm turns into heat and voltage drop.
+The race build got a **Makerbase MKS ESC 75200** — a VESC-based controller rated for 84 V (20S), 200 A continuous and 300 A peak, with an STM32F405 running open VESC firmware. That gave current headroom over the stock 16S system *and* a platform for my own control logic (LispBM scripts run on the controller itself).
 
-### 3 · Reinforcing the power stage
+### 3 · New copper
 
-<img src="docs/assets/photos/06-controller-reinforced-traces.jpg" width="49%" alt="Controller board with U, V, W phase traces reinforced by soldered bus bars" /> <img src="docs/assets/photos/05-controller-power-stage.jpg" width="49%" alt="Close-up of the reinforced power stage" />
+<img src="docs/assets/photos/09-silicone-wire.jpg" width="32%" alt="High-strand silicone cable" /> <img src="docs/assets/photos/10-xt90-wiring.jpg" width="32%" alt="XT90 main connector and new wiring" />
 
-The PCB copper of the phase outputs (U / V / W) and the supply rail was built up with solid bus bars soldered along each trace, so the board carries race current instead of behaving like a fuse.
+Thick high-strand silicone cable and XT90 high-current connectors replaced the original wiring. Resistive loss grows with the **square** of the current (P = I²·R) — at race currents every milliohm becomes heat and voltage sag.
 
-### 4 · Building the battery
+### 4 · A battery built by hand
 
-<img src="docs/assets/photos/09-cell-ncr18650.jpg" width="24%" alt="Li-ion cell used in the pack" /> <img src="docs/assets/photos/10-cell-layout-spot-welder.jpg" width="24%" alt="Cells laid out next to the spot welder" /> <img src="docs/assets/photos/11-nickel-strip.jpg" width="24%" alt="Roll of nickel strip" /> <img src="docs/assets/photos/12-welded-pack.jpg" width="24%" alt="Spot-welded cell groups in holders" />
+<img src="docs/assets/photos/11-cell.jpg" width="24%" alt="Li-ion cell" /> <img src="docs/assets/photos/12-cells-spot-welder.jpg" width="24%" alt="Cells laid out next to the spot welder" /> <img src="docs/assets/photos/13-nickel-strip.jpg" width="24%" alt="Nickel strip" /> <img src="docs/assets/photos/14-welded-pack.jpg" width="24%" alt="Spot-welded parallel groups" />
 
-Cells were sorted, laid out in holders and **spot-welded** with nickel strip. Spot welding puts energy into the joint for milliseconds, so the cell never heats up the way it would under a soldering iron — and the joints are mechanically strong and low-resistance.
+Cells were sorted, laid out and **spot-welded** with nickel strip. A weld delivers its energy in milliseconds, so the cells never heat up the way they would under a soldering iron, and the joints stay strong and low-resistance.
 
-### 5 · Schematics, BMS and integration
+### 5 · Schematics & BMS
 
-<img src="docs/assets/photos/13-bms-pack-wiring.jpg" width="32%" alt="BMS balance and sense wiring on the pack" /> <img src="docs/assets/photos/14-finished-pack.jpg" width="32%" alt="Finished and insulated race battery" /> <img src="docs/assets/photos/15-deck-integration.jpg" width="32%" alt="Controller and battery integrated into the scooter deck" />
+<img src="docs/assets/photos/07-controller-signal-pads.jpg" width="40%" alt="Signal wires soldered to controller pads" />
 
-Working from the wiring diagrams, the BMS was wired into the pack (balance leads, sense lines, temperature sensors) and connected to the controller's data port, so battery and controller share one picture of the system. Then everything was packed into the deck.
+Working from the schematics, I connected the battery management system to the controller, so battery and controller share one picture of the system — the basis for the firmware below.
 
 ## 💻 Firmware
 
-> Code & parameter guide: **[`firmware/`](firmware/)**
+> Code, tuning guide and telemetry format: **[`firmware/`](firmware/)**
 
-### Custom VESC firmware — launch control
+Two LispBM modules run on the VESC. Each starts its own thread, and [`race.lisp`](firmware/vesc/race.lisp) combines them into the single program VESC Tool uploads (generated by `scripts/build_firmware.py`, checked in CI).
 
-At launch, a hub motor can produce more torque than the tyre can transfer. The excess becomes **wheelspin**: lost time, heat and tyre wear. The launch logic shapes the motor current during the first metres:
+**[`launch_control.lisp`](firmware/vesc/launch_control.lisp) — no wheelspin at the start**
 
-1. **Ramp** the current along a tuned profile instead of a step.
-2. **Detect slip** by comparing the measured wheel acceleration with what the current *should* produce.
-3. **Back off and recover**: on slip, scale the current down briefly, then ramp back up to the grip limit.
+1. **Ramp** the motor-current limit along a tuned profile instead of a step.
+2. **Detect slip**: compare the (low-pass filtered) wheel acceleration with what the motor current can explain.
+3. **Back off and recover**: on slip, scale the limit down briefly, then ramp back to the grip limit — 200 times a second.
+4. Hand over to normal limits above ~60 km/h. Config writes are rate-limited, so the controller is not flooded with `conf-set` calls.
 
-The result is the maximum torque the tyre can hold — and not a bit more.
+**[`bms_guard.lisp`](firmware/vesc/bms_guard.lisp) — telemetry, thermal guard, fail-safe**
 
-### Custom BMS firmware — live telemetry & thermal guard
-
-- **Telemetry:** pack voltage, min/max cell voltage, current, cell temperature and state of charge are streamed live, so the team sees what happens inside the pilot's battery during the race.
-- **Thermal guard:** above a warning temperature, the controller's current limit is scaled down progressively (derating curve). The pilot keeps moving and reaches the finish instead of the pack shutting off.
-- **Remote limit:** the team can lower the power limit from the pit if the data says so.
+- **Telemetry:** pack voltage, min/max cell voltage, current, max cell temperature, SoC and the applied power scale as a 28-byte frame at 10 Hz.
+- **Thermal guard:** linear derating between `T_warn` and `T_max`, never below a 40 % floor — the pilot always reaches the finish.
+- **Remote cap:** the team can lower the limit from the pit; the cap expires if the link goes quiet.
+- **Fail-safe:** if BMS messages stop (`bms-msg-age`), a conservative fixed limit applies — zeros from a missing BMS are never trusted.
 
 ```text
-current limit
+power limit
 100 % ┤━━━━━━━━━━━━━━━┓
-      │               ┗━━━━┓          derating starts at T_warn
- 60 % ┤                    ┗━━━━┓
-      │                         ┗━━━━ floor (never 0 → reach the finish)
+      │               ┗━━━━┓           derating starts at T_warn
+ 70 % ┤                    ┗━━━━┓
+ 40 % ┤                         ┗━━━━━ floor (never 0 → reach the finish)
       └──────────────┬─────────┬──────▶ cell temperature
                    T_warn    T_max
 ```
 
-`tools/accel_timer.py` measures 0–60 / 0–100 times from a speed log, with unit tests in `tests/`.
+`tools/accel_timer.py` measures 0–60 / 0–100 times from a speed log (crossing times interpolated between samples), with a pytest suite in `tests/`.
 
 ## 📈 Results
 
@@ -162,10 +153,10 @@ current limit
 |---|---|
 | 0 → 60 km/h | **2.52 s** |
 | 0 → 100 km/h | **< 5.37 s** |
-| Launch | Clean start, all power into acceleration (no wheelspin) |
+| Launch | All power into acceleration — no wheelspin |
 | Race | Finished with live battery monitoring and thermal protection |
 
-<img src="docs/assets/photos/02-cockpit-display.jpg" width="32%" alt="Cockpit with display, throttle and voltmeter" /> <img src="docs/assets/photos/17-tyre-service.jpg" width="32%" alt="Tyre service on the race deck marked VESC" /> <img src="docs/assets/photos/16-solder-station.jpg" width="32%" alt="Workbench with soldering station" />
+<img src="docs/assets/photos/02-cockpit.jpg" width="32%" alt="Cockpit with display, thumb throttle and voltmeter" /> <img src="docs/assets/photos/16-track-service.jpg" width="32%" alt="Track-side service on the race deck marked VESC" /> <img src="docs/assets/photos/01-scooter-workshop.jpg" width="32%" alt="The race scooter in the workshop" />
 
 ## 🏁 Impact
 
@@ -175,45 +166,46 @@ current limit
 
 ## 🎬 The film
 
-A 3-minute English film with subtitles, narrated by **Astra** — the robot character from my own animation, turned into an avatar for this project.
+A 2:49 English film with subtitles, narrated by **Astra**, my AI narrator. Every sentence is matched to the picture on screen — photos for the hardware, the real firmware code and animated curves for the software.
 
 - 🎞️ [`champion-of-madrid.mp4`](docs/assets/video/champion-of-madrid.mp4) (1080p, burned-in English subtitles)
-- 💬 Subtitles: [`.srt`](docs/assets/video/champion-of-madrid.en.srt) · [`.vtt`](docs/assets/video/champion-of-madrid.en.vtt)
+- 💬 Subtitles: [`.srt`](docs/assets/video/champion-of-madrid.en.srt) · [`.vtt`](docs/assets/video/champion-of-madrid.en.vtt) · transcript EN/DE on the [project page](https://tyr2604-cyber.github.io/madrid-race-scooter-vesc/#film)
 - 🗒️ [Storyboard with millisecond timecodes](docs/video/storyboard.md)
 
 ## 🗂 Repository structure
 
 ```text
 .
-├── README.md / README.de.md        ← you are here (EN / DE)
-├── docs/                           ← GitHub Pages site (bilingual, EN default)
-│   ├── index.html
-│   ├── en/engineering-log.md       ← full process documentation (EN)
-│   ├── de/engineering-log.md       ← vollständige Dokumentation (DE)
-│   ├── video/storyboard.md         ← timecoded storyboard of the film
-│   └── assets/{photos,video,img,css,js}
+├── README.md / README.de.md          ← you are here (EN / DE)
+├── docs/                             ← GitHub Pages site (bilingual, English default)
+│   ├── index.html                    ← generated by scripts/build_site.py
+│   ├── en/ · de/engineering-log.md   ← full process documentation
+│   ├── video/storyboard.md           ← timecoded storyboard · narration.json (EN/DE)
+│   └── assets/{photos,img,video,css,js,fonts,vendor}
 ├── firmware/
-│   ├── README.md                   ← parameter & tuning guide
+│   ├── README.md                     ← parameters, tuning, telemetry frame
 │   └── vesc/
-│       ├── launch_control.lisp     ← launch / traction logic (LispBM)
-│       └── bms_guard.lisp          ← telemetry + thermal power limit (LispBM)
-├── tools/accel_timer.py            ← 0–60 / 0–100 from speed logs
-├── tests/                          ← pytest suite for the tools
-└── .github/workflows/              ← CI (tests, lint) + Pages deployment
+│       ├── launch_control.lisp       ← launch / traction logic
+│       ├── bms_guard.lisp            ← telemetry, thermal guard, fail-safe
+│       └── race.lisp                 ← both modules as one program (generated)
+├── tools/accel_timer.py              ← 0–60 / 0–100 from speed logs
+├── tests/                            ← pytest suite
+├── scripts/                          ← site + firmware builders, CI checks
+└── .github/workflows/                ← CI + Pages deployment
 ```
 
 ## 🧠 Skills demonstrated
 
-**Embedded & firmware:** VESC / LispBM scripting, motor-current control, traction/slip detection, BMS integration over UART/CAN, telemetry protocols, fail-safe design (derating instead of shutdown)
+**Embedded & firmware:** VESC / LispBM, motor-current control, slip detection with filtering, BMS integration over CAN, telemetry framing, fail-safe design (derating, timeouts, untrusted-data handling)
 **Power electronics:** high-current wiring, PCB power-stage rework, Li-ion pack design, spot welding, reading schematics
 **Engineering practice:** requirements from a real user, iterative track testing, measurable results, documentation in two languages
-**Tooling:** Python data tools with tests, CI on GitHub Actions, GitHub Pages
+**Tooling:** Python with tests, generated-and-verified artifacts, CI on GitHub Actions, GitHub Pages
 
 ---
 
 <div align="center">
 
-**Safety note:** high-current Li-ion packs and modified controllers can cause fire and injury. This repository documents a race build for closed tracks; it is not a guide for road use.
+**Safety note:** high-current Li-ion packs and modified controllers can cause fire and injury. This repository documents a race build for closed tracks; it is not a guide for road use. The firmware files are a documented reference implementation of the approach — every threshold must be tuned on the actual vehicle.
 
 Made with solder, code and a lot of track time · [MIT License](LICENSE)
 

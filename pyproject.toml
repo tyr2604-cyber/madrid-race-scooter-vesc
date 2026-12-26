@@ -14,3 +14,7 @@ target-version = "py310"
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "UP", "B", "RUF"]
+
+[tool.ruff.lint.per-file-ignores]
+# content file: long translated sentences and typographic dashes are intended
+"scripts/site/strings.py" = ["E501", "RUF001"]

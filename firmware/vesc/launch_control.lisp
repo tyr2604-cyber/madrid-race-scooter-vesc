@@ -1,60 +1,81 @@
 ; =============================================================================
 ;  launch_control.lisp — Champion of Madrid
-;  Launch / traction logic for a VESC-based race scooter (LispBM, VESC firmware 6.x / 7.x)
+;  Launch / traction logic for a VESC-based race scooter
+;  Target: MKS ESC 75200 (VESC firmware 6.02+), LispBM
 ;
-;  Idea: at standstill a hub motor can make more torque than the tyre can hold.
-;  Instead of a current step we ramp the motor-current limit and watch for slip.
-;  Slip = wheel accelerates much faster than the current can explain.
-;  On slip -> cut the limit briefly, then ramp back to the grip limit.
+;  At standstill a hub motor can make more torque than the tyre can hold.
+;  Instead of a current step, the motor-current limit is ramped and the
+;  wheel is watched for slip:
+;     slip  = the wheel accelerates much faster than the motor current explains
+;     grip  -> raise the limit along a ramp
+;     slip  -> cut the limit briefly, then ramp back towards the grip limit
+;  Above the exit speed, normal limits are restored.
 ;
-;  This file is the documented reference of the approach used on the scooter.
-;  All thresholds are placeholders that MUST be tuned on the vehicle — values
-;  depend on motor, wheel, tyre, rider weight and surface.
+;  Reference implementation of the approach. Every threshold is a placeholder
+;  that has to be tuned on the vehicle (motor, wheel, tyre, rider, surface).
+;  Closed track only.
 ; =============================================================================
 
 ; ---- tunables ---------------------------------------------------------------
-(def lc-exit-speed      16.7)   ; m/s  (~60 km/h) hand over to normal limits
-(def lc-arm-speed       0.5)    ; m/s  below this we consider "standing start"
-(def lc-ramp-start      0.45)   ; initial current scale at launch (0..1)
-(def lc-ramp-rate       1.6)    ; scale units per second while gripping
-(def lc-slip-ratio      1.35)   ; measured / expected accel above this = slip
-(def lc-slip-cut        0.70)   ; multiply scale by this on slip
-(def lc-min-scale       0.35)   ; never go below this during launch
-(def lc-k-accel         0.020)  ; expected m/s^2 per motor amp (fit from logs)
-(def lc-dt              0.005)  ; loop period, s (200 Hz)
+(def lc-exit-speed   16.7)   ; m/s  (~60 km/h)  hand over to normal limits
+(def lc-arm-speed    0.5)    ; m/s  below this a standing start is armed
+(def lc-ramp-start   0.45)   ; current scale at the first instant (0..1)
+(def lc-ramp-rate    1.6)    ; scale per second while the tyre grips
+(def lc-slip-ratio   1.35)   ; measured / expected acceleration that counts as slip
+(def lc-slip-cut     0.70)   ; scale multiplier on a slip event
+(def lc-min-scale    0.35)   ; never limit below this during launch
+(def lc-k-accel      0.020)  ; expected m/s^2 per motor amp (fit from a clean log)
+(def lc-a-min        0.5)    ; m/s^2 below this the slip test is skipped (noise)
+(def lc-alpha        0.15)   ; low-pass factor for the acceleration estimate
+(def lc-write-step   0.01)   ; only write the config when the scale moves this much
+(def lc-dt           0.005)  ; loop period, s (200 Hz)
 
 ; ---- state ------------------------------------------------------------------
 (def lc-active  0)
-(def lc-scale   1.0)
+(def lc-scale   1.0)    ; scale we want
+(def lc-written 1.0)    ; scale last written to the motor config
 (def lc-v-prev  0.0)
+(def lc-a-filt  0.0)
 
 (defun clamp (x lo hi) (if (< x lo) lo (if (> x hi) hi x)))
 
-(defun set-scale (s)
+; conf-set changes the motor configuration, so it is rate-limited:
+; it is only written when the value really changes (or when forced).
+(defun apply-scale (s force)
   (progn
     (setq lc-scale (clamp s lc-min-scale 1.0))
-    (conf-set 'l-current-max-scale lc-scale)))
+    (if (or force (> (abs (- lc-scale lc-written)) lc-write-step))
+        (progn
+          (conf-set 'l-current-max-scale lc-scale)
+          (setq lc-written lc-scale)))))
 
 (defun lc-step ()
-  (let ((v     (get-speed))                      ; vehicle speed from ERPM, m/s
-        (i-mot (get-current)))                   ; motor current, A
-   (let ((a-meas (/ (- v lc-v-prev) lc-dt))      ; measured acceleration
-         (a-exp  (* lc-k-accel (abs i-mot))))    ; acceleration the current explains
-    (progn
-      ; arm on a standing start
-      (if (and (= lc-active 0) (< v lc-arm-speed))
-          (progn (setq lc-active 1) (set-scale lc-ramp-start)))
-      (if (= lc-active 1)
-          (if (> v lc-exit-speed)
-              ; launch finished -> full limits
-              (progn (setq lc-active 0) (set-scale 1.0))
-              ; launch running -> ramp or recover
-              (if (and (> a-exp 0.5) (> a-meas (* lc-slip-ratio a-exp)))
-                  (set-scale (* lc-scale lc-slip-cut))           ; slip: back off
-                  (set-scale (+ lc-scale (* lc-ramp-rate lc-dt)))))) ; grip: ramp up
-      (setq lc-v-prev v)))))
+  (let ((v     (abs (get-speed)))       ; vehicle speed from ERPM, m/s
+        (i-mot (abs (get-current))))    ; motor current, A
+    (let ((a-raw (/ (- v lc-v-prev) lc-dt)))
+      (progn
+        ; low-pass filter: a raw derivative at 200 Hz is too noisy for a slip test
+        (setq lc-a-filt (+ lc-a-filt (* lc-alpha (- a-raw lc-a-filt))))
+        (let ((a-exp (* lc-k-accel i-mot)))
+          (progn
+            ; arm on a standing start
+            (if (and (= lc-active 0) (< v lc-arm-speed))
+                (progn (setq lc-active 1) (setq lc-a-filt 0.0) (apply-scale lc-ramp-start 1)))
+            (if (= lc-active 1)
+                (if (> v lc-exit-speed)
+                    ; launch finished -> restore full limits
+                    (progn (setq lc-active 0) (apply-scale 1.0 1))
+                    ; launch running -> back off on slip, otherwise ramp up
+                    (if (and (> a-exp lc-a-min) (> lc-a-filt (* lc-slip-ratio a-exp)))
+                        (apply-scale (* lc-scale lc-slip-cut) 0)
+                        (apply-scale (+ lc-scale (* lc-ramp-rate lc-dt)) 0))))))
+        (setq lc-v-prev v)))))
 
-(loopwhile t
-  (progn
-    (lc-step)
-    (sleep lc-dt)))
+; runs in its own thread, so this file can be combined with bms_guard.lisp
+(defun launch-loop ()
+  (loopwhile t
+    (progn
+      (lc-step)
+      (sleep lc-dt))))
+
+(spawn launch-loop)

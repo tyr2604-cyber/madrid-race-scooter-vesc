@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title data-i18n="meta.title">{{meta.title}}</title>
+<meta name="description" data-i18n-attr="content:meta.desc" content="{{meta.desc}}" />
+<link rel="canonical" href="https://tyr2604-cyber.github.io/madrid-race-scooter-vesc/" />
+<link rel="alternate" hreflang="en" href="https://tyr2604-cyber.github.io/madrid-race-scooter-vesc/" />
+<link rel="alternate" hreflang="de" href="https://tyr2604-cyber.github.io/madrid-race-scooter-vesc/?lang=de" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Champion of Madrid — race e-scooter build" />
+<meta property="og:description" content="Custom VESC firmware · BMS telemetry · Race battery. 0–60 km/h in 2.52 s." />
+<meta property="og:image" content="https://tyr2604-cyber.github.io/madrid-race-scooter-vesc/assets/img/poster.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="theme-color" content="#08090c" />
+<link rel="icon" href="assets/img/astra-avatar.png" />
+<link rel="preload" href="assets/fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="assets/img/mks-75200.webp" as="image" />
+<link rel="stylesheet" href="assets/vendor/lenis.css" />
+<link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body class="no-js">
+<script>document.body.classList.replace('no-js','js');</script>
+<a class="skip" href="#main" data-i18n="skip">{{skip}}</a>
+
+<div class="lang" role="group" data-i18n-attr="aria-label:lang.label" aria-label="{{lang.label}}">
+  <button type="button" data-lang="en" aria-pressed="true" title="English"><span class="flag" aria-hidden="true">🇬🇧</span><span>EN</span></button>
+  <button type="button" data-lang="de" aria-pressed="false" title="Deutsch"><span class="flag" aria-hidden="true">🇩🇪</span><span>DE</span></button>
+</div>
+
+<header class="nav">
+  <a class="brand" href="#top"><img src="assets/img/astra-avatar.png" alt="" width="34" height="34" /><span><b>CHAMPION</b> OF MADRID</span></a>
+  <nav aria-label="Sections">
+    <a href="#story" data-i18n="nav.story">{{nav.story}}</a>
+    <a href="#numbers" data-i18n="nav.results">{{nav.results}}</a>
+    <a href="#build" data-i18n="nav.build">{{nav.build}}</a>
+    <a href="#firmware" data-i18n="nav.firmware">{{nav.firmware}}</a>
+    <a href="#film" data-i18n="nav.film">{{nav.film}}</a>
+  </nav>
+  <a class="btn btn-ghost btn-sm" href="https://github.com/tyr2604-cyber/madrid-race-scooter-vesc"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.22 1.87.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg><span data-i18n="nav.code">{{nav.code}}</span></a>
+  <div class="progress" aria-hidden="true"><span></span></div>
+</header>
+
+<main id="main">
+
+<!-- 1 · HERO: product on a giant word, scroll-driven -->
+<section class="hero" id="top">
+  <div class="hero-stage">
+    <div class="hero-word" aria-hidden="true"><span>V</span><span>E</span><span>S</span><span>C</span></div>
+    <div class="hero-glow" aria-hidden="true"></div>
+    <img class="hero-product" src="assets/img/mks-75200.webp" width="1037" height="1060" alt="MKS ESC 75200 — VESC-based motor controller used in the race build" />
+    <div class="hero-copy">
+      <p class="kicker" data-i18n="hero.kicker">{{hero.kicker}}</p>
+      <h1 data-i18n="hero.title">{{hero.title}}</h1>
+      <p class="lead" data-i18n="hero.lead">{{hero.lead}}</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="#film"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span data-i18n="hero.cta1">{{hero.cta1}}</span></a>
+        <a class="btn btn-ghost" href="#build" data-i18n="hero.cta2">{{hero.cta2}}</a>
+      </div>
+    </div>
+    <ul class="hero-metrics">
+      <li><strong>2.52<small>s</small></strong><span data-i18n="hero.m1">{{hero.m1}}</span></li>
+      <li><strong>&lt;5.37<small>s</small></strong><span data-i18n="hero.m2">{{hero.m2}}</span></li>
+      <li><strong>Madrid</strong><span data-i18n="hero.m3">{{hero.m3}}</span></li>
+    </ul>
+    <a class="scroll-cue" href="#story"><span data-i18n="hero.scroll">{{hero.scroll}}</span><i></i></a>
+  </div>
+</section>
+
+<!-- 2 · MASK: photo inside the word, zoom through it -->
+<section class="mask" aria-labelledby="mask-word">
+  <div class="mask-stage">
+    <div class="mask-photo" style="background-image:url(assets/photos/16-track-service.jpg)" aria-hidden="true"></div>
+    <p class="kicker mask-kicker" data-i18n="mask.kicker">{{mask.kicker}}</p>
+    <h2 class="mask-word" id="mask-word" style="background-image:url(assets/photos/16-track-service.jpg)" data-i18n="mask.word">{{mask.word}}</h2>
+    <p class="mask-sub" data-i18n="mask.sub">{{mask.sub}}</p>
+  </div>
+</section>
+
+<!-- 3 · STORY: words light up while scrolling -->
+<section class="story section" id="story">
+  <div class="wrap">
+    <p class="kicker" data-i18n="story.kicker">{{story.kicker}}</p>
+    <p class="story-text" data-i18n="story.text" data-split>{{story.text}}</p>
+  </div>
+</section>
+
+<!-- 4 · NUMBERS: pinned, one giant figure at a time -->
+<section class="numbers" id="numbers">
+  <div class="numbers-stage">
+    <p class="kicker numbers-kicker" data-i18n="num.kicker">{{num.kicker}}</p>
+    <div class="num-panel" data-n="1">
+      <div class="num-fig"><span class="num-v" data-to="2.52">{{num.1.v}}</span><em>{{num.1.u}}</em></div>
+      <div class="num-txt"><h3 data-i18n="num.1.t">{{num.1.t}}</h3><p data-i18n="num.1.d">{{num.1.d}}</p></div>
+      <img class="num-img" src="assets/photos/16-track-service.jpg" alt="" loading="lazy" />
+    </div>
+    <div class="num-panel" data-n="2">
+      <div class="num-fig"><b>&lt;</b><span class="num-v" data-to="5.37">{{num.2.v}}</span><em>{{num.2.u}}</em></div>
+      <div class="num-txt"><h3 data-i18n="num.2.t">{{num.2.t}}</h3><p data-i18n="num.2.d">{{num.2.d}}</p></div>
+      <img class="num-img" src="assets/photos/02-cockpit.jpg" alt="" loading="lazy" />
+    </div>
+    <div class="num-panel" data-n="3">
+      <div class="num-fig"><span class="num-v" data-to="200" data-dec="0">200</span><em>{{num.3.u}}</em></div>
+      <div class="num-txt"><h3 data-i18n="num.3.t">{{num.3.t}}</h3><p data-i18n="num.3.d">{{num.3.d}}</p></div>
+      <img class="num-img contain" src="assets/img/mks-75200.webp" alt="" loading="lazy" />
+    </div>
+    <ol class="num-dots" aria-hidden="true"><li></li><li></li><li></li></ol>
+  </div>
+</section>
+
+<!-- 5 · BUILD: big stacked list -->
+<section class="build section" id="build">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="kicker" data-i18n="build.kicker">{{build.kicker}}</p>
+      <h2 data-i18n="build.title">{{build.title}}</h2>
+      <p class="hint" data-i18n="build.hint">{{build.hint}}</p>
+    </header>
+    <ol class="rows">
+      <li class="row" data-img="assets/photos/04-stock-controller-burnt.jpg">
+        <button class="row-head" type="button" aria-expanded="false"><span class="row-no">01</span><span class="row-t" data-i18n="b1.t">{{b1.t}}</span><span class="row-arrow" aria-hidden="true">→</span></button>
+        <div class="row-body"><div class="row-inner"><p data-i18n="b1.d">{{b1.d}}</p><div class="row-media" data-photos="05,06,04"></div></div></div>
+      </li>
+      <li class="row" data-img="assets/photos/08-vesc-mks-75200.jpg">
+        <button class="row-head" type="button" aria-expanded="false"><span class="row-no">02</span><span class="row-t" data-i18n="b2.t">{{b2.t}}</span><span class="row-arrow" aria-hidden="true">→</span></button>
+        <div class="row-body"><div class="row-inner"><p data-i18n="b2.d">{{b2.d}}</p><div class="row-media" data-photos="08,16"></div></div></div>
+      </li>
+      <li class="row" data-img="assets/photos/10-xt90-wiring.jpg">
+        <button class="row-head" type="button" aria-expanded="false"><span class="row-no">03</span><span class="row-t" data-i18n="b3.t">{{b3.t}}</span><span class="row-arrow" aria-hidden="true">→</span></button>
+        <div class="row-body"><div class="row-inner"><p data-i18n="b3.d">{{b3.d}}</p><div class="row-media" data-photos="09,10"></div></div></div>
+      </li>
+      <li class="row" data-img="assets/photos/14-welded-pack.jpg">
+        <button class="row-head" type="button" aria-expanded="false"><span class="row-no">04</span><span class="row-t" data-i18n="b4.t">{{b4.t}}</span><span class="row-arrow" aria-hidden="true">→</span></button>
+        <div class="row-body"><div class="row-inner"><p data-i18n="b4.d">{{b4.d}}</p><div class="row-media" data-photos="12,13,14"></div></div></div>
+      </li>
+      <li class="row" data-img="assets/photos/07-controller-signal-pads.jpg">
+        <button class="row-head" type="button" aria-expanded="false"><span class="row-no">05</span><span class="row-t" data-i18n="b5.t">{{b5.t}}</span><span class="row-arrow" aria-hidden="true">→</span></button>
+        <div class="row-body"><div class="row-inner"><p data-i18n="b5.d">{{b5.d}}</p><div class="row-media" data-photos="07,03"></div></div></div>
+      </li>
+    </ol>
+  </div>
+  <img class="row-float" alt="" aria-hidden="true" />
+</section>
+
+<!-- 6 · GALLERY: horizontal scroll -->
+<section class="gallery" id="gallery">
+  <div class="gal-stage">
+    <header class="gal-head wrap">
+      <p class="kicker" data-i18n="gal.kicker">{{gal.kicker}}</p>
+      <h2 data-i18n="gal.title">{{gal.title}}</h2>
+      <p class="hint" data-i18n="gal.hint">{{gal.hint}}</p>
+    </header>
+    <div class="gal-track" id="gal-track"></div>
+    <div class="gal-bar" aria-hidden="true"><span></span></div>
+  </div>
+</section>
+
+<!-- 7 · FIRMWARE: numbered rows + sticky code and curves -->
+<section class="firmware section" id="firmware">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="kicker" data-i18n="fw.kicker">{{fw.kicker}}</p>
+      <h2 data-i18n="fw.title">{{fw.title}}</h2>
+      <p class="lead" data-i18n="fw.lead">{{fw.lead}}</p>
+    </header>
+    <div class="fw-grid">
+      <ol class="fw-rows">
+        <li class="fw-row" data-step="1"><span class="fw-no">01</span><div><h3 data-i18n="fw.r1.t">{{fw.r1.t}}</h3><p data-i18n="fw.r1.d">{{fw.r1.d}}</p></div></li>
+        <li class="fw-row" data-step="2"><span class="fw-no">02</span><div><h3 data-i18n="fw.r2.t">{{fw.r2.t}}</h3><p data-i18n="fw.r2.d">{{fw.r2.d}}</p></div></li>
+        <li class="fw-row" data-step="3"><span class="fw-no">03</span><div><h3 data-i18n="fw.r3.t">{{fw.r3.t}}</h3><p data-i18n="fw.r3.d">{{fw.r3.d}}</p></div></li>
+        <li class="fw-row" data-step="4"><span class="fw-no">04</span><div><h3 data-i18n="fw.r4.t">{{fw.r4.t}}</h3><p data-i18n="fw.r4.d">{{fw.r4.d}}</p></div></li>
+      </ol>
+      <div class="fw-sticky">
+        <div class="code-card">
+          <div class="code-top"><i></i><i></i><i></i><span id="code-name">firmware/vesc/launch_control.lisp</span></div>
+          <pre class="code" id="code" aria-label="Firmware source excerpt"></pre>
+        </div>
+        <figure class="chart">
+          <svg viewBox="0 0 400 190" role="img" aria-labelledby="chart-t">
+            <title id="chart-t">Firmware behaviour</title>
+            <line x1="40" y1="160" x2="390" y2="160" class="axis"/><line x1="40" y1="20" x2="40" y2="160" class="axis"/>
+            <g class="c-launch">
+              <polyline class="ideal" points="40,160 40,30 70,30"/>
+              <polyline class="curve" pathLength="1" points="40,102 92,78 128,56 140,84 176,62 214,40 228,64 264,44 310,30 390,30"/>
+              <circle cx="128" cy="56" r="5" class="dot"/><circle cx="214" cy="40" r="5" class="dot"/>
+              <text x="136" y="106" class="lbl hot" data-i18n="fw.slip">{{fw.slip}}</text>
+            </g>
+            <g class="c-derate">
+              <rect x="190" y="20" width="110" height="140" class="zone"/>
+              <line x1="40" y1="104" x2="390" y2="104" class="floor"/>
+              <polyline class="curve" pathLength="1" points="40,30 190,30 300,104 390,104"/>
+              <circle class="temp" cx="40" cy="30" r="6"/>
+              <text x="190" y="178" class="lbl">T_warn</text><text x="282" y="178" class="lbl">T_max</text>
+              <text x="388" y="96" text-anchor="end" class="lbl hot" data-i18n="fw.floor">{{fw.floor}}</text>
+            </g>
+          </svg>
+          <figcaption id="chart-cap" data-i18n="fw.c1">{{fw.c1}}</figcaption>
+        </figure>
+        <p class="fw-links"><a class="chip" href="https://github.com/tyr2604-cyber/madrid-race-scooter-vesc/tree/main/firmware/vesc"><span data-i18n="fw.code">{{fw.code}}</span> →</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 · FILM -->
+<section class="film section" id="film">
+  <div class="wrap film-grid">
+    <div class="film-robot" aria-hidden="true"><div class="film-halo"></div><img src="assets/img/astra.webp" alt="" width="676" height="739" loading="lazy" /></div>
+    <div>
+      <p class="kicker" data-i18n="film.kicker">{{film.kicker}}</p>
+      <h2 data-i18n="film.title">{{film.title}}</h2>
+      <p class="lead" data-i18n="film.lead">{{film.lead}}</p>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="player">
+      <video controls preload="metadata" playsinline poster="assets/img/poster.jpg">
+        <source src="assets/video/champion-of-madrid.mp4" type="video/mp4" />
+      </video>
+    </div>
+    <div class="film-links">
+      <a class="chip" href="assets/video/champion-of-madrid.mp4" download data-i18n="film.download">{{film.download}}</a>
+      <a class="chip" href="assets/video/champion-of-madrid.en.srt" download data-i18n="film.subs">{{film.subs}}</a>
+      <a class="chip" href="https://github.com/tyr2604-cyber/madrid-race-scooter-vesc/blob/main/docs/video/storyboard.md" data-i18n="film.storyboard">{{film.storyboard}}</a>
+    </div>
+    <details class="transcript">
+      <summary data-i18n="film.transcript">{{film.transcript}}</summary>
+      <ol id="transcript">{{TRANSCRIPT}}</ol>
+    </details>
+  </div>
+</section>
+
+<!-- 9 · IMPACT -->
+<section class="impact section" id="impact">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="kicker" data-i18n="imp.kicker">{{imp.kicker}}</p>
+      <h2 data-i18n="imp.title">{{imp.title}}</h2>
+    </header>
+    <div class="cards3">
+      <article class="card"><span class="card-no">01</span><h3 data-i18n="imp.1.t">{{imp.1.t}}</h3><p data-i18n="imp.1.d">{{imp.1.d}}</p></article>
+      <article class="card"><span class="card-no">02</span><h3 data-i18n="imp.2.t">{{imp.2.t}}</h3><p data-i18n="imp.2.d">{{imp.2.d}}</p></article>
+      <article class="card"><span class="card-no">03</span><h3 data-i18n="imp.3.t">{{imp.3.t}}</h3><p data-i18n="imp.3.d">{{imp.3.d}}</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- 10 · SKILLS -->
+<section class="skills-sec section" id="skills">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="kicker" data-i18n="sk.kicker">{{sk.kicker}}</p>
+      <h2 data-i18n="sk.title">{{sk.title}}</h2>
+    </header>
+    <div class="skills">
+      <div><h3 data-i18n="sk.1">{{sk.1}}</h3><ul class="tags"><li>VESC</li><li>LispBM</li><li>Motor-current control</li><li>Slip detection</li><li>BMS integration</li><li>CAN</li><li>Telemetry</li><li>Fail-safe design</li></ul></div>
+      <div><h3 data-i18n="sk.2">{{sk.2}}</h3><ul class="tags"><li>High-current wiring</li><li>PCB power-stage rework</li><li>Li-ion pack design</li><li>Spot welding</li><li>Reading schematics</li><li>Soldering</li></ul></div>
+      <div><h3 data-i18n="sk.3">{{sk.3}}</h3><ul class="tags"><li>Requirements</li><li>Track testing</li><li>Data-driven tuning</li><li>Docs EN / DE</li></ul></div>
+      <div><h3 data-i18n="sk.4">{{sk.4}}</h3><ul class="tags"><li>Python</li><li>pytest</li><li>GitHub Actions</li><li>GitHub Pages</li></ul></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <p class="safety" data-i18n="ft.safety">{{ft.safety}}</p>
+    <p class="links">
+      <a id="log-link" href="https://github.com/tyr2604-cyber/madrid-race-scooter-vesc/blob/main/docs/en/engineering-log.md" data-i18n="ft.log">{{ft.log}}</a> ·
+      <a href="https://github.com/tyr2604-cyber/madrid-race-scooter-vesc" data-i18n="ft.repo">{{ft.repo}}</a> ·
+      <a href="https://github.com/tyr2604-cyber/madrid-race-scooter-vesc/blob/main/LICENSE" data-i18n="ft.license">{{ft.license}}</a> ·
+      <a href="#top" data-i18n="ft.top">{{ft.top}}</a>
+    </p>
+  </div>
+  <div class="giant" aria-hidden="true">MADRID</div>
+  <img class="footer-dog" src="assets/img/astra-dog.webp" alt="" width="285" height="332" loading="lazy" />
+  <p class="copy wrap">© 2026 tyr2604-cyber · Champion of Madrid</p>
+</footer>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" hidden>
+  <button class="lb-close" type="button" data-i18n-attr="aria-label:lb.close" aria-label="{{lb.close}}">×</button>
+  <button class="lb-prev" type="button" data-i18n-attr="aria-label:lb.prev" aria-label="{{lb.prev}}">‹</button>
+  <figure><img alt="" /><figcaption></figcaption></figure>
+  <button class="lb-next" type="button" data-i18n-attr="aria-label:lb.next" aria-label="{{lb.next}}">›</button>
+</div>
+
+<script src="assets/vendor/gsap.min.js" defer></script>
+<script src="assets/vendor/ScrollTrigger.min.js" defer></script>
+<script src="assets/vendor/lenis.min.js" defer></script>
+<script src="assets/js/i18n.js" defer></script>
+<script src="assets/js/app.js" defer></script>
+</body>
+</html>

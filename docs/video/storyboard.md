@@ -1,221 +1,147 @@
 **🇬🇧 English** · Storyboard of the project film · [← README](../../README.md)
 
-# Film storyboard — “Champion of Madrid”
+# Film storyboard — “Champion of Madrid” (v2)
 
-**Duration:** 02:56.276 (176.276 s) · **Format:** 1920×1080, 25 fps, H.264 + AAC · **Language:** English, burned-in subtitles + SRT/VTT · **Narrator:** Astra (avatar built from my own animation)
+**Duration:** 02:48.914 · **Format:** 1920×1080, 25 fps, H.264 + AAC · **Language:** English, burned-in subtitles + SRT/VTT · **Narrator:** Astra
 
-All timecodes are `mm:ss.mmm` and were generated from the same timeline that rendered the film, so they match the video to the millisecond (1 frame = 40 ms).
+Timecodes are `mm:ss.mmm`, generated from the same timeline that rendered the film (1 frame = 40 ms). **Rule of the edit: every sentence gets its own shot, and the shot shows exactly what the sentence says** — hardware sentences show the matching photo, software sentences show the real code from `firmware/vesc/` or an animated curve of what that code does. Illustrative telemetry values are labelled on screen.
 
-## Screen layout (constant)
+## Screen layout
 
 | Zone | Position (px) | Content |
 |---|---|---|
-| Top bar | y 40–110 | “CHAMPION OF MADRID” wordmark · tech tagline · 12-segment chapter progress bar |
-| Photo card | x 72–1200, y 132–892 | Project photo, rounded 26 px, slow Ken Burns push-in, 0.6 s cross-fades, caption pill bottom-left |
-| Narrator card | x 1248–1848, y 132–632 | Astra, lip-sync: 4 mouth states driven by the voice envelope (closed/half/mid/open), idle bob ±8 px at 0.27 Hz |
-| Chapter block | x 1248–1848, y 672–890 | `NN/12 — KICKER` (mono, orange) + chapter title (Anton 72 px), slides up 18 px & fades in over 0.55 s |
-| Subtitles | centred, bottom at y 1052 | Inter SemiBold 40 px, max 2 lines × 1500 px, black box 72 % |
+| Top bar | y 40–110 | wordmark · tagline · 11-segment chapter progress |
+| Stage | x 72–1200, y 132–892 | the shot for the current sentence, 0.45 s cross-fades, caption pill for photos |
+| Narrator | x ≈1250–1870, y 112–712 | Astra (cut-out), breathing ±0.6 %, float ±5 px, ear ring and chest lights glow with the voice envelope |
+| Name tag | y 726–772 | “ASTRA · AI NARRATOR” + live voice bars |
+| Chapter | y 790–900 | `NN/11 — KICKER` + title (auto-fitted to one line) |
+| Subtitles | bottom at y 1052 | max 2 lines; long sentences split at the comma nearest the middle |
 
-## Global timeline
+## Title card — 00:00.000 → 00:02.950
 
-| # | Chapter | In | Voice in | Out | Length |
-|---|---|---|---|---|---|
-| 0 | Title card | 00:00.000 | — | 00:03.500 | 3.500 s |
-| 1 | Champion of Madrid | 00:03.200 | 00:03.750 | 00:14.718 | 11.518 s |
-| 2 | The challenge | 00:14.718 | 00:15.268 | 00:34.342 | 19.624 s |
-| 3 | Where it started | 00:34.342 | 00:34.892 | 00:48.582 | 14.240 s |
-| 4 | Rewired for current | 00:48.582 | 00:49.132 | 01:04.276 | 15.694 s |
-| 5 | Power stage reinforced | 01:04.276 | 01:04.826 | 01:17.855 | 13.579 s |
-| 6 | A battery built by hand | 01:17.855 | 01:18.405 | 01:33.315 | 15.460 s |
-| 7 | Schematics & BMS | 01:33.315 | 01:33.865 | 01:46.899 | 13.584 s |
-| 8 | Custom VESC firmware | 01:46.899 | 01:47.449 | 02:03.644 | 16.745 s |
-| 9 | Live battery telemetry | 02:03.644 | 02:04.194 | 02:19.365 | 15.721 s |
-| 10 | The numbers | 02:19.365 | 02:19.915 | 02:30.027 | 10.662 s |
-| 11 | What happened next | 02:30.027 | 02:30.577 | 02:45.052 | 15.025 s |
-| 12 | Hardware. Firmware. Results. | 02:45.052 | 02:45.602 | 02:56.276 | 11.224 s |
+“CHAMPION OF MADRID”, underline sweep, tagline; dissolves 02.550–02.950 into the layout.
 
-## Shot-by-shot
+## Shot list
 
-### 0 · Title card — 00:00.000 → 00:03.500
+### 01 · Champion of Madrid — 00:02.600 → 00:12.786
 
-| Time | Event |
-|---|---|
-| 00:00.000 | Black frame, orange radial glow starts to rise (ease-in-out, 1.4 s) |
-| 00:00.000 → 00:01.400 | “CHAMPION OF MADRID” (Anton 190 px) fades in while rising 30 px |
-| 00:00.400 → 00:01.600 | Orange underline sweeps open from the centre |
-| 00:00.900 → 00:01.800 | Tagline “Custom VESC firmware · BMS telemetry · Race battery” and kicker “an engineering story, told by Astra” fade in |
-| 00:00.000 → 00:00.800 | Music fades in: soft pad (A–G–F–G progression, 4 s per chord) + quiet pulse |
-| 00:02.700 → 00:03.500 | Title card dissolves into the main layout |
+*A race scooter, rebuilt from the copper up*
 
-### 1 · Champion of Madrid — 00:03.200 → 00:14.718
+| # | Voice in → out | Narration | Picture |
+|---|---|---|---|
+| 1 | 00:03.100 → 00:04.145 | Hi, I'm Astra. | Stage: “ASTRA — your AI narrator for this build” |
+| 2 | 00:04.485 → 00:08.560 | This is the story of how a city e-scooter became a race machine in Madrid. | Photo `01-scooter-workshop.jpg` |
+| 3 | 00:08.900 → 00:12.186 | And why, in the end, the software made the difference. | Stage: MKS ESC 75200 floating over a giant “VESC”, orange floor glow |
 
-*Kicker:* A race scooter, rebuilt from the firmware up
+### 02 · The challenge — 00:12.786 → 00:31.551
 
-| Time | Visual | Audio / subtitle |
-|---|---|---|
-| 00:03.200 | Chapter block 01/12 slides in (0.55 s); progress segment 1 starts filling | — |
-| 00:03.200 → 00:14.718 | Photo `01-race-scooter-workshop.jpg` — push-in, pan right & down | |
-| 00:03.750 → 00:04.888 | Astra speaks (lip-sync) | “Hi, I'm Astra.” |
-| 00:05.208 → 00:10.072 | Astra speaks (lip-sync) | “Today I want to show you how an ordinary electric scooter became a race machine in Madrid.” |
-| 00:10.392 → 00:13.968 | Astra speaks (lip-sync) | “And why, in the end, it was the software that made the difference.” |
+*Spain · e-scooter speed racing*
 
-### 2 · The challenge — 00:14.718 → 00:34.342
+| # | Voice in → out | Narration | Picture |
+|---|---|---|---|
+| 4 | 00:13.286 → 00:18.057 | In Spain, e-scooter speed racing is real racing, and a friend of mine wanted in. | Photo `16-track-service.jpg` |
+| 5 | 00:18.397 → 00:25.061 | His scooter was a stock sixty-volt machine, built for the city, with a sixteen-cell battery and a factory controller. | Photo `03-stock-pack-16s.jpg` |
+| 6 | 00:25.401 → 00:30.951 | The goal was clear: maximum launch, stable power, and a battery that lasts the whole race. | Photo `02-cockpit.jpg` |
 
-*Kicker:* Spain · e-scooter speed racing
+### 03 · Stock limits — 00:31.551 → 00:54.717
 
-| Time | Visual | Audio / subtitle |
-|---|---|---|
-| 00:14.718 | Chapter block 02/12 slides in (0.55 s); progress segment 2 starts filling | — |
-| 00:14.718 → 00:24.530 | Photo `01-race-scooter-workshop.jpg` — push-in, pan left; cross-fade in 0.6 s | |
-| 00:24.530 → 00:34.342 | Photo `17-tyre-service.jpg` — push-in, pan up; cross-fade in 0.6 s | |
-| 00:15.268 → 00:19.425 | Astra speaks (lip-sync) | “In Spain, electric scooters are everywhere, and so are real speed races.” |
-| 00:19.745 → 00:22.531 | Astra speaks (lip-sync) | “A friend of mine wanted to compete more than anything.” |
-| 00:22.851 → 00:23.501 | Astra speaks (lip-sync) | “The problem?” |
-| 00:23.821 → 00:27.919 | Astra speaks (lip-sync) | “A stock scooter is built for the city, not for full power on a race track.” |
-| 00:28.239 → 00:33.592 | Astra speaks (lip-sync) | “So the goal was clear: maximum launch, stable power, and a battery that survives the whole race.” |
+*Why the factory controller had to go*
 
-### 3 · Where it started — 00:34.342 → 00:48.582
+| # | Voice in → out | Narration | Picture |
+|---|---|---|---|
+| 7 | 00:32.051 → 00:37.914 | Stock controllers have thin power traces, so first we reinforced them by hand with solid bus bars. | Photo `05-reinforced-power-stage.jpg` → Photo `06-reinforced-phases.jpg` |
+| 8 | 00:38.254 → 00:44.373 | It helped, but under race current even a reinforced board burned, and a factory controller can't be reprogrammed. | Photo `04-stock-controller-burnt.jpg` |
+| 9 | 00:44.713 → 00:54.117 | So the race build got a new heart: a VESC-based MKS seventy-five two hundred, rated for eighty-four volts and two hundred amps continuous, with open firmware. | Stage: MKS ESC 75200 + spec callouts 84 V · 200 A · 300 A · LispBM |
 
-*Kicker:* Stock electronics hit their limits
+### 04 · Rewired for current — 00:54.717 → 01:08.266
 
-| Time | Visual | Audio / subtitle |
-|---|---|---|
-| 00:34.342 | Chapter block 03/12 slides in (0.55 s); progress segment 3 starts filling | — |
-| 00:34.342 → 00:41.462 | Photo `03-controller-kit.jpg` — push-in, pan up-left; cross-fade in 0.6 s | |
-| 00:41.462 → 00:48.582 | Photo `04-stock-controller-burnt.jpg` — push-in, pan right & down; cross-fade in 0.6 s | |
-| 00:34.892 → 00:36.738 | Astra speaks (lip-sync) | “We started by taking everything apart.” |
-| 00:37.058 → 00:40.007 | Astra speaks (lip-sync) | “Under race loads, the stock electronics simply give up.” |
-| 00:40.327 → 00:43.775 | Astra speaks (lip-sync) | “Wires get hot, voltage sags, and power stages burn.” |
-| 00:44.095 → 00:47.832 | Astra speaks (lip-sync) | “This board shows exactly what happens when current has nowhere to go.” |
+*Silicone cable · XT90 connectors*
 
-### 4 · Rewired for current — 00:48.582 → 01:04.276
+| # | Voice in → out | Narration | Picture |
+|---|---|---|---|
+| 10 | 00:55.217 → 00:56.354 | Current needs copper. | Photo `09-silicone-wire.jpg` |
+| 11 | 00:56.694 → 01:02.705 | The wiring was redone with thick, high-strand silicone cable and high-current XT90 connectors. | Photo `10-xt90-wiring.jpg` |
+| 12 | 01:03.045 → 01:07.666 | Less resistance means less heat, less voltage sag, and more power at the wheel. | Stage: “P = I² · R” over the XT90 photo, chips: less resistance → less heat → less sag → more power |
 
-*Kicker:* Thicker silicone wire · XT90 connectors
+### 05 · A battery built by hand — 01:08.266 → 01:21.969
 
-| Time | Visual | Audio / subtitle |
-|---|---|---|
-| 00:48.582 | Chapter block 04/12 slides in (0.55 s); progress segment 4 starts filling | — |
-| 00:48.582 → 00:56.429 | Photo `07-silicone-wire.jpg` — push-in, pan right & down; cross-fade in 0.6 s | |
-| 00:56.429 → 01:04.276 | Photo `08-xt90-phase-wiring.jpg` — push-in, pan left; cross-fade in 0.6 s | |
-| 00:49.132 → 00:50.467 | Astra speaks (lip-sync) | “So step one was copper.” |
-| 00:50.787 → 00:57.030 | Astra speaks (lip-sync) | “The original wiring was replaced with thicker, high quality silicone cable and solid high current connectors.” |
-| 00:57.350 → 01:03.526 | Astra speaks (lip-sync) | “Lower resistance means less heat, less voltage drop, and more of the battery's energy actually reaching the motor.” |
+*Sorting · spot welding · nickel strip*
 
-### 5 · Power stage reinforced — 01:04.276 → 01:17.855
+| # | Voice in → out | Narration | Picture |
+|---|---|---|---|
+| 13 | 01:08.766 → 01:09.567 | Then the battery. | Photo `11-cell.jpg` |
+| 14 | 01:09.907 → 01:14.504 | The cells were sorted, laid out, and spot-welded with nickel strip, cell by cell. | Photo `12-cells-spot-welder.jpg` → Photo `13-nickel-strip.jpg` |
+| 15 | 01:14.844 → 01:21.369 | A weld takes milliseconds, so the cells never overheat, and every joint stays strong and low-resistance. | Photo `14-welded-pack.jpg` |
 
-*Kicker:* Solder-filled bus bars on every phase
+### 06 · Schematics & BMS — 01:21.969 → 01:30.340
 
-| Time | Visual | Audio / subtitle |
-|---|---|---|
-| 01:04.276 | Chapter block 05/12 slides in (0.55 s); progress segment 5 starts filling | — |
-| 01:04.276 → 01:11.066 | Photo `05-controller-power-stage.jpg` — push-in, pan up; cross-fade in 0.6 s | |
-| 01:11.066 → 01:17.855 | Photo `06-controller-reinforced-traces.jpg` — push-in, pan up-left; cross-fade in 0.6 s | |
-| 01:04.826 → 01:12.245 | Astra speaks (lip-sync) | “On the controller, the thin copper traces of the power stage were reinforced with solid bus bars, soldered by hand along every phase.” |
-| 01:12.565 → 01:17.105 | Astra speaks (lip-sync) | “U, V and W can now carry far more current without turning into a fuse.” |
+*Two brains that talk to each other*
 
-### 6 · A battery built by hand — 01:17.855 → 01:33.315
+| # | Voice in → out | Narration | Picture |
+|---|---|---|---|
+| 16 | 01:22.469 → 01:26.509 | I read the schematics to connect the battery management system to the controller. | Photo `07-controller-signal-pads.jpg` |
+| 17 | 01:26.849 → 01:29.740 | Now both sides share one live picture of the pack. | Stage: BMS ⇄ VESC ⇄ TEAM diagram, CAN / app-link pulses |
 
-*Kicker:* Cell matching · spot welding · nickel strip
+### 07 · Launch control — 01:30.340 → 01:54.859
 
-| Time | Visual | Audio / subtitle |
-|---|---|---|
-| 01:17.855 | Chapter block 06/12 slides in (0.55 s); progress segment 6 starts filling | — |
-| 01:17.855 → 01:21.720 | Photo `09-cell-ncr18650.jpg` — push-in, pan right & down; cross-fade in 0.6 s | |
-| 01:21.720 → 01:25.585 | Photo `10-cell-layout-spot-welder.jpg` — push-in, pan right & down; cross-fade in 0.6 s | |
-| 01:25.585 → 01:29.450 | Photo `11-nickel-strip.jpg` — push-in, pan left; cross-fade in 0.6 s | |
-| 01:29.450 → 01:33.315 | Photo `12-welded-pack.jpg` — push-in, pan up; cross-fade in 0.6 s | |
-| 01:18.405 → 01:20.471 | Astra speaks (lip-sync) | “Then came the heart of it: the battery.” |
-| 01:20.791 → 01:25.348 | Astra speaks (lip-sync) | “The cells were sorted and laid out in a holder, then spot welded together with nickel strip.” |
-| 01:25.668 → 01:32.565 | Astra speaks (lip-sync) | “Welding instead of soldering keeps heat away from the cells and gives a strong, low resistance connection, cell after cell.” |
+*Custom VESC firmware · LispBM*
 
-### 7 · Schematics & BMS — 01:33.315 → 01:46.899
+| # | Voice in → out | Narration | Picture |
+|---|---|---|---|
+| 18 | 01:30.840 → 01:31.955 | Now the software. | Stage: real code — launch_control.lisp, header (lines 1–17), typed in |
+| 19 | 01:32.295 → 01:37.310 | I wrote custom firmware logic for the VESC, in LispBM, running on the controller itself. | Stage: real code — launch_control.lisp tunables (19–31), ramp/slip lines highlighted |
+| 20 | 01:37.650 → 01:42.074 | At launch, it ramps the motor current instead of stepping it, and it watches the wheel. | Stage: launch chart — current ramp drawn to the first slip point |
+| 21 | 01:42.414 → 01:49.217 | If the wheel accelerates faster than the current can explain, that's slip, so it backs off for a moment and ramps up again. | Stage: real code — lc-step (52–72), slip test highlighted |
+| 22 | 01:49.557 → 01:54.259 | No wheelspin, no wasted energy. All the power goes into acceleration. | Stage: launch chart — full curve, two slip recoveries, “NO WHEELSPIN” |
 
-*Kicker:* Reading the wiring diagrams
+### 08 · Battery telemetry — 01:54.859 → 02:14.427
 
-| Time | Visual | Audio / subtitle |
-|---|---|---|
-| 01:33.315 | Chapter block 07/12 slides in (0.55 s); progress segment 7 starts filling | — |
-| 01:33.315 → 01:37.843 | Photo `13-bms-pack-wiring.jpg` — push-in, pan up-left; cross-fade in 0.6 s | |
-| 01:37.843 → 01:42.371 | Photo `14-finished-pack.jpg` — push-in, pan right & down; cross-fade in 0.6 s | |
-| 01:42.371 → 01:46.899 | Photo `15-deck-integration.jpg` — push-in, pan right & down; cross-fade in 0.6 s | |
-| 01:33.865 → 01:35.722 | Astra speaks (lip-sync) | “A battery like this needs a brain.” |
-| 01:36.042 → 01:43.844 | Astra speaks (lip-sync) | “By reading the schematics, the battery management system was wired into the pack and connected to the controller, so both sides speak the same language.” |
-| 01:44.164 → 01:46.149 | Astra speaks (lip-sync) | “Then everything was packed into the deck.” |
+*Custom BMS firmware · thermal guard*
 
-### 8 · Custom VESC firmware — 01:46.899 → 02:03.644
+| # | Voice in → out | Narration | Picture |
+|---|---|---|---|
+| 23 | 01:55.359 → 01:57.693 | The battery side got custom firmware too. | Stage: real code — bms_guard.lisp header & thresholds |
+| 24 | 01:58.033 → 02:04.291 | It streams live data from the pilot's pack: voltage, cell voltages, current, temperature and charge. | Stage: telemetry dashboard (labelled “visualisation — values illustrative”) |
+| 25 | 02:04.631 → 02:10.981 | If the cells get too hot, power is reduced step by step, never cut, so the pilot still reaches the finish. | Stage: derating curve, temperature marker sweeps to the 40 % floor |
+| 26 | 02:11.321 → 02:13.827 | And the team can lower the limit remotely from the pit. | Stage: dashboard + team remote power cap 100 % → 70 % |
 
-*Kicker:* Launch control without wheelspin
+### 09 · The numbers — 02:14.427 → 02:25.248
 
-| Time | Visual | Audio / subtitle |
-|---|---|---|
-| 01:46.899 | Chapter block 08/12 slides in (0.55 s); progress segment 8 starts filling | — |
-| 01:46.899 → 01:55.272 | Photo `02-cockpit-display.jpg` — push-in, pan left; cross-fade in 0.6 s | |
-| 01:55.272 → 02:03.644 | Photo `16-solder-station.jpg` — push-in, pan up; cross-fade in 0.6 s | |
-| 01:47.449 → 01:48.518 | Astra speaks (lip-sync) | “Now the software.” |
-| 01:48.838 → 01:51.752 | Astra speaks (lip-sync) | “I developed a custom firmware for the VESC motor controller.” |
-| 01:52.072 → 01:57.807 | Astra speaks (lip-sync) | “Its launch logic shapes the current at the start: as much torque as the tyre can hold, and not a bit more.” |
-| 01:58.127 → 02:00.344 | Astra speaks (lip-sync) | “No wheelspin, no wasted energy.” |
-| 02:00.664 → 02:02.894 | Astra speaks (lip-sync) | “All the power goes into acceleration.” |
+*Measured from speed logs*
 
-### 9 · Live battery telemetry — 02:03.644 → 02:19.365
+| # | Voice in → out | Narration | Picture |
+|---|---|---|---|
+| 27 | 02:14.927 → 02:15.694 | Then we measured. | Photo `02-cockpit.jpg` |
+| 28 | 02:16.034 → 02:20.097 | Zero to sixty kilometres per hour: two point five two seconds. | Stage: “0 → 60 km/h 2.52 s” counter |
+| 29 | 02:20.437 → 02:24.648 | Zero to one hundred: under five point three seven seconds. On a scooter. | Stage: + “0 → 100 km/h < 5.37 s” counter |
 
-*Kicker:* Custom BMS firmware · thermal power limit
+### 10 · What happened next — 02:25.248 → 02:37.663
 
-| Time | Visual | Audio / subtitle |
-|---|---|---|
-| 02:03.644 | Chapter block 09/12 slides in (0.55 s); progress segment 9 starts filling | — |
-| 02:03.644 → 02:11.505 | Photo `13-bms-pack-wiring.jpg` — push-in, pan up-left; cross-fade in 0.6 s | |
-| 02:11.505 → 02:19.365 | Photo `14-finished-pack.jpg` — push-in, pan right & down; cross-fade in 0.6 s | |
-| 02:04.194 → 02:07.282 | Astra speaks (lip-sync) | “The battery management system got its own custom firmware too.” |
-| 02:07.602 → 02:12.687 | Astra speaks (lip-sync) | “It streams live data from the pilot's battery, so the team can see what is happening during the race.” |
-| 02:13.007 → 02:18.615 | Astra speaks (lip-sync) | “And if the temperature climbs too high, the power can be limited, so the pilot still makes it to the finish line.” |
+*Madrid · new team · new projects*
 
-### 10 · The numbers — 02:19.365 → 02:30.027
+| # | Voice in → out | Narration | Picture |
+|---|---|---|---|
+| 30 | 02:25.748 → 02:27.246 | The scooter raced in Madrid. | Photo `16-track-service.jpg` |
+| 31 | 02:27.586 → 02:31.104 | Companies started asking me to build software for their own projects. | Stage: impact cards — 01 raced in Madrid, 02 industry requests |
+| 32 | 02:31.444 → 02:37.063 | And my friend was signed by a Madrid racing team. Today he races electric unicycles and scooters. | Stage: impact cards — 03 signed by a team |
 
-*Kicker:* Measured acceleration
+### 11 · Hardware. Firmware. Results. — 02:37.663 → 02:48.914
 
-| Time | Visual | Audio / subtitle |
-|---|---|---|
-| 02:19.365 | Chapter block 10/12 slides in (0.55 s); progress segment 10 starts filling | — |
-| 02:19.365 → 02:30.027 | Photo `02-cockpit-display.jpg` — push-in, pan right & down; cross-fade in 0.6 s | |
-| 02:19.915 → 02:20.655 | Astra speaks (lip-sync) | “And the result?” |
-| 02:20.975 → 02:24.679 | Astra speaks (lip-sync) | “Zero to sixty kilometres per hour in two point five two seconds.” |
-| 02:24.999 → 02:28.226 | Astra speaks (lip-sync) | “Zero to one hundred in under five point three seven seconds.” |
-| 02:28.546 → 02:29.277 | Astra speaks (lip-sync) | “On a scooter.” |
-| 02:20.575 → 02:22.575 | Overlay row 1: “0 → 60 km/h” counter 0.00 → **2.52 s**, orange bar fills | |
-| 02:24.599 → 02:26.599 | Overlay row 2: “0 → 100 km/h” counter → **< 5.37 s**, orange bar fills | |
+*Full documentation in the repository*
 
-### 11 · What happened next — 02:30.027 → 02:45.052
+| # | Voice in → out | Narration | Picture |
+|---|---|---|---|
+| 33 | 02:38.163 → 02:40.717 | Hardware, firmware, real results. | Stage: HARDWARE. FIRMWARE. RESULTS. |
+| 34 | 02:41.057 → 02:44.714 | Every step is documented in this repository. Thanks for watching. | Stage: + repository URL |
 
-*Kicker:* Madrid · new team · new projects
+## End card
 
-| Time | Visual | Audio / subtitle |
-|---|---|---|
-| 02:30.027 | Chapter block 11/12 slides in (0.55 s); progress segment 11 starts filling | — |
-| 02:30.027 → 02:37.539 | Photo `01-race-scooter-workshop.jpg` — push-in, pan left; cross-fade in 0.6 s | |
-| 02:37.539 → 02:45.052 | Photo `15-deck-integration.jpg` — push-in, pan up; cross-fade in 0.6 s | |
-| 02:30.577 → 02:32.017 | Astra speaks (lip-sync) | “The scooter raced in Madrid.” |
-| 02:32.337 → 02:37.097 | Astra speaks (lip-sync) | “After that, companies started reaching out to me to develop software for their own projects.” |
-| 02:37.417 → 02:44.302 | Astra speaks (lip-sync) | “And the best part: my friend was taken into a Madrid racing team, and today he competes on electric unicycles and scooters.” |
+From 02:45.114: avatar, “HARDWARE. FIRMWARE. RESULTS.”, repository URL; music fades out over the last 2.8 s.
 
-### 12 · Hardware. Firmware. Results. — 02:45.052 → 02:56.276
+## Production
 
-*Kicker:* Full documentation in this repository
-
-| Time | Visual | Audio / subtitle |
-|---|---|---|
-| 02:45.052 | Chapter block 12/12 slides in (0.55 s); progress segment 12 starts filling | — |
-| 02:45.052 → 02:56.276 | Photo `12-welded-pack.jpg` — push-in, pan up-left; cross-fade in 0.6 s | |
-| 02:45.602 → 02:48.086 | Astra speaks (lip-sync) | “Hardware, firmware, real results.” |
-| 02:48.406 → 02:51.007 | Astra speaks (lip-sync) | “Every step is documented in this repository.” |
-| 02:51.327 → 02:52.276 | Astra speaks (lip-sync) | “Thanks for watching.” |
-| 02:52.676 → 02:53.476 | End card fades in: Astra avatar, “HARDWARE. FIRMWARE. RESULTS.”, repository URL | Music fades out over the last 2.5 s |
-| 02:56.276 | End | |
-
-## Production pipeline
-
-1. **Avatar:** Astra was taken from my own animated video; four mouth states were extracted and aligned (ECC affine registration) onto one base frame, so only the mouth changes while speaking.
-2. **Script → voice:** the narration (this table) was synthesised sentence by sentence with a neural TTS voice; each sentence's exact duration drives the subtitle timing.
-3. **Sound:** light robotic timbre on the voice (ring-mod 55 Hz + 6 ms comb, blended), procedural music bed with sidechain-style ducking under the voice.
-4. **Photos:** cropped to remove distractions, white-balanced, auto-levelled and sharpened; portrait photos sit on a blurred fill so nothing is cut off.
-5. **Render:** OpenCV + Cairo compositor, frame-exact, encoded with x264 (CRF 25) and AAC 160 kbit/s.
+1. **Narrator:** Astra cut out from the provided robot image (background removal), lit with a warm rim glow; speech drives the ear-ring and chest light glow.
+2. **Voice:** neural TTS sentence by sentence — each sentence's measured duration sets its shot and subtitle timing; light robotic timbre (55 Hz ring-mod, 6 ms comb).
+3. **Music:** procedural pad and soft pulse, ducked under the voice.
+4. **Pictures:** photos cropped and graded consistently; portrait photos on a blurred fill; code shown is read from the repository at render time.
+5. **Render:** OpenCV + Cairo compositor, frame-exact, x264 CRF 24, AAC 160 kbit/s.

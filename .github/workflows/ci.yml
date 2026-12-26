@@ -24,5 +24,9 @@ jobs:
         run: pytest -q
       - name: LispBM parenthesis balance
         run: python scripts/check_lisp.py firmware/vesc/*.lisp
+      - name: Combined firmware is up to date
+        run: python scripts/build_firmware.py --check
       - name: Site i18n completeness (EN/DE keys match)
         run: python scripts/check_i18n.py docs/assets/js/i18n.js
+      - name: Generated project page is up to date
+        run: python scripts/build_site.py --check

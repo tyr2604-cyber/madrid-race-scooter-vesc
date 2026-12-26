@@ -1,0 +1,68 @@
+[
+ {
+  "title_en": "Champion of Madrid",
+  "title_de": "Champion of Madrid",
+  "en": "Hi, I'm Astra. This is the story of how a city e-scooter became a race machine in Madrid. And why, in the end, the software made the difference.",
+  "de": "Hallo, ich bin Astra. Das ist die Geschichte, wie ein Stadt-E-Scooter in Madrid zur Rennmaschine wurde. Und warum am Ende die Software den Unterschied gemacht hat."
+ },
+ {
+  "title_en": "The challenge",
+  "title_de": "Die Herausforderung",
+  "en": "In Spain, e-scooter speed racing is real racing, and a friend of mine wanted in. His scooter was a stock sixty-volt machine, built for the city, with a sixteen-cell battery and a factory controller. The goal was clear: maximum launch, stable power, and a battery that lasts the whole race.",
+  "de": "In Spanien sind E-Scooter-Speedrennen echter Rennsport, und ein Freund von mir wollte dabei sein. Sein Scooter war ein Serienmodell mit sechzig Volt, gebaut für die Stadt, mit einem 16-Zellen-Akku und einem Werkscontroller. Das Ziel war klar: maximaler Start, stabile Leistung und ein Akku, der das ganze Rennen durchhält."
+ },
+ {
+  "title_en": "Stock limits",
+  "title_de": "Serien-Grenzen",
+  "en": "Stock controllers have thin power traces, so first we reinforced them by hand with solid bus bars. It helped, but under race current even a reinforced board burned, and a factory controller can't be reprogrammed. So the race build got a new heart: a VESC-based MKS seventy-five two hundred, rated for eighty-four volts and two hundred amps continuous, with open firmware.",
+  "de": "Serien-Controller haben dünne Leiterbahnen, also haben wir sie zuerst von Hand mit massiven Stromschienen verstärkt. Das half, aber unter Rennstrom brannte selbst eine verstärkte Platine durch, und ein Werkscontroller lässt sich nicht umprogrammieren. Also bekam der Rennaufbau ein neues Herz: einen VESC-basierten MKS 75200, ausgelegt für vierundachtzig Volt und zweihundert Ampere Dauerstrom, mit offener Firmware."
+ },
+ {
+  "title_en": "Rewired for current",
+  "title_de": "Neu verkabelt für Strom",
+  "en": "Current needs copper. The wiring was redone with thick, high-strand silicone cable and high-current XT90 connectors. Less resistance means less heat, less voltage sag, and more power at the wheel.",
+  "de": "Strom braucht Kupfer. Die Verkabelung wurde mit dicker, hochflexibler Silikonleitung und XT90-Hochstromsteckern neu aufgebaut. Weniger Widerstand bedeutet weniger Wärme, weniger Spannungseinbruch und mehr Leistung am Rad."
+ },
+ {
+  "title_en": "A battery built by hand",
+  "title_de": "Ein handgebauter Akku",
+  "en": "Then the battery. The cells were sorted, laid out, and spot-welded with nickel strip, cell by cell. A weld takes milliseconds, so the cells never overheat, and every joint stays strong and low-resistance.",
+  "de": "Dann der Akku. Die Zellen wurden sortiert, ausgelegt und mit Nickelband punktgeschweißt, Zelle für Zelle. Eine Schweißung dauert Millisekunden, die Zellen überhitzen nie, und jede Verbindung bleibt fest und niederohmig."
+ },
+ {
+  "title_en": "Schematics & BMS",
+  "title_de": "Schaltpläne & BMS",
+  "en": "I read the schematics to connect the battery management system to the controller. Now both sides share one live picture of the pack.",
+  "de": "Ich habe die Schaltpläne gelesen, um das Batteriemanagementsystem mit dem Controller zu verbinden. Jetzt teilen beide Seiten ein gemeinsames Live-Bild des Akkus."
+ },
+ {
+  "title_en": "Launch control",
+  "title_de": "Launch Control",
+  "en": "Now the software. I wrote custom firmware logic for the VESC, in LispBM, running on the controller itself. At launch, it ramps the motor current instead of stepping it, and it watches the wheel. If the wheel accelerates faster than the current can explain, that's slip, so it backs off for a moment and ramps up again. No wheelspin, no wasted energy. All the power goes into acceleration.",
+  "de": "Jetzt die Software. Ich habe eigene Firmware-Logik für den VESC geschrieben, in LispBM, direkt auf dem Controller. Beim Start fährt sie den Motorstrom als Rampe hoch statt als Sprung und beobachtet das Rad. Beschleunigt das Rad schneller, als der Strom erklären kann, ist das Schlupf — dann nimmt sie kurz zurück und fährt wieder hoch. Kein Durchdrehen, keine verschwendete Energie. Die gesamte Leistung geht in die Beschleunigung."
+ },
+ {
+  "title_en": "Battery telemetry",
+  "title_de": "Akku-Telemetrie",
+  "en": "The battery side got custom firmware too. It streams live data from the pilot's pack: voltage, cell voltages, current, temperature and charge. If the cells get too hot, power is reduced step by step, never cut, so the pilot still reaches the finish. And the team can lower the limit remotely from the pit.",
+  "de": "Auch die Akkuseite bekam eine eigene Firmware. Sie überträgt Live-Daten aus dem Akku des Piloten: Spannung, Zellspannungen, Strom, Temperatur und Ladezustand. Werden die Zellen zu heiß, wird die Leistung schrittweise reduziert, nie abgeschaltet — so erreicht der Pilot trotzdem das Ziel. Und das Team kann das Limit aus der Box senken."
+ },
+ {
+  "title_en": "The numbers",
+  "title_de": "Die Zahlen",
+  "en": "Then we measured. Zero to sixty kilometres per hour: two point five two seconds. Zero to one hundred: under five point three seven seconds. On a scooter.",
+  "de": "Dann haben wir gemessen. Null auf sechzig Kilometer pro Stunde: zwei Komma fünf zwei Sekunden. Null auf hundert: unter fünf Komma drei sieben Sekunden. Auf einem Scooter."
+ },
+ {
+  "title_en": "What happened next",
+  "title_de": "Was danach geschah",
+  "en": "The scooter raced in Madrid. Companies started asking me to build software for their own projects. And my friend was signed by a Madrid racing team. Today he races electric unicycles and scooters.",
+  "de": "Der Scooter fuhr Rennen in Madrid. Firmen fragten mich daraufhin, Software für ihre eigenen Projekte zu entwickeln. Und mein Freund wurde von einem Madrider Rennteam verpflichtet. Heute fährt er Rennen auf Elektro-Einrädern und Scootern."
+ },
+ {
+  "title_en": "Hardware. Firmware. Results.",
+  "title_de": "Hardware. Firmware. Ergebnisse.",
+  "en": "Hardware, firmware, real results. Every step is documented in this repository. Thanks for watching.",
+  "de": "Hardware, Firmware, echte Ergebnisse. Jeder Schritt ist in diesem Repository dokumentiert. Danke fürs Zuschauen."
+ }
+]

@@ -2,130 +2,120 @@
 
 # Engineering-Log — Champion of Madrid
 
-Dieses Log dokumentiert jede Phase des Aufbaus: das Ziel, was gemacht wurde, warum es so gemacht wurde und was dabei gelernt wurde. Es ist so geschrieben, dass andere Ingenieurinnen und Ingenieure die Begründung nachvollziehen können — nicht nur das Ergebnis.
+Jede Phase des Aufbaus: das Ziel, was gemacht wurde, warum es so gemacht wurde und was dabei gelernt wurde — so geschrieben, dass andere Ingenieurinnen und Ingenieure die Begründung nachvollziehen können, nicht nur das Ergebnis.
 
 | Phase | Thema | Ergebnis |
 |---|---|---|
-| [0](#phase-0--anforderungen) | Anforderungen | Klare, prüfbare Ziele mit dem Piloten |
-| [1](#phase-1--zerlegung--fehleranalyse) | Zerlegung & Fehleranalyse | Schwachstellen im Strompfad identifiziert |
-| [2](#phase-2--hochstrom-neuverkabelung) | Hochstrom-Neuverkabelung | Weniger Widerstand, weniger Wärme, weniger Spannungseinbruch |
-| [3](#phase-3--verstärkung-der-leistungsstufe) | Verstärkung der Leistungsstufe | Phasen U/V/W tragen Rennstrom |
-| [4](#phase-4--akkupack) | Akkupack | Punktgeschweißter, niederohmiger Eigenbau |
-| [5](#phase-5--bms-integration-nach-schaltplan) | BMS-Integration | Verbindung BMS ↔ Controller nach Schaltplan |
-| [6](#phase-6--vesc-firmware-launch-control) | VESC-Firmware | Start ohne Durchdrehen |
-| [7](#phase-7--bms-firmware-telemetrie--thermoschutz) | BMS-Firmware | Live-Telemetrie, thermisches Leistungslimit |
-| [8](#phase-8--tests--ergebnisse) | Tests & Ergebnisse | 0–60 km/h 2,52 s · 0–100 km/h < 5,37 s |
+| [0](#phase-0--anforderungen) | Anforderungen | Prüfbare Ziele mit dem Piloten |
+| [1](#phase-1--serien-grenzen) | Serien-Grenzen | Verstärkte Werksplatinen brannten trotzdem → Controllerwechsel |
+| [2](#phase-2--ein-vesc-herz) | Controller | VESC-basierter MKS ESC 75200 |
+| [3](#phase-3--hochstrom-neuverkabelung) | Neuverkabelung | Weniger Widerstand, Wärme und Einbruch |
+| [4](#phase-4--akkupack) | Akku | Punktgeschweißter, niederohmiger Pack |
+| [5](#phase-5--schaltpläne--bms-integration) | Integration | Verbindung BMS ↔ Controller nach Schaltplan |
+| [6](#phase-6--vesc-firmware-launch-control) | Launch Control | Kein Durchdrehen |
+| [7](#phase-7--firmware-der-akkuseite-telemetrie-thermoschutz-fail-safe) | Telemetrie & Schutz | Live-Daten, Derating, Fail-Safe |
+| [8](#phase-8--tests--ergebnisse) | Ergebnisse | 0–60 km/h 2,52 s · 0–100 km/h < 5,37 s |
 | [9](#phase-9--wirkung) | Wirkung | Rennen in Madrid, Teamvertrag, Anfragen aus der Industrie |
 
 ---
 
 ## Phase 0 — Anforderungen
 
-Der Pilot wollte an der E-Scooter-Speed-Rennserie in Madrid teilnehmen. Gemeinsam haben wir „mach ihn schnell“ in Anforderungen übersetzt, die sich auf der Strecke prüfen lassen:
-
 | ID | Anforderung | Nachweis |
 |---|---|---|
 | R1 | Maximale Beschleunigung aus dem Stand | 0–60- und 0–100-km/h-Zeiten aus Logs |
-| R2 | Kein durchdrehendes Rad beim Start | Raddrehzahl vs. Fahrgeschwindigkeit auf den ersten Metern |
-| R3 | Leistung über das ganze Rennen | Keine Abschaltungen durch Spannungseinbruch, stabile Rundenzeiten |
+| R2 | Kein durchdrehendes Rad beim Start | Radbeschleunigung vs. Motorstrom auf den ersten Metern |
+| R3 | Leistung über das ganze Rennen | Keine Abschaltungen durch Spannungseinbruch |
 | R4 | Akkuzustand für das Team in Echtzeit sichtbar | Live-Telemetrie während der Läufe |
 | R5 | Überhitzung darf das Rennen nicht beenden | Progressive Leistungsbegrenzung statt Abschaltung |
 
-**Warum das wichtig ist:** Jede spätere Entscheidung lässt sich auf eine dieser Zeilen zurückführen. Bei Zielkonflikten (z. B. Spitzenleistung vs. Akkutemperatur) entschieden die Anforderungen — R5 bevorzugt ausdrücklich das *Ankommen* gegenüber der Spitzenleistung.
+Jeder spätere Zielkonflikt lässt sich auf diese Tabelle zurückführen. R5 bevorzugt ausdrücklich das *Ankommen* gegenüber der Spitzenleistung.
 
-## Phase 1 — Zerlegung & Fehleranalyse
+## Phase 1 — Serien-Grenzen
 
-**Was:** Der Scooter wurde vollständig zerlegt: Trittbrett, Controller, Cockpit, Kabelbaum und Akku.
+**Ausgangspunkt:** ein Serien-Scooter mit 60 V — Minimotors-Akku **16S6P, 60 V, 24 Ah** und ein Werkscontroller.
 
-**Befunde:**
-- Die Leistungsstufe des Serien-Controllers zeigte überhitzte und verbrannte Stellen — das typische Zeichen für einen Strompfad, der für die Last zu dünn ist.
-- Serienkabel und -stecker sind für den Stadtverkehr ausgelegt; bei Rennströmen werden sie zu einem Widerstand in Reihe mit dem Motor.
-- Der Serienakku und seine Schutzschaltung waren nicht für dauerhaften Rennstrom ausgelegt.
+**Was:** Die Leistungsstufe des Werkscontrollers hat dünne Kupferbahnen. Die Phasenausgänge **U, V, W** und die Versorgungsschiene wurden mit massiven, über die ganze Länge verlöteten Stromschienen verstärkt; Signalleitungen wurden bei Bedarf direkt an die Pads der Platine gelötet.
 
-**Entscheidung:** **zuerst den Strompfad** reparieren (Kabel → Leistungsstufe → Akku), **dann die Software**. Firmware kann kein Kupfer ersetzen, das Strom in Wärme verwandelt.
+**Befund:** Die Verstärkung erhöhte den tragbaren Strom — aber unter Rennstrom brannte selbst eine verstärkte Platine durch. Und ein Werkscontroller ist eine geschlossene Box: Sein Regelverhalten lässt sich nicht ändern.
 
-<img src="../assets/photos/04-stock-controller-burnt.jpg" width="45%" alt="Durchgebrannte Serien-Leistungsstufe" /> <img src="../assets/photos/03-controller-kit.jpg" width="45%" alt="Serien-Controller-Kit" />
+**Entscheidung:** Controller ersetzen. Erst den Strompfad, dann die Software — Firmware kann kein Kupfer ersetzen, das Strom in Wärme verwandelt.
 
-## Phase 2 — Hochstrom-Neuverkabelung
+<img src="../assets/photos/05-reinforced-power-stage.jpg" width="32%" alt="Verstärkte Leistungsstufe" /> <img src="../assets/photos/06-reinforced-phases.jpg" width="32%" alt="Phasen U, V, W verstärkt" /> <img src="../assets/photos/04-stock-controller-burnt.jpg" width="32%" alt="Verstärkte Platine, unter Rennstrom durchgebrannt" />
 
-**Was:** Hauptleitungen des Akkus und Motorphasen wurden durch dickere, hochflexible **Silikonleitung** ersetzt; die Verbindungen wurden auf massive Hochstromstecker (XT90-Klasse) umgestellt und sauber verlötet.
+## Phase 2 — Ein VESC-Herz
 
-**Warum:**
-- Ohmsche Verluste: **P = I² · R**. Doppelter Strom bedeutet vierfache Wärme in derselben Leitung — bei Rennströmen ist der Querschnitt entscheidend.
-- Geringerer Widerstand bedeutet auch **weniger Spannungsabfall**: Der Controller sieht eine höhere, stabilere Spannung, der Motor bekommt mehr Leistung.
-- Silikonisolierung bleibt flexibel und hält hohe Temperaturen aus — ideal für ein vibrierendes, heißes Trittbrett.
+**Was:** Der Rennaufbau wechselte auf einen **Makerbase MKS ESC 75200**, einen VESC-basierten Controller.
+
+| Kennwert | Wert |
+|---|---|
+| Spannung | bis 84 V (20S) |
+| Strom | 200 A Dauerstrom (kühlungsabhängig), 300 A Spitze |
+| MCU | STM32F405 (Cortex-M4F) |
+| Firmware | offene VESC-Firmware, LispBM-Skripte auf dem Controller |
+
+**Warum:** Stromreserve gegenüber dem 16S-Seriensystem, feldorientierte Regelung und — entscheidend für dieses Projekt — eine offene Firmware-Plattform, auf der meine eigene Regelungslogik direkt auf dem Controller läuft.
+
+<img src="../assets/photos/08-vesc-mks-75200.jpg" width="55%" alt="MKS ESC 75200" />
+
+## Phase 3 — Hochstrom-Neuverkabelung
+
+**Was:** Hauptleitungen und Phasenverkabelung durch dicke, hochflexible **Silikonleitung** ersetzt; Verbindungen auf **XT90**-Hochstromstecker umgestellt und sauber verlötet.
+
+**Warum:** Ohmsche Verluste: **P = I²·R** — doppelter Strom, vierfache Wärme in derselben Leitung. Geringerer Widerstand bedeutet auch weniger Spannungsabfall. Silikonisolierung bleibt flexibel und hitzefest auf einem vibrierenden Trittbrett.
 
 **Erkenntnis:** Der günstigste Leistungsgewinn in einem E-Fahrzeug ist oft Kupfer, nicht Code.
 
-<img src="../assets/photos/07-silicone-wire.jpg" width="45%" alt="Silikonleitung" /> <img src="../assets/photos/08-xt90-phase-wiring.jpg" width="45%" alt="XT90 und Phasenverkabelung" />
-
-## Phase 3 — Verstärkung der Leistungsstufe
-
-**Was:** Auf der Controllerplatine wurden die Kupferbahnen der drei Motorphasen (**U, V, W**) und der Versorgungsschiene mit massiven, über die ganze Länge verlöteten Stromschienen verstärkt.
-
-**Warum:** Leiterbahnen haben einen festen Kupferquerschnitt. Unter Rennstrom erwärmen sie sich, der Widerstand steigt, und sie können durchbrennen. Eine aufgelötete Stromschiene ergänzt Querschnitt genau dort, wo der Strom fließt.
-
-**Wie:**
-1. Bahnbereiche reinigen und freilegen.
-2. Bahnen vorverzinnen, massive Leiter auflegen und über die volle Länge verlöten.
-3. Auf Brücken zu Nachbarpads prüfen; Durchgang und Isolation messen.
-
-<img src="../assets/photos/06-controller-reinforced-traces.jpg" width="60%" alt="Verstärkte Phasen U, V, W" />
+<img src="../assets/photos/09-silicone-wire.jpg" width="40%" alt="Silikonleitung" /> <img src="../assets/photos/10-xt90-wiring.jpg" width="40%" alt="XT90-Verkabelung" />
 
 ## Phase 4 — Akkupack
-
-**Was:** Aus Li-Ionen-Zellen wurde ein eigener Akku gebaut: Zellen sortiert, in Halter gesetzt und mit **Nickelband punktgeschweißt**.
-
-**Warum Punktschweißen statt Löten:**
-- Eine Schweißung gibt ihre Energie in Millisekunden ab — die Wärme dringt nicht in die Zelle ein. Direktes Löten an der Zelle kann sie innerlich schädigen.
-- Geschweißte Verbindungen sind unter Vibration mechanisch fest und haben einen niedrigen, reproduzierbaren Widerstand.
 
 **Ablauf:**
 1. **Sortieren**, damit die Parallelgruppen zueinander passen.
 2. **Auslegen** der Zellen in Haltern nach dem Seriell-/Parallelplan.
-3. **Schweißen** des Nickelbands an jedem Zellpol, mehrere Punkte pro Kontakt.
-4. **Prüfen** jeder Verbindung, dann Balancer-Leitungen für das BMS anbringen.
-5. **Isolieren** und den Akku für den Einbau ins Trittbrett schützen.
+3. **Punktschweißen** des Nickelbands an jedem Pol, mehrere Punkte pro Kontakt.
+4. **Prüfen** jeder Verbindung, Balancer-Leitungen für das BMS anbringen.
+5. **Isolieren** und den Akku für das Trittbrett schützen.
 
-<img src="../assets/photos/10-cell-layout-spot-welder.jpg" width="32%" alt="Zellanordnung und Punktschweißgerät" /> <img src="../assets/photos/11-nickel-strip.jpg" width="32%" alt="Nickelband" /> <img src="../assets/photos/12-welded-pack.jpg" width="32%" alt="Geschweißter Akku" />
+**Warum Schweißen statt Löten:** Eine Punktschweißung gibt ihre Energie in Millisekunden ab, die Wärme dringt nicht in die Zelle ein; die Verbindungen sind unter Vibration fest und niederohmig.
 
-## Phase 5 — BMS-Integration nach Schaltplan
+<img src="../assets/photos/12-cells-spot-welder.jpg" width="32%" alt="Zellen und Punktschweißgerät" /> <img src="../assets/photos/13-nickel-strip.jpg" width="32%" alt="Nickelband" /> <img src="../assets/photos/14-welded-pack.jpg" width="32%" alt="Geschweißter Akku" />
 
-**Was:** Das Batteriemanagementsystem wurde im Akku verdrahtet und an den Controller angeschlossen.
+## Phase 5 — Schaltpläne & BMS-Integration
 
-**Wie:** Durch **Lesen der Schaltpläne** der BMS-Platine und der Controller-Anschlüsse wurden die richtigen Pins für Versorgung, Masse und Daten identifiziert. Balancer-Leitungen gehen an jede Seriengruppe, Temperatursensoren sitzen an den Zellen, die am heißesten werden, die Datenleitung verbindet BMS und Controller.
+**Was:** Anhand der Schaltpläne wurden die richtigen Pins für Versorgung, Masse und Daten identifiziert und das Batteriemanagementsystem mit dem Controller verbunden.
 
-**Warum:** Das BMS kennt Zellspannungen und -temperaturen, der Controller kennt Strom und Geschwindigkeit. Erst zusammen ergibt sich das vollständige Bild — und nur wenn beide verbunden sind, kann Software darauf reagieren (Phasen 6 und 7).
+**Warum:** Das BMS kennt Zellspannungen und Temperaturen, der Controller kennt Strom und Geschwindigkeit. Erst zusammen ergibt sich das vollständige Bild — und nur verbunden kann Software darauf reagieren (Phasen 6–7).
 
-<img src="../assets/photos/13-bms-pack-wiring.jpg" width="32%" alt="BMS-Verdrahtung" /> <img src="../assets/photos/14-finished-pack.jpg" width="32%" alt="Fertiger Akku" /> <img src="../assets/photos/15-deck-integration.jpg" width="32%" alt="Integration im Trittbrett" />
+<img src="../assets/photos/07-controller-signal-pads.jpg" width="45%" alt="Signalleitungen an Controller-Pads" />
 
 ## Phase 6 — VESC-Firmware: Launch Control
 
-**Problem:** Ein Nabenmotor erzeugt bei vollem Strom im Stand mehr Drehmoment, als der Reifen übertragen kann. Der Überschuss lässt das Rad durchdrehen: Zeit, Energie und Reifen gehen verloren.
+**Problem:** Im Stand erzeugt ein Nabenmotor bei vollem Strom mehr Drehmoment, als der Reifen übertragen kann — der Überschuss lässt das Rad durchdrehen.
 
-**Ansatz (siehe [`firmware/vesc/launch_control.lisp`](../../firmware/vesc/launch_control.lisp)):**
-1. **Stromrampe:** Beim Start folgt das Motorstromlimit einer abgestimmten Rampe statt eines Sprungs.
-2. **Schlupferkennung:** Die Firmware vergleicht die gemessene Radbeschleunigung mit der Beschleunigung, die der Strom erzeugen sollte. Ein plötzlicher Sprung der Raddrehzahl ohne passende Fahrzeugbeschleunigung bedeutet Schlupf.
-3. **Erholung:** Bei Schlupf wird das Stromlimit kurz gesenkt und dann wieder hochgefahren — der Controller „sucht“ die Haftgrenze viele Male pro Sekunde.
-4. **Übergabe:** Oberhalb einer Geschwindigkeitsschwelle übergibt der Launch-Modus an die normalen Stromlimits.
+**Ansatz ([`launch_control.lisp`](../../firmware/vesc/launch_control.lisp)):**
+1. **Stromrampe** statt Sprung beim Start.
+2. **Schlupferkennung:** Die tiefpassgefilterte Radbeschleunigung wird mit der Beschleunigung verglichen, die der Motorstrom erklärt. Sprung der Radbeschleunigung ohne passenden Strom = Schlupf.
+3. **Erholung:** Limit kurz senken, wieder hochfahren — der Controller sucht die Haftgrenze 200-mal pro Sekunde.
+4. **Übergabe** an die normalen Limits oberhalb von ca. 60 km/h.
 
-**Abstimmung:** iterativ auf der Strecke — eine Änderung pro Lauf, Logs Lauf für Lauf verglichen.
+**Details:** Die rohe Ableitung bei 200 Hz ist zu verrauscht, daher der Filter; `conf-set` ändert die Motorkonfiguration, daher nur bei echten Änderungen schreiben; das Modul läuft in einem eigenen Thread und lässt sich mit dem BMS-Modul zu einem Programm (`race.lisp`) kombinieren.
 
-## Phase 7 — BMS-Firmware: Telemetrie & Thermoschutz
+## Phase 7 — Firmware der Akkuseite: Telemetrie, Thermoschutz, Fail-Safe
 
-**Telemetrie:** Die eigene BMS-Firmware stellt Packspannung, minimale/maximale Zellspannung, Strom, Zelltemperatur und Ladezustand bereit; diese werden live übertragen, sodass das Team den Akku des Piloten während des Rennens verfolgen kann.
+**Telemetrie:** ein 28-Byte-Rahmen mit 10 Hz — max. Zelltemperatur, Packspannung, min./max. Zellspannung, Strom, SoC, angewandte Leistungsskala.
 
-**Thermoschutz (siehe [`firmware/vesc/bms_guard.lisp`](../../firmware/vesc/bms_guard.lisp)):**
-- Unter `T_warn`: volle Leistung.
-- Zwischen `T_warn` und `T_max`: Das Stromlimit des Controllers wird linear reduziert.
-- Über `T_max`: Eine Mindestleistung bleibt erhalten — der Pilot kann **das Ziel erreichen**.
-- Zusätzlich kann das Team das Limit aus der Ferne senken.
+**Thermoschutz ([`bms_guard.lisp`](../../firmware/vesc/bms_guard.lisp)):** volle Leistung unter `T_warn`, lineares Derating bis zu einer **Untergrenze von 40 %** bei `T_max` — der Pilot erreicht immer das Ziel.
 
-**Warum Derating statt Abschaltung:** Ein plötzlicher Leistungsabfall bei hoher Geschwindigkeit ist gefährlich und beendet das Rennen. Ein progressives Limit schützt die Zellen *und* hält den Piloten im Rennen (Anforderung R5).
+**Fernlimit:** Das Team kann das Limit senken; es verfällt nach 30 s ohne Aktualisierung.
+
+**Fail-Safe:** Sendet das BMS nicht mehr (`bms-msg-age` > 2 s), gilt ein konservatives festes Limit. Fehlende Daten werden als Nullen gelesen — eine Zelle mit 0 V sähe sonst wie ein massiver Spannungseinbruch aus. Nicht vertrauenswürdige Daten werden nie als echte behandelt.
+
+**Warum Derating statt Abschaltung:** Ein plötzlicher Leistungsabfall bei hoher Geschwindigkeit ist gefährlich und beendet das Rennen (R5).
 
 ## Phase 8 — Tests & Ergebnisse
 
-Die Beschleunigung wurde aus geloggten Geschwindigkeitsdaten gemessen (`tools/accel_timer.py` berechnet die Zeiten, indem es den exakten Durchgang jeder Geschwindigkeitsschwelle interpoliert).
+Die Beschleunigung wurde aus geloggten Geschwindigkeitsdaten gemessen; `tools/accel_timer.py` interpoliert den exakten Durchgang jeder Schwelle.
 
 | Kennzahl | Ergebnis |
 |---|---|
@@ -136,13 +126,14 @@ Die Beschleunigung wurde aus geloggten Geschwindigkeitsdaten gemessen (`tools/ac
 
 - Der Scooter **fuhr Rennen in Madrid**.
 - Nach dem Projekt **kamen Firmen auf mich zu**, damit ich Software für ihre eigenen Projekte entwickle.
-- Der Pilot **wurde in ein Madrider Rennteam aufgenommen** und fährt heute Rennen auf Elektro-Einrädern und E-Scootern.
+- Der Pilot **wurde von einem Madrider Rennteam verpflichtet** und fährt heute Rennen auf Elektro-Einrädern und E-Scootern.
 
 ---
 
 ### Erkenntnisse
 
-1. **Erst die Physik, dann die Software.** Kupfer, Verbindungen und Kühlung setzen die Obergrenze; die Firmware bringt einen nah heran.
-2. **Teilsysteme verbinden.** Ein BMS, das nur schützt, ist gut; ein BMS, das mit dem Controller spricht, ermöglicht es, Leistung zu *managen*, statt sie zu verlieren.
-3. **Auf das Ankommen auslegen.** Graceful Degradation (Derating) schlägt harte Grenzen — im Rennsport genauso wie in Produktivsystemen.
-4. **Alles messen.** Jeder Abstimmungsschritt wurde anhand von Logdaten bewertet, nicht nach Gefühl.
+1. **Erst die Physik, dann die Software.** Kupfer, Verbindungen und Kühlung setzen die Obergrenze.
+2. **Wissen, wann Flicken aufhört.** Eine Werksplatine zu verstärken ist eine Reparatur; ein Rennen braucht Reserve und Kontrolle — also ein VESC.
+3. **Teilsysteme verbinden.** Ein BMS, das mit dem Controller spricht, ermöglicht es, Leistung zu managen statt zu verlieren.
+4. **Auf Ankommen und auf Ausfälle auslegen.** Derating, Timeouts und Misstrauen gegenüber fehlenden Daten schlagen harte Grenzen.
+5. **Alles messen.** Jeder Abstimmungsschritt wurde anhand von Logdaten bewertet.

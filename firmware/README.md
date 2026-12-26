@@ -2,23 +2,28 @@
 
 # Firmware
 
-Two LispBM scripts run on the VESC motor controller and document the control approach used on the race scooter.
+Two LispBM modules for the VESC-based **MKS ESC 75200** document the control approach of the race scooter.
 
 | File | Purpose |
 |---|---|
-| [`vesc/launch_control.lisp`](vesc/launch_control.lisp) | Launch / traction logic: ramps the motor-current limit at a standing start, detects wheel slip and backs off, hands over to normal limits above ~60 km/h |
-| [`vesc/bms_guard.lisp`](vesc/bms_guard.lisp) | Reads BMS data, streams a 28-byte telemetry frame to the app at 10 Hz, derates the battery-current limit with temperature, accepts a remote power cap from the team |
+| [`vesc/launch_control.lisp`](vesc/launch_control.lisp) | Launch / traction: ramps the motor-current limit at a standing start, detects slip from filtered wheel acceleration vs. motor current, backs off and recovers, hands over to normal limits above ~60 km/h |
+| [`vesc/bms_guard.lisp`](vesc/bms_guard.lisp) | Reads BMS data, streams a 28-byte telemetry frame at 10 Hz, derates the battery-current limit with temperature (40 % floor), accepts a remote power cap, fails safe when BMS data or the team link disappears |
+| [`vesc/race.lisp`](vesc/race.lisp) | **Generated** — both modules as the single program VESC Tool uploads (`python scripts/build_firmware.py`; CI fails if it is stale) |
 
-> **Status:** reference implementation of the approach. All thresholds are placeholders — they **must** be tuned on the actual vehicle (motor, wheel, tyre, rider, surface). Never test on public roads.
+> **Status:** documented reference implementation of the approach. All thresholds are placeholders and **must** be tuned on the actual vehicle (motor, wheel, tyre, rider, surface). Closed track only.
 
-## How the launch logic works
+## Why one combined program
+
+VESC runs one LispBM program at a time. Each module therefore starts its own thread with `(spawn …)` instead of blocking in a top-level loop, so the two files can simply be concatenated.
+
+## Launch logic
 
 ```mermaid
 stateDiagram-v2
     [*] --> Idle
     Idle --> Launch: speed < arm speed
     Launch --> Launch: grip → scale += ramp·dt
-    Launch --> Launch: slip (a_meas > k·a_exp) → scale ×= cut
+    Launch --> Launch: slip (a_filt > ratio·a_exp) → scale ×= cut
     Launch --> Cruise: speed > exit speed
     Cruise --> Idle: stop
 ```
@@ -27,11 +32,13 @@ stateDiagram-v2
 |---|---|---|
 | `lc-ramp-start` | current scale at the first instant | raise until the first metre starts to slip, then back off |
 | `lc-ramp-rate` | how fast the limit climbs while gripping | faster = more aggressive; watch logs for repeated slip events |
-| `lc-slip-ratio` | measured / expected acceleration that counts as slip | lower = more sensitive; too low causes false cuts |
+| `lc-slip-ratio` | filtered / expected acceleration that counts as slip | lower = more sensitive; too low causes false cuts |
 | `lc-slip-cut` | reduction factor on slip | 0.6–0.8 is a typical starting range |
 | `lc-k-accel` | expected m/s² per motor amp | fit from a clean (no-slip) log: acceleration vs. current |
+| `lc-alpha` | low-pass factor of the acceleration estimate | higher = faster but noisier |
+| `lc-write-step` | minimum change before `conf-set` is called | keeps configuration writes rare |
 
-## Telemetry frame (`bms_guard.lisp`)
+## Telemetry frame (`bms_guard.lisp`, 10 Hz)
 
 | Offset | Type | Field |
 |---|---|---|
@@ -43,27 +50,30 @@ stateDiagram-v2
 | 20 | f32 | state of charge (0–1) |
 | 24 | f32 | applied power scale (0–1) |
 
-Remote command (app → controller): **1 byte**, `0…100` = power cap in percent (clamped to the floor).
+All measurement fields are `-1.0` while BMS data is missing. Remote command (app → controller): **1 byte**, `0…100` = power cap in percent (clamped to the floor, expires after 30 s).
 
 ## Requirements
 
-- VESC firmware **7.01+** for `l-in-current-max-scale` (on older firmware use `l-current-max-scale`)
-- `bms-v-cell-min/max` require firmware **6.06+**
-- Motor poles, wheel diameter and gearing set correctly (needed for `get-speed`)
+- VESC firmware **7.01+** for `l-in-current-max-scale` (older firmware: use `l-current-max-scale`)
+- `bms-v-cell-min/max` need **6.06+**
+- Motor poles, wheel diameter and gearing configured (needed for `get-speed`)
 
 ---
 
 ## 🇩🇪 Deutsch
 
-Zwei LispBM-Skripte laufen auf dem VESC-Motorcontroller und dokumentieren den Regelungsansatz des Renn-Scooters.
+Zwei LispBM-Module für den VESC-basierten **MKS ESC 75200** dokumentieren den Regelungsansatz des Renn-Scooters.
 
 | Datei | Zweck |
 |---|---|
-| [`vesc/launch_control.lisp`](vesc/launch_control.lisp) | Launch-/Traktionslogik: fährt das Motorstromlimit beim stehenden Start als Rampe hoch, erkennt Radschlupf und nimmt zurück, übergibt oberhalb von ca. 60 km/h an die normalen Limits |
-| [`vesc/bms_guard.lisp`](vesc/bms_guard.lisp) | Liest BMS-Daten, sendet mit 10 Hz einen 28-Byte-Telemetrierahmen an die App, reduziert das Akkustromlimit temperaturabhängig und nimmt ein Leistungslimit des Teams aus der Ferne an |
+| [`vesc/launch_control.lisp`](vesc/launch_control.lisp) | Launch/Traktion: Motorstromlimit als Rampe beim stehenden Start, Schlupferkennung aus gefilterter Radbeschleunigung vs. Motorstrom, Zurücknehmen und Erholen, Übergabe an normale Limits ab ca. 60 km/h |
+| [`vesc/bms_guard.lisp`](vesc/bms_guard.lisp) | Liest BMS-Daten, sendet einen 28-Byte-Telemetrierahmen mit 10 Hz, reduziert das Akkustromlimit temperaturabhängig (Untergrenze 40 %), nimmt ein Fernlimit an, reagiert ausfallsicher, wenn BMS-Daten oder die Teamverbindung fehlen |
+| [`vesc/race.lisp`](vesc/race.lisp) | **Erzeugt** — beide Module als ein Programm für VESC Tool (`python scripts/build_firmware.py`; die CI schlägt fehl, wenn die Datei veraltet ist) |
 
-> **Status:** Referenzimplementierung des Ansatzes. Alle Schwellwerte sind Platzhalter und **müssen** am echten Fahrzeug abgestimmt werden (Motor, Rad, Reifen, Fahrer, Untergrund). Niemals im öffentlichen Straßenverkehr testen.
+> **Status:** dokumentierte Referenzimplementierung des Ansatzes. Alle Schwellwerte sind Platzhalter und **müssen** am echten Fahrzeug abgestimmt werden. Nur auf abgesperrter Strecke.
 
-**Abstimmung in Kürze:** `lc-ramp-start` erhöhen, bis der erste Meter zu rutschen beginnt, dann zurücknehmen · `lc-ramp-rate` bestimmt die Aggressivität · `lc-slip-ratio` ist die Empfindlichkeit der Schlupferkennung · `lc-k-accel` aus einem sauberen Log (Beschleunigung vs. Strom) bestimmen.
+**Warum ein kombiniertes Programm:** VESC führt immer nur ein LispBM-Programm aus. Jedes Modul startet daher einen eigenen Thread mit `(spawn …)`, sodass beide Dateien einfach aneinandergehängt werden können.
+
+**Abstimmung in Kürze:** `lc-ramp-start` erhöhen, bis der erste Meter zu rutschen beginnt, dann zurücknehmen · `lc-ramp-rate` bestimmt die Aggressivität · `lc-slip-ratio` ist die Empfindlichkeit · `lc-k-accel` aus einem sauberen Log bestimmen · `lc-alpha` ist der Tiefpassfaktor.
 
 **Voraussetzungen:** VESC-Firmware **7.01+** für `l-in-current-max-scale` (ältere Firmware: `l-current-max-scale`), `bms-v-cell-min/max` ab **6.06**, korrekt eingestellte Polzahl, Raddurchmesser und Übersetzung.

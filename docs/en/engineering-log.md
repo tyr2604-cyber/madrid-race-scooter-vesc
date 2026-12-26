@@ -2,130 +2,120 @@
 
 # Engineering log — Champion of Madrid
 
-This log documents every phase of the build: the goal, what was done, why it was done that way, and what was learned. It is written so that another engineer can follow the reasoning, not just the result.
+Every phase of the build: the goal, what was done, why it was done that way, and what was learned — written so another engineer can follow the reasoning, not just the result.
 
 | Phase | Topic | Outcome |
 |---|---|---|
-| [0](#phase-0--requirements) | Requirements | Clear, testable goals with the pilot |
-| [1](#phase-1--teardown--failure-analysis) | Teardown & failure analysis | Weak points identified in the current path |
-| [2](#phase-2--high-current-rewiring) | High-current rewiring | Lower resistance, less heat, less sag |
-| [3](#phase-3--power-stage-reinforcement) | Power-stage reinforcement | Phases U/V/W carry race current |
-| [4](#phase-4--battery-pack) | Battery pack | Spot-welded, low-resistance custom pack |
-| [5](#phase-5--bms-integration-from-schematics) | BMS integration | BMS ↔ controller link from the schematics |
-| [6](#phase-6--vesc-firmware-launch-control) | VESC firmware | Launch without wheelspin |
-| [7](#phase-7--bms-firmware-telemetry--thermal-guard) | BMS firmware | Live telemetry, thermal power limit |
-| [8](#phase-8--testing--results) | Testing & results | 0–60 km/h 2.52 s · 0–100 km/h < 5.37 s |
+| [0](#phase-0--requirements) | Requirements | Testable goals agreed with the pilot |
+| [1](#phase-1--stock-limits) | Stock limits | Reinforced factory boards still burned → controller swap |
+| [2](#phase-2--a-vesc-heart) | Controller | VESC-based MKS ESC 75200 |
+| [3](#phase-3--high-current-rewiring) | Rewiring | Less resistance, less heat, less sag |
+| [4](#phase-4--battery-pack) | Battery | Spot-welded, low-resistance pack |
+| [5](#phase-5--schematics--bms-integration) | Integration | BMS ↔ controller link from the schematics |
+| [6](#phase-6--vesc-firmware-launch-control) | Launch control | No wheelspin |
+| [7](#phase-7--bms-side-firmware-telemetry-thermal-guard-fail-safe) | Telemetry & guard | Live data, derating, fail-safe |
+| [8](#phase-8--testing--results) | Results | 0–60 km/h 2.52 s · 0–100 km/h < 5.37 s |
 | [9](#phase-9--impact) | Impact | Madrid races, team contract, industry requests |
 
 ---
 
 ## Phase 0 — Requirements
 
-The pilot wanted to race in the Madrid e-scooter speed series. Together we turned "make it fast" into requirements that can be checked on a track:
-
 | ID | Requirement | How it is verified |
 |---|---|---|
 | R1 | Maximum acceleration off the line | 0–60 and 0–100 km/h times from logs |
-| R2 | No wheelspin at launch | Wheel speed vs. ground speed in the first metres |
-| R3 | Power available for the whole race | No sag-induced cut-outs, stable lap pace |
+| R2 | No wheelspin at launch | Wheel acceleration vs. motor current in the first metres |
+| R3 | Power available for the whole race | No sag-induced cut-outs, stable pace |
 | R4 | Battery state visible to the team in real time | Live telemetry during runs |
 | R5 | Overheating must not end the race | Progressive power limit instead of shutdown |
 
-**Why it matters:** every later decision traces back to one of these lines. When a trade-off came up (e.g. peak power vs. pack temperature), the requirements decided it — R5 explicitly prefers *finishing* over peak power.
+Every later trade-off traces back to this table. R5 explicitly prefers *finishing* over peak power.
 
-## Phase 1 — Teardown & failure analysis
+## Phase 1 — Stock limits
 
-**What:** the scooter was fully disassembled: deck, controller, cockpit, wiring loom and battery.
+**Starting point:** a stock 60 V scooter — Minimotors **16S6P, 60 V, 24 Ah** pack and a factory controller.
 
-**Findings:**
-- The stock controller's power stage showed overheated and burnt areas — the classic sign of a current path that is too thin for the load.
-- Stock wiring and connectors are sized for city riding; at race currents they become a resistor in series with the motor.
-- The stock battery and its protection were not designed for sustained race current.
+**What:** the factory controller's power stage has thin copper traces. The phase outputs **U, V, W** and the supply rail were reinforced with solid bus bars soldered along their full length; signal wires were soldered directly to the board's pads where needed.
 
-**Decision:** fix the **current path first** (wiring → power stage → battery), then the **software**. Firmware cannot compensate for copper that turns current into heat.
+**Finding:** the reinforcement raised the current a board could carry — but under race current even a reinforced board burned. And a factory controller is a closed box: its control behaviour cannot be changed.
 
-<img src="../assets/photos/04-stock-controller-burnt.jpg" width="45%" alt="Burnt stock power stage" /> <img src="../assets/photos/03-controller-kit.jpg" width="45%" alt="Stock controller kit" />
+**Decision:** replace the controller. Fix the current path first, then the software — firmware cannot compensate for copper that turns current into heat.
 
-## Phase 2 — High-current rewiring
+<img src="../assets/photos/05-reinforced-power-stage.jpg" width="32%" alt="Reinforced power stage" /> <img src="../assets/photos/06-reinforced-phases.jpg" width="32%" alt="Phases U, V, W reinforced" /> <img src="../assets/photos/04-stock-controller-burnt.jpg" width="32%" alt="Reinforced board burned under race current" />
 
-**What:** main battery leads and motor phase wires were replaced with thicker, high-strand **silicone** cable; connections were moved to solid high-current connectors (XT90 class) and soldered properly.
+## Phase 2 — A VESC heart
 
-**Why:**
-- Resistive loss is **P = I² · R**. Doubling the current quadruples the heat in the same wire — so at race currents, cross-section matters enormously.
-- Lower resistance also means **less voltage drop**, so the controller sees a higher, steadier voltage and the motor gets more power.
-- Silicone insulation stays flexible and tolerates high temperature, which suits a vibrating, hot deck.
+**What:** the race build moved to a **Makerbase MKS ESC 75200**, a VESC-based controller.
+
+| Spec | Value |
+|---|---|
+| Voltage | up to 84 V (20S) |
+| Current | 200 A continuous (cooling-dependent), 300 A peak |
+| MCU | STM32F405 (Cortex-M4F) |
+| Firmware | open VESC firmware, LispBM scripting on the controller |
+
+**Why:** current headroom over the stock 16S system, field-oriented control, and — decisive for this project — an open firmware platform that runs my own control logic directly on the controller.
+
+<img src="../assets/photos/08-vesc-mks-75200.jpg" width="55%" alt="MKS ESC 75200" />
+
+## Phase 3 — High-current rewiring
+
+**What:** main battery leads and phase wiring replaced with thick, high-strand **silicone** cable; connections moved to **XT90** high-current connectors and soldered properly.
+
+**Why:** resistive loss is **P = I²·R** — double the current, four times the heat in the same wire. Lower resistance also means less voltage drop, so the controller sees a higher, steadier voltage. Silicone insulation stays flexible and tolerates heat on a vibrating deck.
 
 **Lesson:** the cheapest performance gain in an EV is often copper, not code.
 
-<img src="../assets/photos/07-silicone-wire.jpg" width="45%" alt="Silicone wire" /> <img src="../assets/photos/08-xt90-phase-wiring.jpg" width="45%" alt="XT90 and phase wiring" />
-
-## Phase 3 — Power-stage reinforcement
-
-**What:** on the controller board, the copper traces of the three motor phases (**U, V, W**) and the supply rail were reinforced with solid bus bars soldered along their length.
-
-**Why:** PCB traces have a fixed copper cross-section. Under race current they heat up, the resistance rises, and they can burn through. A soldered bus bar adds cross-section exactly where the current flows.
-
-**How:**
-1. Clean and expose the trace areas.
-2. Pre-tin the traces, lay solid conductors along them, and flow solder to bond them over the full length.
-3. Inspect for bridges to neighbouring pads; check continuity and isolation.
-
-<img src="../assets/photos/06-controller-reinforced-traces.jpg" width="60%" alt="U, V, W phases reinforced" />
+<img src="../assets/photos/09-silicone-wire.jpg" width="40%" alt="Silicone cable" /> <img src="../assets/photos/10-xt90-wiring.jpg" width="40%" alt="XT90 wiring" />
 
 ## Phase 4 — Battery pack
 
-**What:** a custom pack was built from Li-ion cells: cells were sorted, placed in holders, and joined with **nickel strip by spot welding**.
-
-**Why spot welding instead of soldering:**
-- A spot weld delivers its energy in milliseconds, so heat does not soak into the cell — soldering directly on a cell can damage it internally.
-- Welded joints are mechanically strong under vibration and have low, repeatable resistance.
-
 **Process:**
-1. **Sort** the cells so that the parallel groups are matched.
+1. **Sort** the cells so the parallel groups are matched.
 2. **Lay out** the cells in holders according to the series/parallel plan.
-3. **Weld** nickel strip on every cell terminal, several welds per contact.
-4. **Inspect** each joint, then add balance leads for the BMS.
-5. **Insulate** and protect the pack for installation in the deck.
+3. **Spot-weld** nickel strip onto every terminal, several welds per contact.
+4. **Inspect** every joint, add balance leads for the BMS.
+5. **Insulate** and protect the pack for the deck.
 
-<img src="../assets/photos/10-cell-layout-spot-welder.jpg" width="32%" alt="Cell layout and spot welder" /> <img src="../assets/photos/11-nickel-strip.jpg" width="32%" alt="Nickel strip" /> <img src="../assets/photos/12-welded-pack.jpg" width="32%" alt="Welded pack" />
+**Why welding instead of soldering:** a spot weld delivers its energy in milliseconds, so heat does not soak into the cell; joints are strong under vibration and have low, repeatable resistance.
 
-## Phase 5 — BMS integration from schematics
+<img src="../assets/photos/12-cells-spot-welder.jpg" width="32%" alt="Cells and spot welder" /> <img src="../assets/photos/13-nickel-strip.jpg" width="32%" alt="Nickel strip" /> <img src="../assets/photos/14-welded-pack.jpg" width="32%" alt="Welded pack" />
 
-**What:** the battery management system was wired into the pack and connected to the controller.
+## Phase 5 — Schematics & BMS integration
 
-**How:** by **reading the schematics** of the BMS board and the controller's connectors, the correct pins for supply, ground and data were identified. Balance leads go to every series group; temperature sensors sit on the cells that run hottest; the data line connects BMS and controller.
+**What:** working from the schematics, the correct pins for supply, ground and data were identified and the battery management system was connected to the controller.
 
-**Why:** the BMS knows cell voltages and temperatures, the controller knows current and speed. Only together do they give the full picture — and only when they are connected can software act on it (Phases 6 and 7).
+**Why:** the BMS knows cell voltages and temperatures, the controller knows current and speed. Only together do they give the full picture — and only when connected can software act on it (Phases 6–7).
 
-<img src="../assets/photos/13-bms-pack-wiring.jpg" width="32%" alt="BMS wiring" /> <img src="../assets/photos/14-finished-pack.jpg" width="32%" alt="Finished pack" /> <img src="../assets/photos/15-deck-integration.jpg" width="32%" alt="Deck integration" />
+<img src="../assets/photos/07-controller-signal-pads.jpg" width="45%" alt="Signal wires on controller pads" />
 
 ## Phase 6 — VESC firmware: launch control
 
-**Problem:** a hub motor at full current produces more torque than the tyre can transfer at standstill. The surplus spins the wheel: time, energy and tyre are wasted.
+**Problem:** at standstill a hub motor at full current makes more torque than the tyre can transfer — the surplus spins the wheel.
 
-**Approach (see [`firmware/vesc/launch_control.lisp`](../../firmware/vesc/launch_control.lisp)):**
-1. **Current ramp:** during launch, the motor-current limit follows a tuned ramp instead of a step.
-2. **Slip detection:** the firmware compares the measured wheel acceleration with the acceleration the current should produce. A sudden jump in wheel speed without matching vehicle acceleration means slip.
-3. **Recovery:** on slip, the current limit is cut briefly and then ramped back up — the controller "searches" the grip limit many times per second.
-4. **Exit:** above a speed threshold, launch mode hands over to the normal current limits.
+**Approach ([`launch_control.lisp`](../../firmware/vesc/launch_control.lisp)):**
+1. **Current ramp** instead of a step during launch.
+2. **Slip detection:** the low-pass filtered wheel acceleration is compared with the acceleration the motor current explains. A jump in wheel acceleration without matching current = slip.
+3. **Recovery:** cut the limit briefly, ramp back up — the controller searches the grip limit 200 times a second.
+4. **Exit** to normal limits above ~60 km/h.
 
-**Tuning:** done iteratively on the track — one change per run, with logs compared run against run.
+**Engineering details:** the raw speed derivative at 200 Hz is too noisy, hence the filter; `conf-set` changes the motor configuration, so writes are rate-limited to real changes; the module runs in its own thread so it can be combined with the BMS module into one program (`race.lisp`).
 
-## Phase 7 — BMS firmware: telemetry & thermal guard
+## Phase 7 — BMS-side firmware: telemetry, thermal guard, fail-safe
 
-**Telemetry:** the custom BMS firmware publishes pack voltage, min/max cell voltage, current, cell temperature and state of charge, which are streamed live so the team can follow the pilot's battery during the race.
+**Telemetry:** a 28-byte frame at 10 Hz — max cell temperature, pack voltage, min/max cell voltage, current, SoC, applied power scale.
 
-**Thermal guard (see [`firmware/vesc/bms_guard.lisp`](../../firmware/vesc/bms_guard.lisp)):**
-- Below `T_warn`: full power.
-- Between `T_warn` and `T_max`: the controller's current limit is scaled down linearly.
-- Above `T_max`: a minimum power floor remains — the pilot can still **reach the finish**.
-- The team can additionally lower the limit remotely.
+**Thermal guard ([`bms_guard.lisp`](../../firmware/vesc/bms_guard.lisp)):** full power below `T_warn`, linear derating to a **40 % floor** at `T_max` — the pilot can always reach the finish.
 
-**Why derating instead of shutdown:** a sudden cut at speed is dangerous and ends the race. A progressive limit protects the cells *and* keeps the pilot in the race (requirement R5).
+**Remote cap:** the team can lower the limit; it expires after 30 s without refresh.
+
+**Fail-safe:** if the BMS stops sending (`bms-msg-age` > 2 s), a conservative fixed limit applies. Missing data reads as zeros — and a 0 V cell would otherwise look like severe sag. Untrusted data is never treated as real.
+
+**Why derating instead of shutdown:** a sudden cut at speed is dangerous and ends the race (R5).
 
 ## Phase 8 — Testing & results
 
-Acceleration was measured from logged speed data (`tools/accel_timer.py` computes the times by interpolating the exact crossing of each speed threshold).
+Acceleration was measured from logged speed data; `tools/accel_timer.py` interpolates the exact crossing of each speed threshold.
 
 | Metric | Result |
 |---|---|
@@ -136,13 +126,14 @@ Acceleration was measured from logged speed data (`tools/accel_timer.py` compute
 
 - The scooter **raced in Madrid**.
 - After the build, **companies approached me** to develop software for their own projects.
-- The pilot **was signed by a Madrid racing team** and now competes on electric unicycles and e-scooters.
+- The pilot **was signed by a Madrid racing team** and now races electric unicycles and e-scooters.
 
 ---
 
 ### Lessons learned
 
-1. **Fix physics before software.** Copper, joints and cooling set the ceiling; firmware gets you close to it.
-2. **Connect the subsystems.** A BMS that only protects is good; a BMS that talks to the controller lets you *manage* power instead of losing it.
-3. **Design for finishing.** Graceful degradation (derating) beats hard limits in racing as much as in production systems.
-4. **Measure everything.** Every tuning step was judged by logged data, not by feel.
+1. **Fix physics before software.** Copper, joints and cooling set the ceiling.
+2. **Know when to stop patching.** Reinforcing a factory board is a repair; a race needs headroom and control — that meant a VESC.
+3. **Connect the subsystems.** A BMS that talks to the controller lets you manage power instead of losing it.
+4. **Design for finishing and for failure.** Derating, timeouts and distrust of missing data beat hard limits.
+5. **Measure everything.** Every tuning step was judged by logged data.
