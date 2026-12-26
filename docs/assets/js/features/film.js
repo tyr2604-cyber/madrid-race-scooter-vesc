@@ -21,7 +21,7 @@ export function initFilm() {
     overlay.hidden = false;
     requestAnimationFrame(() => overlay.classList.add("on"));
     unlock = lockScroll();
-    video.play().catch(() => { /* autoplay with sound can be refused: controls stay visible */ });
+    video.play().catch(() => video.load());   // autoplay refused → still load, the play button is ready
     $(".cinema-close", overlay).focus();
   }
 
@@ -34,7 +34,7 @@ export function initFilm() {
     returnFocus?.focus();
   }
 
-  trigger.addEventListener("click", open);
+  [trigger, ...document.querySelectorAll("[data-film-open]")].forEach((el) => el.addEventListener("click", open));
   $(".cinema-close", overlay).addEventListener("click", close);
   overlay.addEventListener("click", (e) => { if (e.target === overlay) close(); });
   document.addEventListener("keydown", (e) => {
