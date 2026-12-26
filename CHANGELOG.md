@@ -7,13 +7,6 @@
 - **Project page:** film opens in a cinema overlay and loads only on click; swipe in the photo viewer (left/right, down to close) and in the overlay; responsive WebP photos; narrator loop plays only on screen; impact cards in the new order; BMS schematic instead of the photo.
 - **Code:** page script split into ES modules (`core/`, `features/`); new `ARCHITECTURE.md`; CI also lints `scripts/`, parses the JavaScript and checks every local link.
 
-## 3.0.0 — 2026-12-26
-- **Film v4 (3:37):** opens with an animated blueprint of the scooter (real photo only after it); new "Repairs first" chapter with animated failure cards; the BMS is drawn as a schematic on the cells (photo removed); animated podium; ending reordered: 01 lots of firmware orders · 02 learned a lot · 03 racing contract.
-- **Astra** now has two layers: the hand leaves the chin and gestures while explaining, on top of lip-sync, blinks, head and body motion.
-- **New soundtrack:** upbeat 120 BPM track (kick, clap, hats, bass, arpeggio, hook) instead of the slow pad.
-- **Project page:** film opens in a cinema overlay and loads only on click; swipe in the photo viewer (left/right, down to close) and in the overlay; responsive WebP photos (~70 % lighter); narrator loop plays only on screen; impact cards in the new order; BMS schematic instead of the photo.
-- **Code:** page script split into ES modules (`core/`, `features/`); new `ARCHITECTURE.md`; CI also lints `scripts/`, parses the JavaScript and checks every local link.
-
 ## 2.1.0 — 2026-12-26
 - **Race results added everywhere** (README EN/DE, logs, site, film): number 043, prize places, the pilot's racing contract with a Madrid team, and the new firmware orders that followed.
 - **Six new photos** from the race and the race pack: race number 043, the 043 scooter, race start (unicycle class), the race scooter in Madrid, cells in assembly, smart BMS with 10 AWG leads. New "Race day" section on the site; photo inventory in `docs/assets/photos/README.md`.
