@@ -17,6 +17,8 @@ concurrency:
 
 jobs:
   deploy:
+    # GitHub Pages needs a public repository on the free plan: skip while private
+    if: ${{ !github.event.repository.private }}
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
