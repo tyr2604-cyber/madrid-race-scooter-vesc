@@ -37,6 +37,7 @@
     <a href="#numbers" data-i18n="nav.results">{{nav.results}}</a>
     <a href="#build" data-i18n="nav.build">{{nav.build}}</a>
     <a href="#firmware" data-i18n="nav.firmware">{{nav.firmware}}</a>
+    <a href="#race" data-i18n="nav.race">{{nav.race}}</a>
     <a href="#film" data-i18n="nav.film">{{nav.film}}</a>
   </nav>
   <a class="btn btn-ghost btn-sm" href="https://github.com/tyr2604-cyber/madrid-race-scooter-vesc"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.22 1.87.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg><span data-i18n="nav.code">{{nav.code}}</span></a>
@@ -63,7 +64,7 @@
     <ul class="hero-metrics">
       <li><strong>2.52<small>s</small></strong><span data-i18n="hero.m1">{{hero.m1}}</span></li>
       <li><strong>&lt;5.37<small>s</small></strong><span data-i18n="hero.m2">{{hero.m2}}</span></li>
-      <li><strong>Madrid</strong><span data-i18n="hero.m3">{{hero.m3}}</span></li>
+      <li><strong>#043</strong><span data-i18n="hero.m3">{{hero.m3}}</span></li>
     </ul>
     <a class="scroll-cue" href="#story"><span data-i18n="hero.scroll">{{hero.scroll}}</span><i></i></a>
   </div>
@@ -131,13 +132,13 @@
         <button class="row-head" type="button" aria-expanded="false"><span class="row-no">03</span><span class="row-t" data-i18n="b3.t">{{b3.t}}</span><span class="row-arrow" aria-hidden="true">→</span></button>
         <div class="row-body"><div class="row-inner"><p data-i18n="b3.d">{{b3.d}}</p><div class="row-media" data-photos="09,10"></div></div></div>
       </li>
-      <li class="row" data-img="assets/photos/14-welded-pack.jpg">
+      <li class="row" data-img="assets/photos/21-race-pack-cells.jpg">
         <button class="row-head" type="button" aria-expanded="false"><span class="row-no">04</span><span class="row-t" data-i18n="b4.t">{{b4.t}}</span><span class="row-arrow" aria-hidden="true">→</span></button>
-        <div class="row-body"><div class="row-inner"><p data-i18n="b4.d">{{b4.d}}</p><div class="row-media" data-photos="12,13,14"></div></div></div>
+        <div class="row-body"><div class="row-inner"><p data-i18n="b4.d">{{b4.d}}</p><div class="row-media" data-photos="21,12,14"></div></div></div>
       </li>
-      <li class="row" data-img="assets/photos/07-controller-signal-pads.jpg">
+      <li class="row" data-img="assets/photos/22-race-pack-bms.jpg">
         <button class="row-head" type="button" aria-expanded="false"><span class="row-no">05</span><span class="row-t" data-i18n="b5.t">{{b5.t}}</span><span class="row-arrow" aria-hidden="true">→</span></button>
-        <div class="row-body"><div class="row-inner"><p data-i18n="b5.d">{{b5.d}}</p><div class="row-media" data-photos="07,03"></div></div></div>
+        <div class="row-body"><div class="row-inner"><p data-i18n="b5.d">{{b5.d}}</p><div class="row-media" data-photos="22,07,03"></div></div></div>
       </li>
     </ol>
   </div>
@@ -204,10 +205,30 @@
   </div>
 </section>
 
-<!-- 8 · FILM -->
+<!-- 8 · RACE DAY -->
+<section class="race section" id="race">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="kicker" data-i18n="race.kicker">{{race.kicker}}</p>
+      <h2 data-i18n="race.title">{{race.title}}</h2>
+      <p class="lead" data-i18n="race.lead">{{race.lead}}</p>
+    </header>
+    <div class="race-grid">
+      <div class="race-main" data-photos="18"></div>
+      <div class="race-side" data-photos="20,19"></div>
+    </div>
+    <ul class="race-stats">
+      <li><strong>#043</strong><span data-i18n="race.s1">{{race.s1}}</span></li>
+      <li><strong>🤝</strong><span data-i18n="race.s2">{{race.s2}}</span></li>
+      <li><strong>⚡</strong><span data-i18n="race.s3">{{race.s3}}</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- 9 · FILM -->
 <section class="film section" id="film">
   <div class="wrap film-grid">
-    <div class="film-robot" aria-hidden="true"><div class="film-halo"></div><img src="assets/img/astra.webp" alt="" width="676" height="739" loading="lazy" /></div>
+    <div class="film-robot" aria-hidden="true"><div class="film-halo"></div><video class="astra-loop" autoplay muted loop playsinline preload="metadata" poster="assets/img/astra.webp" width="480" height="525"><source src="assets/video/astra-loop.webm" type="video/webm" /></video></div>
     <div>
       <p class="kicker" data-i18n="film.kicker">{{film.kicker}}</p>
       <h2 data-i18n="film.title">{{film.title}}</h2>
@@ -240,7 +261,7 @@
       <h2 data-i18n="imp.title">{{imp.title}}</h2>
     </header>
     <div class="cards3">
-      <article class="card"><span class="card-no">01</span><h3 data-i18n="imp.1.t">{{imp.1.t}}</h3><p data-i18n="imp.1.d">{{imp.1.d}}</p></article>
+      <article class="card"><span class="card-no">01 · #043</span><h3 data-i18n="imp.1.t">{{imp.1.t}}</h3><p data-i18n="imp.1.d">{{imp.1.d}}</p></article>
       <article class="card"><span class="card-no">02</span><h3 data-i18n="imp.2.t">{{imp.2.t}}</h3><p data-i18n="imp.2.d">{{imp.2.d}}</p></article>
       <article class="card"><span class="card-no">03</span><h3 data-i18n="imp.3.t">{{imp.3.t}}</h3><p data-i18n="imp.3.d">{{imp.3.d}}</p></article>
     </div>

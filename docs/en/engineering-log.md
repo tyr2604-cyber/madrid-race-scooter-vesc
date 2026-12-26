@@ -15,7 +15,7 @@ Every phase of the build: the goal, what was done, why it was done that way, and
 | [6](#phase-6--vesc-firmware-launch-control) | Launch control | No wheelspin |
 | [7](#phase-7--bms-side-firmware-telemetry-thermal-guard-fail-safe) | Telemetry & guard | Live data, derating, fail-safe |
 | [8](#phase-8--testing--results) | Results | 0–60 km/h 2.52 s · 0–100 km/h < 5.37 s |
-| [9](#phase-9--impact) | Impact | Madrid races, team contract, industry requests |
+| [9](#phase-9--race-day--impact) | Race day & impact | #043 prize places, racing contract, new firmware orders |
 
 ---
 
@@ -83,11 +83,11 @@ Every later trade-off traces back to this table. R5 explicitly prefers *finishin
 
 ## Phase 5 — Schematics & BMS integration
 
-**What:** working from the schematics, the correct pins for supply, ground and data were identified and the battery management system was connected to the controller.
+**What:** a smart BMS with 10 AWG silicone leads was mounted on the race pack; working from the schematics, the correct pins for supply, ground and data were identified and the BMS was connected to the controller.
 
 **Why:** the BMS knows cell voltages and temperatures, the controller knows current and speed. Only together do they give the full picture — and only when connected can software act on it (Phases 6–7).
 
-<img src="../assets/photos/07-controller-signal-pads.jpg" width="45%" alt="Signal wires on controller pads" />
+<img src="../assets/photos/22-race-pack-bms.jpg" width="45%" alt="Smart BMS on the race pack" /> <img src="../assets/photos/07-controller-signal-pads.jpg" width="45%" alt="Signal wires on controller pads" />
 
 ## Phase 6 — VESC firmware: launch control
 
@@ -122,11 +122,13 @@ Acceleration was measured from logged speed data; `tools/accel_timer.py` interpo
 | 0 → 60 km/h | **2.52 s** |
 | 0 → 100 km/h | **< 5.37 s** |
 
-## Phase 9 — Impact
+## Phase 9 — Race day & impact
 
-- The scooter **raced in Madrid**.
-- After the build, **companies approached me** to develop software for their own projects.
-- The pilot **was signed by a Madrid racing team** and now races electric unicycles and e-scooters.
+<img src="../assets/photos/18-race-number-043.jpg" width="32%" alt="Race number 043" /> <img src="../assets/photos/19-race-scooter-043.jpg" width="32%" alt="Race scooter 043" /> <img src="../assets/photos/20-race-start-grid.jpg" width="32%" alt="Race start, electric unicycle class" />
+
+- The pilot raced as **number 043** and **took prize places** in the races.
+- He **signed a contract with a Madrid racing team** and now races electric unicycles and e-scooters.
+- After the races, **riders and companies started ordering firmware from me** for their own projects.
 
 ---
 

@@ -12,7 +12,7 @@
 
 [![0–60 km/h](https://img.shields.io/badge/0%E2%80%9360_km%2Fh-2%2C52_s-ff8a00?style=for-the-badge)](#-ergebnisse)
 [![0–100 km/h](https://img.shields.io/badge/0%E2%80%93100_km%2Fh-%3C5%2C37_s-ff8a00?style=for-the-badge)](#-ergebnisse)
-[![Gefahren in](https://img.shields.io/badge/gefahren_in-Madrid-111?style=for-the-badge)](#-wirkung)
+[![Startnummer](https://img.shields.io/badge/%23043-Podestpl%C3%A4tze-111?style=for-the-badge)](#-renntag)
 
 [![CI](https://github.com/tyr2604-cyber/madrid-race-scooter-vesc/actions/workflows/ci.yml/badge.svg)](https://github.com/tyr2604-cyber/madrid-race-scooter-vesc/actions/workflows/ci.yml)
 ![VESC](https://img.shields.io/badge/VESC-LispBM-1f6feb)
@@ -37,11 +37,11 @@ Ein Freund wollte unbedingt in der Madrider E-Scooter-Speed-Szene fahren. Sein S
 | **Controller** | Umstieg auf einen **VESC-basierten MKS ESC 75200** (84 V / 20S, 200 A Dauerstrom, 300 A Spitze) | Offene, programmierbare Firmware und echte Stromreserve |
 | **Kupfer** | Dicke, hochflexible Silikonleitung, XT90-Hochstromstecker | Weniger Widerstand → weniger Wärme und Einbruch, mehr Leistung am Rad |
 | **Akku** | Zellen sortiert und mit Nickelband zu einem eigenen Pack **punktgeschweißt** | Feste, niederohmige Verbindungen ohne Hitzeschäden an den Zellen |
-| **Integration** | Schaltpläne gelesen, **BMS ↔ Controller über CAN** verbunden | Beide Seiten teilen ein Live-Bild des Akkus |
+| **Integration** | Smart-BMS (10-AWG-Leitungen) auf dem Rennakku, nach Schaltplan mit dem Controller verbunden | Beide Seiten teilen ein Live-Bild des Akkus |
 | **Firmware (VESC)** | **Launch Control** in LispBM: Stromrampe, Schlupferkennung, Erholung | Kein Durchdrehen — die gesamte Leistung geht in die Beschleunigung |
 | **Firmware (Akkuseite)** | **Live-Telemetrie** + **thermisches Derating** + **Fernlimit**, ausfallsicher | Das Team sieht den Akku in Echtzeit; der Pilot kommt ins Ziel |
 
-**Ergebnis:** 0–60 km/h in **2,52 s**, 0–100 km/h in **unter 5,37 s**. Der Scooter fuhr Rennen in Madrid, Firmen fragten mich daraufhin für Softwareentwicklung in ihren Projekten an, und der Pilot wurde von einem Madrider Rennteam verpflichtet — heute fährt er Rennen auf Elektro-Einrädern und E-Scootern.
+**Ergebnis:** 0–60 km/h in **2,52 s**, 0–100 km/h in **unter 5,37 s**. Mit der **Startnummer 043** fuhr der Pilot auf **Podestplätze** — und die Ergebnisse haben sich für uns beide ausgezahlt: **Er unterschrieb einen Vertrag bei einem Madrider Rennteam** (heute fährt er Rennen auf Elektro-Einrädern und E-Scootern), und **ich bekam neue Aufträge für Firmware-Entwicklung** von anderen Fahrern und Firmen.
 
 ---
 
@@ -51,10 +51,11 @@ Ein Freund wollte unbedingt in der Madrider E-Scooter-Speed-Szene fahren. Sein S
 2. [Der Aufbau Schritt für Schritt](#-der-aufbau-schritt-für-schritt)
 3. [Firmware](#-firmware)
 4. [Ergebnisse](#-ergebnisse)
-5. [Wirkung](#-wirkung)
-6. [Der Film](#-der-film)
-7. [Repository-Struktur](#-repository-struktur)
-8. [Nachgewiesene Kompetenzen](#-nachgewiesene-kompetenzen)
+5. [Renntag](#-renntag)
+6. [Wirkung](#-wirkung)
+7. [Der Film](#-der-film)
+8. [Repository-Struktur](#-repository-struktur)
+9. [Nachgewiesene Kompetenzen](#-nachgewiesene-kompetenzen)
 
 ---
 
@@ -74,7 +75,7 @@ flowchart LR
     end
     THROTTLE["Gas / Bremse"] --> VESC
     Pack -- "Hauptstrom<br/>Silikonleitung + XT90" --> VESC
-    BMS -- "CAN: Spannungen, Temperaturen, SoC" --> VESC
+    BMS -- "Datenverbindung: Spannungen, Temperaturen, SoC" --> VESC
     VESC -- "Telemetrie 10 Hz" --> TEAM["Team / Box<br/>Smartphone-App"]
     TEAM -. "Leistungslimit aus der Ferne" .-> VESC
 ```
@@ -105,15 +106,15 @@ Dicke, hochflexible Silikonleitung und XT90-Hochstromstecker ersetzten die Origi
 
 ### 4 · Ein handgebauter Akku
 
-<img src="docs/assets/photos/11-cell.jpg" width="24%" alt="Li-Ionen-Zelle" /> <img src="docs/assets/photos/12-cells-spot-welder.jpg" width="24%" alt="Zellen neben dem Punktschweißgerät" /> <img src="docs/assets/photos/13-nickel-strip.jpg" width="24%" alt="Nickelband" /> <img src="docs/assets/photos/14-welded-pack.jpg" width="24%" alt="Punktgeschweißte Parallelgruppen" />
+<img src="docs/assets/photos/21-race-pack-cells.jpg" width="24%" alt="Zellen des Rennakkus in der Montage" /> <img src="docs/assets/photos/12-cells-spot-welder.jpg" width="24%" alt="Zellen neben dem Punktschweißgerät" /> <img src="docs/assets/photos/13-nickel-strip.jpg" width="24%" alt="Nickelband" /> <img src="docs/assets/photos/14-welded-pack.jpg" width="24%" alt="Punktgeschweißte Parallelgruppen" />
 
 Die Zellen wurden sortiert, ausgelegt und mit Nickelband **punktgeschweißt**. Eine Schweißung gibt ihre Energie in Millisekunden ab — die Zellen erwärmen sich nicht wie unter dem Lötkolben, und die Verbindungen bleiben fest und niederohmig.
 
 ### 5 · Schaltpläne & BMS
 
-<img src="docs/assets/photos/07-controller-signal-pads.jpg" width="40%" alt="Signalleitungen an die Controller-Pads gelötet" />
+<img src="docs/assets/photos/22-race-pack-bms.jpg" width="40%" alt="Smart-BMS auf dem Rennakku mit 10-AWG-Silikonleitungen" /> <img src="docs/assets/photos/07-controller-signal-pads.jpg" width="40%" alt="Signalleitungen an die Controller-Pads gelötet" />
 
-Anhand der Schaltpläne habe ich das Batteriemanagementsystem mit dem Controller verbunden — so teilen Akku und Controller ein gemeinsames Bild des Systems, die Basis für die Firmware.
+Auf den Rennakku kam ein Smart-BMS mit 10-AWG-Silikonleitungen. Anhand der Schaltpläne habe ich es mit dem Controller verbunden — so teilen Akku und Controller ein gemeinsames Bild des Systems, die Basis für die Firmware.
 
 ## 💻 Firmware
 
@@ -158,15 +159,25 @@ Leistungslimit
 
 <img src="docs/assets/photos/02-cockpit.jpg" width="32%" alt="Cockpit mit Display, Daumengas und Voltmeter" /> <img src="docs/assets/photos/16-track-service.jpg" width="32%" alt="Service an der Strecke am Renn-Trittbrett mit VESC-Aufschrift" /> <img src="docs/assets/photos/01-scooter-workshop.jpg" width="32%" alt="Der Renn-Scooter in der Werkstatt" />
 
-## 🏁 Wirkung
+## 🏁 Renntag
 
-- 🏎️ **Rennen in Madrid** mit dem umgebauten Scooter.
-- 💼 **Interesse aus der Industrie:** Nach dem Projekt kamen Firmen auf mich zu, damit ich Software für ihre eigenen Projekte entwickle.
-- 🤝 **Der Pilot wurde von einem Madrider Rennteam verpflichtet** und fährt heute Rennen auf Elektro-Einrädern und E-Scootern.
+<img src="docs/assets/photos/18-race-number-043.jpg" width="32%" alt="Der Pilot auf dem umgebauten Scooter mit Startnummer 043" /> <img src="docs/assets/photos/19-race-scooter-043.jpg" width="32%" alt="Der Renn-Scooter mit Startnummer 043" /> <img src="docs/assets/photos/17-race-scooter-madrid.jpg" width="32%" alt="Der Renn-Scooter in Madrid" />
+
+Am Renntag tat der Scooter genau das, wofür er gebaut wurde: saubere Starts ohne Durchdrehen, stabile Leistung und ein Akku, der bis ins Ziel hielt. Der Pilot ging mit der **Startnummer 043** an den Start und **fuhr in den Rennen auf Podestplätze**.
+
+## 🏆 Wirkung
+
+| | Was passiert ist | |
+|---|---|---|
+| 🥇 | **Podestplätze** | Startnummer 043 fuhr mit dem umgebauten Scooter auf Podestplätze |
+| 🤝 | **Rennvertrag** | Der Pilot unterschrieb einen Vertrag bei einem Madrider Rennteam und fährt heute Rennen auf Elektro-Einrädern und E-Scootern |
+| ⚡ | **Neue Firmware-Aufträge** | Nach den Rennen bestellten Fahrer und Firmen bei mir Firmware für ihre eigenen Projekte |
+
+<img src="docs/assets/photos/20-race-start-grid.jpg" width="66%" alt="Rennstart der Elektro-Einrad-Klasse auf einer Rennstrecke" />
 
 ## 🎬 Der Film
 
-Ein 2:49 Minuten langer englischer Film mit Untertiteln, erzählt von **Astra**, meiner KI-Erzählerin. Jeder Satz passt zum Bild — Fotos für die Hardware, der echte Firmware-Code und animierte Kurven für die Software.
+Ein dreiminütiger englischer Film mit Untertiteln, erzählt von **Astra** — einem animierten Roboter (Kopf, Augen, Mund, Hand und Körper bewegen sich mit der Stimme). Jeder Satz passt zum Bild — Fotos für Hardware und Rennen, der echte Firmware-Code und animierte Kurven für die Software.
 
 - 🎞️ [`champion-of-madrid.mp4`](docs/assets/video/champion-of-madrid.mp4) (1080p, englische Untertitel eingebrannt)
 - 💬 Untertitel: [`.srt`](docs/assets/video/champion-of-madrid.en.srt) · [`.vtt`](docs/assets/video/champion-of-madrid.en.vtt) · deutsches Transkript auf der [Projektseite](https://tyr2604-cyber.github.io/madrid-race-scooter-vesc/?lang=de#film)
@@ -196,7 +207,7 @@ Ein 2:49 Minuten langer englischer Film mit Untertiteln, erzählt von **Astra**,
 
 ## 🧠 Nachgewiesene Kompetenzen
 
-**Embedded & Firmware:** VESC / LispBM, Motorstromregelung, Schlupferkennung mit Filterung, BMS-Integration über CAN, Telemetrierahmen, Fail-Safe-Design (Derating, Timeouts, Umgang mit nicht vertrauenswürdigen Daten)
+**Embedded & Firmware:** VESC / LispBM, Motorstromregelung, Schlupferkennung mit Filterung, BMS-Integration, Telemetrierahmen, Fail-Safe-Design (Derating, Timeouts, Umgang mit nicht vertrauenswürdigen Daten)
 **Leistungselektronik:** Hochstromverkabelung, Überarbeitung von Leistungsstufen, Li-Ionen-Akkudesign, Punktschweißen, Lesen von Schaltplänen
 **Ingenieurpraxis:** Anforderungen eines echten Nutzers, iterative Tests auf der Strecke, messbare Ergebnisse, Dokumentation in zwei Sprachen
 **Tooling:** Python mit Tests, erzeugte und geprüfte Artefakte, CI mit GitHub Actions, GitHub Pages

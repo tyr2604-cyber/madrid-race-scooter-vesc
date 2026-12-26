@@ -12,7 +12,7 @@
 
 [![0–60 km/h](https://img.shields.io/badge/0%E2%80%9360_km%2Fh-2.52_s-ff8a00?style=for-the-badge)](#-results)
 [![0–100 km/h](https://img.shields.io/badge/0%E2%80%93100_km%2Fh-%3C5.37_s-ff8a00?style=for-the-badge)](#-results)
-[![Raced in](https://img.shields.io/badge/raced_in-Madrid-111?style=for-the-badge)](#-impact)
+[![Race number](https://img.shields.io/badge/%23043-prize_places-111?style=for-the-badge)](#-race-day)
 
 [![CI](https://github.com/tyr2604-cyber/madrid-race-scooter-vesc/actions/workflows/ci.yml/badge.svg)](https://github.com/tyr2604-cyber/madrid-race-scooter-vesc/actions/workflows/ci.yml)
 ![VESC](https://img.shields.io/badge/VESC-LispBM-1f6feb)
@@ -37,11 +37,11 @@ A friend wanted to race in Madrid's e-scooter speed scene. His scooter was a sto
 | **Controller** | Swapped in a **VESC-based MKS ESC 75200** (84 V / 20S, 200 A continuous, 300 A peak) | Open firmware I can program, real current capability |
 | **Copper** | Thick high-strand silicone cable, XT90 high-current connectors | Less resistance → less heat and sag, more power at the wheel |
 | **Battery** | Sorted cells and **spot-welded** a custom pack with nickel strip | Strong, low-resistance joints without heat-damaging the cells |
-| **Integration** | Read the schematics, connected **BMS ↔ controller over CAN** | Both sides share one live picture of the pack |
+| **Integration** | Smart BMS (10 AWG leads) on the race pack, wired to the controller from the schematics | Both sides share one live picture of the pack |
 | **Firmware (VESC)** | **Launch control** in LispBM: current ramp, slip detection, recovery | No wheelspin — all power goes into acceleration |
 | **Firmware (BMS side)** | **Live telemetry** + **thermal derating** + **remote power cap**, fail-safe | The team sees the pack in real time; the pilot reaches the finish |
 
-**Result:** 0–60 km/h in **2.52 s**, 0–100 km/h in **under 5.37 s**. The scooter raced in Madrid, companies started asking me to build software for their projects, and the pilot was signed by a Madrid racing team — he now races electric unicycles and e-scooters.
+**Result:** 0–60 km/h in **2.52 s**, 0–100 km/h in **under 5.37 s**. Racing as **number 043**, the pilot took **prize places** — and the results paid off for both of us: **he signed a contract with a Madrid racing team** (today he races electric unicycles and e-scooters), and **I started receiving new orders to develop firmware** for other riders and companies.
 
 ---
 
@@ -51,10 +51,11 @@ A friend wanted to race in Madrid's e-scooter speed scene. His scooter was a sto
 2. [The build, step by step](#-the-build-step-by-step)
 3. [Firmware](#-firmware)
 4. [Results](#-results)
-5. [Impact](#-impact)
-6. [The film](#-the-film)
-7. [Repository structure](#-repository-structure)
-8. [Skills demonstrated](#-skills-demonstrated)
+5. [Race day](#-race-day)
+6. [Impact](#-impact)
+7. [The film](#-the-film)
+8. [Repository structure](#-repository-structure)
+9. [Skills demonstrated](#-skills-demonstrated)
 
 ---
 
@@ -74,7 +75,7 @@ flowchart LR
     end
     THROTTLE["Throttle / brake"] --> VESC
     Pack -- "main current<br/>silicone cable + XT90" --> VESC
-    BMS -- "CAN: voltages, temps, SoC" --> VESC
+    BMS -- "data link: voltages, temps, SoC" --> VESC
     VESC -- "telemetry 10 Hz" --> TEAM["Team / pit<br/>phone app"]
     TEAM -. "remote power cap" .-> VESC
 ```
@@ -105,15 +106,15 @@ Thick high-strand silicone cable and XT90 high-current connectors replaced the o
 
 ### 4 · A battery built by hand
 
-<img src="docs/assets/photos/11-cell.jpg" width="24%" alt="Li-ion cell" /> <img src="docs/assets/photos/12-cells-spot-welder.jpg" width="24%" alt="Cells laid out next to the spot welder" /> <img src="docs/assets/photos/13-nickel-strip.jpg" width="24%" alt="Nickel strip" /> <img src="docs/assets/photos/14-welded-pack.jpg" width="24%" alt="Spot-welded parallel groups" />
+<img src="docs/assets/photos/21-race-pack-cells.jpg" width="24%" alt="Race pack cells in assembly" /> <img src="docs/assets/photos/12-cells-spot-welder.jpg" width="24%" alt="Cells laid out next to the spot welder" /> <img src="docs/assets/photos/13-nickel-strip.jpg" width="24%" alt="Nickel strip" /> <img src="docs/assets/photos/14-welded-pack.jpg" width="24%" alt="Spot-welded parallel groups" />
 
 Cells were sorted, laid out and **spot-welded** with nickel strip. A weld delivers its energy in milliseconds, so the cells never heat up the way they would under a soldering iron, and the joints stay strong and low-resistance.
 
 ### 5 · Schematics & BMS
 
-<img src="docs/assets/photos/07-controller-signal-pads.jpg" width="40%" alt="Signal wires soldered to controller pads" />
+<img src="docs/assets/photos/22-race-pack-bms.jpg" width="40%" alt="Smart BMS mounted on the race pack with 10 AWG silicone leads" /> <img src="docs/assets/photos/07-controller-signal-pads.jpg" width="40%" alt="Signal wires soldered to controller pads" />
 
-Working from the schematics, I connected the battery management system to the controller, so battery and controller share one picture of the system — the basis for the firmware below.
+A smart BMS with 10 AWG silicone leads went onto the race pack. Working from the schematics, I connected it to the controller, so battery and controller share one picture of the system — the basis for the firmware below.
 
 ## 💻 Firmware
 
@@ -158,15 +159,25 @@ power limit
 
 <img src="docs/assets/photos/02-cockpit.jpg" width="32%" alt="Cockpit with display, thumb throttle and voltmeter" /> <img src="docs/assets/photos/16-track-service.jpg" width="32%" alt="Track-side service on the race deck marked VESC" /> <img src="docs/assets/photos/01-scooter-workshop.jpg" width="32%" alt="The race scooter in the workshop" />
 
-## 🏁 Impact
+## 🏁 Race day
 
-- 🏎️ **Raced in Madrid** with the rebuilt scooter.
-- 💼 **Industry interest:** after the build, companies approached me to develop software for their own projects.
-- 🤝 **The pilot was signed by a Madrid racing team** and now competes on electric unicycles and e-scooters.
+<img src="docs/assets/photos/18-race-number-043.jpg" width="32%" alt="The pilot on the rebuilt scooter with race number 043" /> <img src="docs/assets/photos/19-race-scooter-043.jpg" width="32%" alt="The race scooter with number plate 043" /> <img src="docs/assets/photos/17-race-scooter-madrid.jpg" width="32%" alt="The race scooter in Madrid" />
+
+On race day the scooter did exactly what it was built for: clean launches without wheelspin, stable power and a battery that lasted to the finish. The pilot lined up as **number 043** and **took prize places in the races**.
+
+## 🏆 Impact
+
+| | What happened | |
+|---|---|---|
+| 🥇 | **Prize places** | Number 043 finished in prize-winning places with the rebuilt scooter |
+| 🤝 | **Racing contract** | The pilot signed a contract with a Madrid racing team and now races electric unicycles and e-scooters |
+| ⚡ | **New firmware orders** | After the races, riders and companies started ordering firmware from me for their own projects |
+
+<img src="docs/assets/photos/20-race-start-grid.jpg" width="66%" alt="Race start of the electric unicycle class at a circuit" />
 
 ## 🎬 The film
 
-A 2:49 English film with subtitles, narrated by **Astra**, my AI narrator. Every sentence is matched to the picture on screen — photos for the hardware, the real firmware code and animated curves for the software.
+A 3-minute (3:07) English film with subtitles, narrated by **Astra** — an animated robot (head, eyes, mouth, hand and body move with the voice). Every sentence is matched to the picture on screen — photos for the hardware and the races, the real firmware code and animated curves for the software.
 
 - 🎞️ [`champion-of-madrid.mp4`](docs/assets/video/champion-of-madrid.mp4) (1080p, burned-in English subtitles)
 - 💬 Subtitles: [`.srt`](docs/assets/video/champion-of-madrid.en.srt) · [`.vtt`](docs/assets/video/champion-of-madrid.en.vtt) · transcript EN/DE on the [project page](https://tyr2604-cyber.github.io/madrid-race-scooter-vesc/#film)
@@ -196,7 +207,7 @@ A 2:49 English film with subtitles, narrated by **Astra**, my AI narrator. Every
 
 ## 🧠 Skills demonstrated
 
-**Embedded & firmware:** VESC / LispBM, motor-current control, slip detection with filtering, BMS integration over CAN, telemetry framing, fail-safe design (derating, timeouts, untrusted-data handling)
+**Embedded & firmware:** VESC / LispBM, motor-current control, slip detection with filtering, BMS integration, telemetry framing, fail-safe design (derating, timeouts, untrusted-data handling)
 **Power electronics:** high-current wiring, PCB power-stage rework, Li-ion pack design, spot welding, reading schematics
 **Engineering practice:** requirements from a real user, iterative track testing, measurable results, documentation in two languages
 **Tooling:** Python with tests, generated-and-verified artifacts, CI on GitHub Actions, GitHub Pages

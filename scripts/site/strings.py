@@ -9,14 +9,14 @@ EN = {
     "meta.desc": "How a stock 60 V e-scooter became a race machine in Madrid: VESC-based MKS 75200 controller, custom LispBM launch control, BMS telemetry with thermal power limiting, high-current rewiring and a spot-welded battery. 0–60 km/h in 2.52 s.",
     "skip": "Skip to content",
     "lang.label": "Language",
-    "nav.story": "Story", "nav.build": "Build", "nav.firmware": "Firmware", "nav.film": "Film", "nav.results": "Results", "nav.code": "GitHub",
+    "nav.story": "Story", "nav.build": "Build", "nav.firmware": "Firmware", "nav.race": "Race", "nav.film": "Film", "nav.results": "Results", "nav.code": "GitHub",
 
     "hero.kicker": "Champion of Madrid · e-scooter race build",
     "hero.title": "A street scooter, rebuilt into a race machine.",
     "hero.lead": "New VESC heart, new copper, a hand-welded battery — and my own firmware that turns raw power into acceleration.",
     "hero.cta1": "Watch the film", "hero.cta2": "See the build",
     "hero.scroll": "Scroll",
-    "hero.m1": "0 → 60 km/h", "hero.m2": "0 → 100 km/h", "hero.m3": "raced in",
+    "hero.m1": "0 → 60 km/h", "hero.m2": "0 → 100 km/h", "hero.m3": "prize places",
 
     "mask.kicker": "Spain · e-scooter speed racing",
     "mask.word": "MADRID",
@@ -37,7 +37,7 @@ EN = {
     "b2.t": "A VESC heart", "b2.d": "The race build got a VESC-based MKS ESC 75200: 84 V, 200 A continuous, 300 A peak, with an STM32F4 running open firmware — the foundation for my own control logic.",
     "b3.t": "New copper", "b3.d": "Thick high-strand silicone cable and XT90 high-current connectors. Loss grows with the square of the current (P = I²·R): less resistance means less heat, less sag, more power at the wheel.",
     "b4.t": "Hand-welded battery", "b4.d": "Cells sorted, laid out and spot-welded with nickel strip, cell by cell. A weld takes milliseconds, so the cells never overheat and every joint stays strong and low-resistance.",
-    "b5.t": "Schematics & BMS", "b5.d": "Reading the schematics, I connected the battery management system to the controller over CAN — so both sides share one live picture of the pack.",
+    "b5.t": "Schematics & BMS", "b5.d": "A smart BMS with 10 AWG silicone leads went onto the race pack. Reading the schematics, I connected it to the controller — so both sides share one live picture of the pack.",
 
     "gal.kicker": "04 · Inside the build", "gal.title": "From the workbench",
     "gal.hint": "Click a photo to enlarge · ← → to navigate · Esc to close",
@@ -51,16 +51,20 @@ EN = {
     "fw.c1": "Current limit at launch", "fw.c2": "Power limit vs. cell temperature", "fw.slip": "slip → back off", "fw.floor": "floor 40 % — never zero",
     "fw.code": "Open on GitHub",
 
-    "film.kicker": "06 · The film", "film.title": "Meet Astra",
-    "film.lead": "A three-minute English film with subtitles. Astra, my AI narrator, walks through every step — from burned stock boards to the first launch.",
+    "race.kicker": "06 · Race day", "race.title": "Number 043 on the podium",
+    "race.lead": "On race day the scooter did exactly what it was built for: clean launches, stable power and a battery that lasted to the finish. My friend lined up as number 043 and took prize places in the races.",
+    "race.s1": "prize places", "race.s2": "racing contract", "race.s3": "new firmware orders",
+
+    "film.kicker": "07 · The film", "film.title": "Meet Astra",
+    "film.lead": "A three-minute English film with subtitles. Astra, my animated AI narrator, walks through every step — from burned stock boards to the podium.",
     "film.transcript": "Read the transcript", "film.download": "Download MP4", "film.subs": "Subtitles (.srt)", "film.storyboard": "Storyboard",
 
-    "imp.kicker": "07 · Impact", "imp.title": "What happened next",
-    "imp.1.t": "Raced in Madrid", "imp.1.d": "The rebuilt scooter competed in Madrid's speed racing scene.",
-    "imp.2.t": "Industry requests", "imp.2.d": "After the build, companies approached me to develop software for their own projects.",
-    "imp.3.t": "Signed by a team", "imp.3.d": "The pilot joined a Madrid racing team and now races electric unicycles and e-scooters.",
+    "imp.kicker": "08 · Impact", "imp.title": "What it led to",
+    "imp.1.t": "Prize places", "imp.1.d": "Number 043 took prize places in the races with the rebuilt scooter — launch control and the thermal guard did their job.",
+    "imp.2.t": "Racing contract", "imp.2.d": "The pilot signed a contract with a Madrid racing team. Today he races electric unicycles and e-scooters.",
+    "imp.3.t": "New firmware orders", "imp.3.d": "After the races, riders and companies started ordering firmware from me for their own projects.",
 
-    "sk.kicker": "08 · Skills", "sk.title": "What this project demonstrates",
+    "sk.kicker": "09 · Skills", "sk.title": "What this project demonstrates",
     "sk.1": "Embedded & firmware", "sk.2": "Power electronics", "sk.3": "Engineering practice", "sk.4": "Tooling",
 
     "ft.safety": "Safety: high-current Li-ion packs and modified controllers can cause fire and injury. This is a race build for closed tracks — not a guide for road use.",
@@ -73,14 +77,14 @@ DE = {
     "meta.desc": "Wie ein Serien-E-Scooter mit 60 V in Madrid zur Rennmaschine wurde: VESC-basierter MKS-75200-Controller, eigene LispBM-Launch-Control, BMS-Telemetrie mit thermischer Leistungsbegrenzung, Hochstrom-Neuverkabelung und ein punktgeschweißter Akku. 0–60 km/h in 2,52 s.",
     "skip": "Zum Inhalt springen",
     "lang.label": "Sprache",
-    "nav.story": "Story", "nav.build": "Aufbau", "nav.firmware": "Firmware", "nav.film": "Film", "nav.results": "Ergebnisse", "nav.code": "GitHub",
+    "nav.story": "Story", "nav.build": "Aufbau", "nav.firmware": "Firmware", "nav.race": "Rennen", "nav.film": "Film", "nav.results": "Ergebnisse", "nav.code": "GitHub",
 
     "hero.kicker": "Champion of Madrid · E-Scooter-Rennaufbau",
     "hero.title": "Ein Straßen-Scooter, umgebaut zur Rennmaschine.",
     "hero.lead": "Ein neues VESC-Herz, neues Kupfer, ein handgeschweißter Akku — und meine eigene Firmware, die rohe Leistung in Beschleunigung verwandelt.",
     "hero.cta1": "Film ansehen", "hero.cta2": "Zum Aufbau",
     "hero.scroll": "Scrollen",
-    "hero.m1": "0 → 60 km/h", "hero.m2": "0 → 100 km/h", "hero.m3": "gefahren in",
+    "hero.m1": "0 → 60 km/h", "hero.m2": "0 → 100 km/h", "hero.m3": "Podestplätze",
 
     "mask.kicker": "Spanien · E-Scooter-Speedrennen",
     "mask.word": "MADRID",
@@ -101,7 +105,7 @@ DE = {
     "b2.t": "Ein VESC-Herz", "b2.d": "Der Rennaufbau bekam einen VESC-basierten MKS ESC 75200: 84 V, 200 A Dauerstrom, 300 A Spitze, mit einem STM32F4 und offener Firmware — die Basis für meine eigene Regelungslogik.",
     "b3.t": "Neues Kupfer", "b3.d": "Dicke, hochflexible Silikonleitung und XT90-Hochstromstecker. Verluste wachsen mit dem Quadrat des Stroms (P = I²·R): weniger Widerstand bedeutet weniger Wärme, weniger Spannungseinbruch, mehr Leistung am Rad.",
     "b4.t": "Handgeschweißter Akku", "b4.d": "Zellen sortiert, ausgelegt und mit Nickelband punktgeschweißt, Zelle für Zelle. Eine Schweißung dauert Millisekunden — die Zellen überhitzen nie, jede Verbindung bleibt fest und niederohmig.",
-    "b5.t": "Schaltpläne & BMS", "b5.d": "Anhand der Schaltpläne habe ich das Batteriemanagementsystem per CAN mit dem Controller verbunden — so teilen beide Seiten ein gemeinsames Live-Bild des Akkus.",
+    "b5.t": "Schaltpläne & BMS", "b5.d": "Auf den Rennakku kam ein Smart-BMS mit 10-AWG-Silikonleitungen. Anhand der Schaltpläne habe ich es mit dem Controller verbunden — so teilen beide Seiten ein gemeinsames Live-Bild des Akkus.",
 
     "gal.kicker": "04 · Einblicke", "gal.title": "Von der Werkbank",
     "gal.hint": "Foto anklicken zum Vergrößern · ← → zum Blättern · Esc zum Schließen",
@@ -115,16 +119,20 @@ DE = {
     "fw.c1": "Stromlimit beim Start", "fw.c2": "Leistungslimit vs. Zelltemperatur", "fw.slip": "Schlupf → zurücknehmen", "fw.floor": "Untergrenze 40 % — nie null",
     "fw.code": "Auf GitHub öffnen",
 
-    "film.kicker": "06 · Der Film", "film.title": "Das ist Astra",
-    "film.lead": "Ein dreiminütiger englischer Film mit Untertiteln. Astra, meine KI-Erzählerin, führt durch jeden Schritt — von durchgebrannten Serienplatinen bis zum ersten Start.",
+    "race.kicker": "06 · Renntag", "race.title": "Startnummer 043 auf dem Podest",
+    "race.lead": "Am Renntag tat der Scooter genau das, wofür er gebaut wurde: saubere Starts, stabile Leistung und ein Akku, der bis ins Ziel hielt. Mein Freund ging mit der Startnummer 043 an den Start und fuhr in den Rennen auf Podestplätze.",
+    "race.s1": "Podestplätze", "race.s2": "Rennvertrag", "race.s3": "neue Firmware-Aufträge",
+
+    "film.kicker": "07 · Der Film", "film.title": "Das ist Astra",
+    "film.lead": "Ein dreiminütiger englischer Film mit Untertiteln. Astra, meine animierte KI-Erzählerin, führt durch jeden Schritt — von durchgebrannten Serienplatinen bis aufs Podest.",
     "film.transcript": "Transkript lesen (Deutsch)", "film.download": "MP4 herunterladen", "film.subs": "Untertitel (.srt)", "film.storyboard": "Storyboard",
 
-    "imp.kicker": "07 · Wirkung", "imp.title": "Was danach geschah",
-    "imp.1.t": "Rennen in Madrid", "imp.1.d": "Der umgebaute Scooter trat in der Madrider Speed-Rennszene an.",
-    "imp.2.t": "Anfragen aus der Industrie", "imp.2.d": "Nach dem Projekt kamen Firmen auf mich zu, damit ich Software für ihre eigenen Projekte entwickle.",
-    "imp.3.t": "Von einem Team verpflichtet", "imp.3.d": "Der Pilot wurde in ein Madrider Rennteam aufgenommen und fährt heute Rennen auf Elektro-Einrädern und E-Scootern.",
+    "imp.kicker": "08 · Wirkung", "imp.title": "Was daraus wurde",
+    "imp.1.t": "Podestplätze", "imp.1.d": "Startnummer 043 fuhr mit dem umgebauten Scooter in den Rennen auf Podestplätze — Launch Control und Thermoschutz haben ihren Job gemacht.",
+    "imp.2.t": "Rennvertrag", "imp.2.d": "Der Pilot unterschrieb einen Vertrag bei einem Madrider Rennteam. Heute fährt er Rennen auf Elektro-Einrädern und E-Scootern.",
+    "imp.3.t": "Neue Firmware-Aufträge", "imp.3.d": "Nach den Rennen bestellten Fahrer und Firmen bei mir Firmware für ihre eigenen Projekte.",
 
-    "sk.kicker": "08 · Kompetenzen", "sk.title": "Was dieses Projekt zeigt",
+    "sk.kicker": "09 · Kompetenzen", "sk.title": "Was dieses Projekt zeigt",
     "sk.1": "Embedded & Firmware", "sk.2": "Leistungselektronik", "sk.3": "Ingenieurpraxis", "sk.4": "Tooling",
 
     "ft.safety": "Sicherheit: Hochstrom-Li-Ionen-Akkus und modifizierte Controller können Brände und Verletzungen verursachen. Dies ist ein Rennaufbau für abgesperrte Strecken — keine Anleitung für den Straßenverkehr.",
@@ -149,4 +157,10 @@ PHOTOS = [
     ("14-welded-pack", "Spot-welded parallel groups", "Punktgeschweißte Parallelgruppen"),
     ("15-workbench", "Workbench and soldering station", "Werkbank und Lötstation"),
     ("16-track-service", "Track-side service on the VESC race deck", "Service an der Strecke am VESC-Renn-Trittbrett"),
+    ("17-race-scooter-madrid", "The race scooter in Madrid", "Der Renn-Scooter in Madrid"),
+    ("18-race-number-043", "Race day: number 043", "Renntag: Startnummer 043"),
+    ("19-race-scooter-043", "Number 043 after the race", "Startnummer 043 nach dem Rennen"),
+    ("20-race-start-grid", "Race start · electric unicycle class", "Rennstart · Elektro-Einrad-Klasse"),
+    ("21-race-pack-cells", "Race pack: cells in assembly", "Rennakku: Zellen in der Montage"),
+    ("22-race-pack-bms", "Smart BMS on the race pack · 10 AWG leads", "Smart-BMS auf dem Rennakku · 10-AWG-Leitungen"),
 ]

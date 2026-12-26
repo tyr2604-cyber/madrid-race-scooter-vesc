@@ -32,8 +32,8 @@
  {
   "title_en": "Schematics & BMS",
   "title_de": "Schaltpläne & BMS",
-  "en": "I read the schematics to connect the battery management system to the controller. Now both sides share one live picture of the pack.",
-  "de": "Ich habe die Schaltpläne gelesen, um das Batteriemanagementsystem mit dem Controller zu verbinden. Jetzt teilen beide Seiten ein gemeinsames Live-Bild des Akkus."
+  "en": "A smart BMS went onto the race pack, and I read the schematics to connect it to the controller. Now both sides share one live picture of the pack.",
+  "de": "Auf den Rennakku kam ein Smart-BMS, und ich habe die Schaltpläne gelesen, um es mit dem Controller zu verbinden. Jetzt teilen beide Seiten ein gemeinsames Live-Bild des Akkus."
  },
  {
   "title_en": "Launch control",
@@ -54,10 +54,16 @@
   "de": "Dann haben wir gemessen. Null auf sechzig Kilometer pro Stunde: zwei Komma fünf zwei Sekunden. Null auf hundert: unter fünf Komma drei sieben Sekunden. Auf einem Scooter."
  },
  {
-  "title_en": "What happened next",
-  "title_de": "Was danach geschah",
-  "en": "The scooter raced in Madrid. Companies started asking me to build software for their own projects. And my friend was signed by a Madrid racing team. Today he races electric unicycles and scooters.",
-  "de": "Der Scooter fuhr Rennen in Madrid. Firmen fragten mich daraufhin, Software für ihre eigenen Projekte zu entwickeln. Und mein Freund wurde von einem Madrider Rennteam verpflichtet. Heute fährt er Rennen auf Elektro-Einrädern und Scootern."
+  "title_en": "Race day",
+  "title_de": "Renntag",
+  "en": "Then came race day. My friend lined up as number zero four three. On the track, the scooter did exactly what it was built for: clean launches, and full power all the way to the finish. He took prize places in the races.",
+  "de": "Dann kam der Renntag. Mein Freund ging mit der Startnummer null vier drei an den Start. Auf der Strecke tat der Scooter genau das, wofür er gebaut wurde: saubere Starts und volle Leistung bis ins Ziel. Er fuhr in den Rennen auf Podestplätze."
+ },
+ {
+  "title_en": "What it led to",
+  "title_de": "Was daraus wurde",
+  "en": "Those results opened doors for both of us. My friend signed a contract with a Madrid racing team. Today he races electric unicycles and scooters. And I started receiving new orders to develop firmware for other riders and companies.",
+  "de": "Diese Ergebnisse haben uns beiden Türen geöffnet. Mein Freund unterschrieb einen Vertrag bei einem Madrider Rennteam. Heute fährt er Rennen auf Elektro-Einrädern und Scootern. Und ich bekam neue Aufträge, Firmware für andere Fahrer und Firmen zu entwickeln."
  },
  {
   "title_en": "Hardware. Firmware. Results.",

@@ -90,7 +90,8 @@
 ;  Live battery telemetry + thermal power limit
 ;  Target: MKS ESC 75200, VESC firmware 7.01+ (LispBM)
 ;
-;  * Reads the BMS values the controller receives over CAN.
+;  * Reads the BMS values the controller receives (VESC BMS interface; a UART
+;    smart BMS needs a small bridge that fills the same bms-* values).
 ;  * Streams a 28-byte telemetry frame to the phone app at 10 Hz.
 ;  * Derates the battery-current limit between T_WARN and T_MAX and keeps a
 ;    floor, so the pilot can always reach the finish line.

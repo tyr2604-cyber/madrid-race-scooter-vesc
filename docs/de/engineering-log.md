@@ -15,7 +15,7 @@ Jede Phase des Aufbaus: das Ziel, was gemacht wurde, warum es so gemacht wurde u
 | [6](#phase-6--vesc-firmware-launch-control) | Launch Control | Kein Durchdrehen |
 | [7](#phase-7--firmware-der-akkuseite-telemetrie-thermoschutz-fail-safe) | Telemetrie & Schutz | Live-Daten, Derating, Fail-Safe |
 | [8](#phase-8--tests--ergebnisse) | Ergebnisse | 0–60 km/h 2,52 s · 0–100 km/h < 5,37 s |
-| [9](#phase-9--wirkung) | Wirkung | Rennen in Madrid, Teamvertrag, Anfragen aus der Industrie |
+| [9](#phase-9--renntag--wirkung) | Renntag & Wirkung | #043 auf Podestplätzen, Rennvertrag, neue Firmware-Aufträge |
 
 ---
 
@@ -83,11 +83,11 @@ Jeder spätere Zielkonflikt lässt sich auf diese Tabelle zurückführen. R5 bev
 
 ## Phase 5 — Schaltpläne & BMS-Integration
 
-**Was:** Anhand der Schaltpläne wurden die richtigen Pins für Versorgung, Masse und Daten identifiziert und das Batteriemanagementsystem mit dem Controller verbunden.
+**Was:** Auf den Rennakku kam ein Smart-BMS mit 10-AWG-Silikonleitungen; anhand der Schaltpläne wurden die richtigen Pins für Versorgung, Masse und Daten identifiziert und das BMS mit dem Controller verbunden.
 
 **Warum:** Das BMS kennt Zellspannungen und Temperaturen, der Controller kennt Strom und Geschwindigkeit. Erst zusammen ergibt sich das vollständige Bild — und nur verbunden kann Software darauf reagieren (Phasen 6–7).
 
-<img src="../assets/photos/07-controller-signal-pads.jpg" width="45%" alt="Signalleitungen an Controller-Pads" />
+<img src="../assets/photos/22-race-pack-bms.jpg" width="45%" alt="Smart-BMS auf dem Rennakku" /> <img src="../assets/photos/07-controller-signal-pads.jpg" width="45%" alt="Signalleitungen an Controller-Pads" />
 
 ## Phase 6 — VESC-Firmware: Launch Control
 
@@ -122,11 +122,13 @@ Die Beschleunigung wurde aus geloggten Geschwindigkeitsdaten gemessen; `tools/ac
 | 0 → 60 km/h | **2,52 s** |
 | 0 → 100 km/h | **< 5,37 s** |
 
-## Phase 9 — Wirkung
+## Phase 9 — Renntag & Wirkung
 
-- Der Scooter **fuhr Rennen in Madrid**.
-- Nach dem Projekt **kamen Firmen auf mich zu**, damit ich Software für ihre eigenen Projekte entwickle.
-- Der Pilot **wurde von einem Madrider Rennteam verpflichtet** und fährt heute Rennen auf Elektro-Einrädern und E-Scootern.
+<img src="../assets/photos/18-race-number-043.jpg" width="32%" alt="Startnummer 043" /> <img src="../assets/photos/19-race-scooter-043.jpg" width="32%" alt="Renn-Scooter 043" /> <img src="../assets/photos/20-race-start-grid.jpg" width="32%" alt="Rennstart, Elektro-Einrad-Klasse" />
+
+- Der Pilot fuhr mit der **Startnummer 043** und **erreichte Podestplätze** in den Rennen.
+- Er **unterschrieb einen Vertrag bei einem Madrider Rennteam** und fährt heute Rennen auf Elektro-Einrädern und E-Scootern.
+- Nach den Rennen **bestellten Fahrer und Firmen bei mir Firmware** für ihre eigenen Projekte.
 
 ---
 

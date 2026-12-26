@@ -8,6 +8,7 @@ window.I18N = {
   "nav.story": "Story",
   "nav.build": "Build",
   "nav.firmware": "Firmware",
+  "nav.race": "Race",
   "nav.film": "Film",
   "nav.results": "Results",
   "nav.code": "GitHub",
@@ -19,7 +20,7 @@ window.I18N = {
   "hero.scroll": "Scroll",
   "hero.m1": "0 → 60 km/h",
   "hero.m2": "0 → 100 km/h",
-  "hero.m3": "raced in",
+  "hero.m3": "prize places",
   "mask.kicker": "Spain · e-scooter speed racing",
   "mask.word": "MADRID",
   "mask.sub": "Real races. A friend who wanted in. A stock scooter that wasn't ready.",
@@ -51,7 +52,7 @@ window.I18N = {
   "b4.t": "Hand-welded battery",
   "b4.d": "Cells sorted, laid out and spot-welded with nickel strip, cell by cell. A weld takes milliseconds, so the cells never overheat and every joint stays strong and low-resistance.",
   "b5.t": "Schematics & BMS",
-  "b5.d": "Reading the schematics, I connected the battery management system to the controller over CAN — so both sides share one live picture of the pack.",
+  "b5.d": "A smart BMS with 10 AWG silicone leads went onto the race pack. Reading the schematics, I connected it to the controller — so both sides share one live picture of the pack.",
   "gal.kicker": "04 · Inside the build",
   "gal.title": "From the workbench",
   "gal.hint": "Click a photo to enlarge · ← → to navigate · Esc to close",
@@ -71,22 +72,28 @@ window.I18N = {
   "fw.slip": "slip → back off",
   "fw.floor": "floor 40 % — never zero",
   "fw.code": "Open on GitHub",
-  "film.kicker": "06 · The film",
+  "race.kicker": "06 · Race day",
+  "race.title": "Number 043 on the podium",
+  "race.lead": "On race day the scooter did exactly what it was built for: clean launches, stable power and a battery that lasted to the finish. My friend lined up as number 043 and took prize places in the races.",
+  "race.s1": "prize places",
+  "race.s2": "racing contract",
+  "race.s3": "new firmware orders",
+  "film.kicker": "07 · The film",
   "film.title": "Meet Astra",
-  "film.lead": "A three-minute English film with subtitles. Astra, my AI narrator, walks through every step — from burned stock boards to the first launch.",
+  "film.lead": "A three-minute English film with subtitles. Astra, my animated AI narrator, walks through every step — from burned stock boards to the podium.",
   "film.transcript": "Read the transcript",
   "film.download": "Download MP4",
   "film.subs": "Subtitles (.srt)",
   "film.storyboard": "Storyboard",
-  "imp.kicker": "07 · Impact",
-  "imp.title": "What happened next",
-  "imp.1.t": "Raced in Madrid",
-  "imp.1.d": "The rebuilt scooter competed in Madrid's speed racing scene.",
-  "imp.2.t": "Industry requests",
-  "imp.2.d": "After the build, companies approached me to develop software for their own projects.",
-  "imp.3.t": "Signed by a team",
-  "imp.3.d": "The pilot joined a Madrid racing team and now races electric unicycles and e-scooters.",
-  "sk.kicker": "08 · Skills",
+  "imp.kicker": "08 · Impact",
+  "imp.title": "What it led to",
+  "imp.1.t": "Prize places",
+  "imp.1.d": "Number 043 took prize places in the races with the rebuilt scooter — launch control and the thermal guard did their job.",
+  "imp.2.t": "Racing contract",
+  "imp.2.d": "The pilot signed a contract with a Madrid racing team. Today he races electric unicycles and e-scooters.",
+  "imp.3.t": "New firmware orders",
+  "imp.3.d": "After the races, riders and companies started ordering firmware from me for their own projects.",
+  "sk.kicker": "09 · Skills",
   "sk.title": "What this project demonstrates",
   "sk.1": "Embedded & firmware",
   "sk.2": "Power electronics",
@@ -109,6 +116,7 @@ window.I18N = {
   "nav.story": "Story",
   "nav.build": "Aufbau",
   "nav.firmware": "Firmware",
+  "nav.race": "Rennen",
   "nav.film": "Film",
   "nav.results": "Ergebnisse",
   "nav.code": "GitHub",
@@ -120,7 +128,7 @@ window.I18N = {
   "hero.scroll": "Scrollen",
   "hero.m1": "0 → 60 km/h",
   "hero.m2": "0 → 100 km/h",
-  "hero.m3": "gefahren in",
+  "hero.m3": "Podestplätze",
   "mask.kicker": "Spanien · E-Scooter-Speedrennen",
   "mask.word": "MADRID",
   "mask.sub": "Echte Rennen. Ein Freund, der dabei sein wollte. Ein Serien-Scooter, der nicht bereit war.",
@@ -152,7 +160,7 @@ window.I18N = {
   "b4.t": "Handgeschweißter Akku",
   "b4.d": "Zellen sortiert, ausgelegt und mit Nickelband punktgeschweißt, Zelle für Zelle. Eine Schweißung dauert Millisekunden — die Zellen überhitzen nie, jede Verbindung bleibt fest und niederohmig.",
   "b5.t": "Schaltpläne & BMS",
-  "b5.d": "Anhand der Schaltpläne habe ich das Batteriemanagementsystem per CAN mit dem Controller verbunden — so teilen beide Seiten ein gemeinsames Live-Bild des Akkus.",
+  "b5.d": "Auf den Rennakku kam ein Smart-BMS mit 10-AWG-Silikonleitungen. Anhand der Schaltpläne habe ich es mit dem Controller verbunden — so teilen beide Seiten ein gemeinsames Live-Bild des Akkus.",
   "gal.kicker": "04 · Einblicke",
   "gal.title": "Von der Werkbank",
   "gal.hint": "Foto anklicken zum Vergrößern · ← → zum Blättern · Esc zum Schließen",
@@ -172,22 +180,28 @@ window.I18N = {
   "fw.slip": "Schlupf → zurücknehmen",
   "fw.floor": "Untergrenze 40 % — nie null",
   "fw.code": "Auf GitHub öffnen",
-  "film.kicker": "06 · Der Film",
+  "race.kicker": "06 · Renntag",
+  "race.title": "Startnummer 043 auf dem Podest",
+  "race.lead": "Am Renntag tat der Scooter genau das, wofür er gebaut wurde: saubere Starts, stabile Leistung und ein Akku, der bis ins Ziel hielt. Mein Freund ging mit der Startnummer 043 an den Start und fuhr in den Rennen auf Podestplätze.",
+  "race.s1": "Podestplätze",
+  "race.s2": "Rennvertrag",
+  "race.s3": "neue Firmware-Aufträge",
+  "film.kicker": "07 · Der Film",
   "film.title": "Das ist Astra",
-  "film.lead": "Ein dreiminütiger englischer Film mit Untertiteln. Astra, meine KI-Erzählerin, führt durch jeden Schritt — von durchgebrannten Serienplatinen bis zum ersten Start.",
+  "film.lead": "Ein dreiminütiger englischer Film mit Untertiteln. Astra, meine animierte KI-Erzählerin, führt durch jeden Schritt — von durchgebrannten Serienplatinen bis aufs Podest.",
   "film.transcript": "Transkript lesen (Deutsch)",
   "film.download": "MP4 herunterladen",
   "film.subs": "Untertitel (.srt)",
   "film.storyboard": "Storyboard",
-  "imp.kicker": "07 · Wirkung",
-  "imp.title": "Was danach geschah",
-  "imp.1.t": "Rennen in Madrid",
-  "imp.1.d": "Der umgebaute Scooter trat in der Madrider Speed-Rennszene an.",
-  "imp.2.t": "Anfragen aus der Industrie",
-  "imp.2.d": "Nach dem Projekt kamen Firmen auf mich zu, damit ich Software für ihre eigenen Projekte entwickle.",
-  "imp.3.t": "Von einem Team verpflichtet",
-  "imp.3.d": "Der Pilot wurde in ein Madrider Rennteam aufgenommen und fährt heute Rennen auf Elektro-Einrädern und E-Scootern.",
-  "sk.kicker": "08 · Kompetenzen",
+  "imp.kicker": "08 · Wirkung",
+  "imp.title": "Was daraus wurde",
+  "imp.1.t": "Podestplätze",
+  "imp.1.d": "Startnummer 043 fuhr mit dem umgebauten Scooter in den Rennen auf Podestplätze — Launch Control und Thermoschutz haben ihren Job gemacht.",
+  "imp.2.t": "Rennvertrag",
+  "imp.2.d": "Der Pilot unterschrieb einen Vertrag bei einem Madrider Rennteam. Heute fährt er Rennen auf Elektro-Einrädern und E-Scootern.",
+  "imp.3.t": "Neue Firmware-Aufträge",
+  "imp.3.d": "Nach den Rennen bestellten Fahrer und Firmen bei mir Firmware für ihre eigenen Projekte.",
+  "sk.kicker": "09 · Kompetenzen",
   "sk.title": "Was dieses Projekt zeigt",
   "sk.1": "Embedded & Firmware",
   "sk.2": "Leistungselektronik",
@@ -282,6 +296,36 @@ window.I18N = {
    "id": "16-track-service",
    "en": "Track-side service on the VESC race deck",
    "de": "Service an der Strecke am VESC-Renn-Trittbrett"
+  },
+  {
+   "id": "17-race-scooter-madrid",
+   "en": "The race scooter in Madrid",
+   "de": "Der Renn-Scooter in Madrid"
+  },
+  {
+   "id": "18-race-number-043",
+   "en": "Race day: number 043",
+   "de": "Renntag: Startnummer 043"
+  },
+  {
+   "id": "19-race-scooter-043",
+   "en": "Number 043 after the race",
+   "de": "Startnummer 043 nach dem Rennen"
+  },
+  {
+   "id": "20-race-start-grid",
+   "en": "Race start · electric unicycle class",
+   "de": "Rennstart · Elektro-Einrad-Klasse"
+  },
+  {
+   "id": "21-race-pack-cells",
+   "en": "Race pack: cells in assembly",
+   "de": "Rennakku: Zellen in der Montage"
+  },
+  {
+   "id": "22-race-pack-bms",
+   "en": "Smart BMS on the race pack · 10 AWG leads",
+   "de": "Smart-BMS auf dem Rennakku · 10-AWG-Leitungen"
   }
  ],
  "transcript": [
@@ -318,8 +362,8 @@ window.I18N = {
   {
    "title_en": "Schematics & BMS",
    "title_de": "Schaltpläne & BMS",
-   "en": "I read the schematics to connect the battery management system to the controller. Now both sides share one live picture of the pack.",
-   "de": "Ich habe die Schaltpläne gelesen, um das Batteriemanagementsystem mit dem Controller zu verbinden. Jetzt teilen beide Seiten ein gemeinsames Live-Bild des Akkus."
+   "en": "A smart BMS went onto the race pack, and I read the schematics to connect it to the controller. Now both sides share one live picture of the pack.",
+   "de": "Auf den Rennakku kam ein Smart-BMS, und ich habe die Schaltpläne gelesen, um es mit dem Controller zu verbinden. Jetzt teilen beide Seiten ein gemeinsames Live-Bild des Akkus."
   },
   {
    "title_en": "Launch control",
@@ -340,10 +384,16 @@ window.I18N = {
    "de": "Dann haben wir gemessen. Null auf sechzig Kilometer pro Stunde: zwei Komma fünf zwei Sekunden. Null auf hundert: unter fünf Komma drei sieben Sekunden. Auf einem Scooter."
   },
   {
-   "title_en": "What happened next",
-   "title_de": "Was danach geschah",
-   "en": "The scooter raced in Madrid. Companies started asking me to build software for their own projects. And my friend was signed by a Madrid racing team. Today he races electric unicycles and scooters.",
-   "de": "Der Scooter fuhr Rennen in Madrid. Firmen fragten mich daraufhin, Software für ihre eigenen Projekte zu entwickeln. Und mein Freund wurde von einem Madrider Rennteam verpflichtet. Heute fährt er Rennen auf Elektro-Einrädern und Scootern."
+   "title_en": "Race day",
+   "title_de": "Renntag",
+   "en": "Then came race day. My friend lined up as number zero four three. On the track, the scooter did exactly what it was built for: clean launches, and full power all the way to the finish. He took prize places in the races.",
+   "de": "Dann kam der Renntag. Mein Freund ging mit der Startnummer null vier drei an den Start. Auf der Strecke tat der Scooter genau das, wofür er gebaut wurde: saubere Starts und volle Leistung bis ins Ziel. Er fuhr in den Rennen auf Podestplätze."
+  },
+  {
+   "title_en": "What it led to",
+   "title_de": "Was daraus wurde",
+   "en": "Those results opened doors for both of us. My friend signed a contract with a Madrid racing team. Today he races electric unicycles and scooters. And I started receiving new orders to develop firmware for other riders and companies.",
+   "de": "Diese Ergebnisse haben uns beiden Türen geöffnet. Mein Freund unterschrieb einen Vertrag bei einem Madrider Rennteam. Heute fährt er Rennen auf Elektro-Einrädern und Scootern. Und ich bekam neue Aufträge, Firmware für andere Fahrer und Firmen zu entwickeln."
   },
   {
    "title_en": "Hardware. Firmware. Results.",
@@ -385,7 +435,7 @@ window.I18N = {
   },
   {
    "file": "firmware/vesc/bms_guard.lisp",
-   "start": 53,
+   "start": 54,
    "lines": [
     "(defun send-telemetry (t-cell v-tot v-min v-max i-in soc scale)",
     "  (let ((buf (bufcreate 28)))",
@@ -401,12 +451,12 @@ window.I18N = {
     "      (free buf))))"
    ],
    "hl": [
-    63
+    64
    ]
   },
   {
    "file": "firmware/vesc/bms_guard.lisp",
-   "start": 32,
+   "start": 33,
    "lines": [
     "; linear derating: 1.0 below t-warn, p-floor at/above t-max",
     "(defun thermal-scale (t-cell)",
@@ -414,12 +464,12 @@ window.I18N = {
     "         p-floor 1.0))"
    ],
    "hl": [
-    34
+    35
    ]
   },
   {
    "file": "firmware/vesc/bms_guard.lisp",
-   "start": 66,
+   "start": 67,
    "lines": [
     "(defun guard-step ()",
     "  (progn",
@@ -432,8 +482,8 @@ window.I18N = {
     "            (send-telemetry -1.0 -1.0 -1.0 -1.0 -1.0 -1.0 scale)))"
    ],
    "hl": [
-    69,
-    71
+    70,
+    72
    ]
   }
  ]

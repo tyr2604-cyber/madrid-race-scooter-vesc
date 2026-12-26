@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.1.0 — 2026-12-26
+- **Race results added everywhere** (README EN/DE, logs, site, film): number 043, prize places, the pilot's racing contract with a Madrid team, and the new firmware orders that followed.
+- **Six new photos** from the race and the race pack: race number 043, the 043 scooter, race start (unicycle class), the race scooter in Madrid, cells in assembly, smart BMS with 10 AWG leads. New "Race day" section on the site; photo inventory in `docs/assets/photos/README.md`.
+- **Astra is now an animated character**: a 2D rig moves head, eyes (blinks), mouth (lip-sync to the voice), hand and body; she turns to the screen at every new shot. Idle loop on the site (VP9 with alpha, static fallback).
+- Film v3 (3:07): new race-day and "what it led to" chapters.
+- BMS link described accurately (smart BMS data link instead of a CAN claim).
+
 ## 2.0.0 — 2026-12-26
 **Story & accuracy**
 - The story now follows the hardware: reinforced factory boards still burned → swap to a VESC-based **MKS ESC 75200** (84 V / 200 A) → custom firmware. v1 claimed VESC firmware but never showed VESC hardware.
