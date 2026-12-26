@@ -2,14 +2,20 @@
  {
   "title_en": "Champion of Madrid",
   "title_de": "Champion of Madrid",
-  "en": "Hi, I'm Astra. This is the story of how a city e-scooter became a race machine in Madrid. And why, in the end, the software made the difference.",
-  "de": "Hallo, ich bin Astra. Das ist die Geschichte, wie ein Stadt-E-Scooter in Madrid zur Rennmaschine wurde. Und warum am Ende die Software den Unterschied gemacht hat."
+  "en": "Hi, I'm Astra. This scooter had one job: to win e-scooter races in Madrid. That means a hard launch without wheelspin, stable power, and a battery that lasts the whole race. And here is the real machine. This is how we built it, and why, in the end, the software made the difference.",
+  "de": "Hallo, ich bin Astra. Dieser Scooter hatte eine Aufgabe: E-Scooter-Rennen in Madrid zu gewinnen. Das heißt: ein harter Start ohne Durchdrehen, stabile Leistung und ein Akku, der das ganze Rennen hält. Und hier ist die echte Maschine. So haben wir sie gebaut — und darum hat am Ende die Software den Unterschied gemacht."
  },
  {
   "title_en": "The challenge",
   "title_de": "Die Herausforderung",
   "en": "In Spain, e-scooter speed racing is real racing, and a friend of mine wanted in. His scooter was a stock sixty-volt machine, built for the city, with a sixteen-cell battery and a factory controller. The goal was clear: maximum launch, stable power, and a battery that lasts the whole race.",
   "de": "In Spanien sind E-Scooter-Speedrennen echter Rennsport, und ein Freund von mir wollte dabei sein. Sein Scooter war ein Serienmodell mit sechzig Volt, gebaut für die Stadt, mit einem 16-Zellen-Akku und einem Werkscontroller. Das Ziel war klar: maximaler Start, stabile Leistung und ein Akku, der das ganze Rennen durchhält."
+ },
+ {
+  "title_en": "Repairs first",
+  "title_de": "Erst reparieren",
+  "en": "Before any tuning, there were repairs, the kind every race scooter goes through. Burned power transistors, melted connectors, loose phase wires, and tired cells that sag under load. We fixed them one by one.",
+  "de": "Vor jedem Tuning standen Reparaturen, wie sie jeder Renn-Scooter durchmacht. Durchgebrannte Leistungstransistoren, geschmolzene Stecker, lose Phasenkabel und müde Zellen, deren Spannung unter Last einbricht. Wir haben sie eins nach dem anderen behoben."
  },
  {
   "title_en": "Stock limits",
@@ -32,8 +38,8 @@
  {
   "title_en": "Schematics & BMS",
   "title_de": "Schaltpläne & BMS",
-  "en": "A smart BMS went onto the race pack, and I read the schematics to connect it to the controller. Now both sides share one live picture of the pack.",
-  "de": "Auf den Rennakku kam ein Smart-BMS, und ich habe die Schaltpläne gelesen, um es mit dem Controller zu verbinden. Jetzt teilen beide Seiten ein gemeinsames Live-Bild des Akkus."
+  "en": "Then the brain of the battery: a smart BMS, connected to the controller from the schematics. It watches every cell group and keeps them balanced. Now battery and controller share one live picture of the pack.",
+  "de": "Dann das Gehirn des Akkus: ein Smart-BMS, anhand der Schaltpläne mit dem Controller verbunden. Es überwacht jede Zellgruppe und hält sie im Gleichgewicht. Jetzt teilen Akku und Controller ein gemeinsames Live-Bild des Akkus."
  },
  {
   "title_en": "Launch control",
@@ -62,8 +68,8 @@
  {
   "title_en": "What it led to",
   "title_de": "Was daraus wurde",
-  "en": "Those results opened doors for both of us. My friend signed a contract with a Madrid racing team. Today he races electric unicycles and scooters. And I started receiving new orders to develop firmware for other riders and companies.",
-  "de": "Diese Ergebnisse haben uns beiden Türen geöffnet. Mein Freund unterschrieb einen Vertrag bei einem Madrider Rennteam. Heute fährt er Rennen auf Elektro-Einrädern und Scootern. Und ich bekam neue Aufträge, Firmware für andere Fahrer und Firmen zu entwickeln."
+  "en": "Those results opened doors for both of us. First, I started getting a lot of orders to write controller firmware for other riders and companies. Second, I learned a huge amount, from power electronics to embedded code. And third, my friend signed a racing contract with a Madrid team. Today he races electric unicycles and scooters.",
+  "de": "Diese Ergebnisse haben uns beiden Türen geöffnet. Erstens bekam ich viele Aufträge, Controller-Firmware für andere Fahrer und Firmen zu schreiben. Zweitens habe ich enorm viel gelernt, von Leistungselektronik bis Embedded-Code. Und drittens unterschrieb mein Freund einen Rennvertrag bei einem Madrider Team. Heute fährt er Rennen auf Elektro-Einrädern und Scootern."
  },
  {
   "title_en": "Hardware. Firmware. Results.",

@@ -19,7 +19,7 @@ jobs:
           python-version: "3.12"
       - run: pip install -r requirements-dev.txt
       - name: Lint (ruff)
-        run: ruff check tools tests
+        run: ruff check tools tests scripts
       - name: Unit tests
         run: pytest -q
       - name: LispBM parenthesis balance
@@ -30,3 +30,10 @@ jobs:
         run: python scripts/check_i18n.py docs/assets/js/i18n.js
       - name: Generated project page is up to date
         run: python scripts/build_site.py --check
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Project page JavaScript parses (ES modules)
+        run: for f in $(find docs/assets/js -name '*.js'); do node --check "$f"; done
+      - name: Every local asset referenced by the page exists
+        run: python scripts/check_links.py

@@ -19,9 +19,9 @@
 ![Python](https://img.shields.io/badge/Tools-Python_3.10%2B-3776ab)
 ![Lizenz](https://img.shields.io/badge/Lizenz-MIT-green)
 
-[**🌐 Interaktive Projektseite**](https://tyr2604-cyber.github.io/madrid-race-scooter-vesc/?lang=de) · [**▶ Film (3 Min.)**](docs/assets/video/champion-of-madrid.mp4) · [**📓 Engineering-Log**](docs/de/engineering-log.md)
+[**🌐 Interaktive Projektseite**](https://tyr2604-cyber.github.io/madrid-race-scooter-vesc/?lang=de) · [**▶ Film (3:37)**](docs/assets/video/champion-of-madrid.mp4) · [**📓 Engineering-Log**](docs/de/engineering-log.md)
 
-<img src="docs/assets/img/poster.jpg" width="860" alt="Standbild aus dem Projektfilm: links der VESC-Controller, rechts erzählt Astra" />
+<img src="docs/assets/img/poster.jpg" width="860" alt="Standbild aus dem Projektfilm: animierte Skizze des Scooters, rechts erzählt Astra" />
 
 </div>
 
@@ -33,6 +33,7 @@ Ein Freund wollte unbedingt in der Madrider E-Scooter-Speed-Szene fahren. Sein S
 
 | Ebene | Was ich gemacht habe | Warum es wichtig war |
 |---|---|---|
+| **Erst reparieren** | Typische Schäden an Renn-Scootern behoben: durchgebrannte MOSFETs, geschmolzene Stecker, lose Phasenkabel, einbrechende Zellen | Eine zuverlässige Basis vor jedem Tuning |
 | **Serien-Grenzen** | Leiterbahnen des Werkscontrollers mit handgelöteten Stromschienen verstärkt — sie brannten trotzdem | Beweis, dass der Werkscontroller raus musste: keine Reserve, nicht programmierbar |
 | **Controller** | Umstieg auf einen **VESC-basierten MKS ESC 75200** (84 V / 20S, 200 A Dauerstrom, 300 A Spitze) | Offene, programmierbare Firmware und echte Stromreserve |
 | **Kupfer** | Dicke, hochflexible Silikonleitung, XT90-Hochstromstecker | Weniger Widerstand → weniger Wärme und Einbruch, mehr Leistung am Rad |
@@ -112,7 +113,7 @@ Die Zellen wurden sortiert, ausgelegt und mit Nickelband **punktgeschweißt**. E
 
 ### 5 · Schaltpläne & BMS
 
-<img src="docs/assets/photos/22-race-pack-bms.jpg" width="40%" alt="Smart-BMS auf dem Rennakku mit 10-AWG-Silikonleitungen" /> <img src="docs/assets/photos/07-controller-signal-pads.jpg" width="40%" alt="Signalleitungen an die Controller-Pads gelötet" />
+<img src="docs/assets/img/bms-schematic.svg" width="56%" alt="Schema: Smart-BMS auf dem Rennakku, Balancer-Leitungen zu jeder Zellgruppe, 10-AWG-Hauptleitungen" /> <img src="docs/assets/photos/07-controller-signal-pads.jpg" width="40%" alt="Signalleitungen an die Controller-Pads gelötet" />
 
 Auf den Rennakku kam ein Smart-BMS mit 10-AWG-Silikonleitungen. Anhand der Schaltpläne habe ich es mit dem Controller verbunden — so teilen Akku und Controller ein gemeinsames Bild des Systems, die Basis für die Firmware.
 
@@ -169,15 +170,15 @@ Am Renntag tat der Scooter genau das, wofür er gebaut wurde: saubere Starts ohn
 
 | | Was passiert ist | |
 |---|---|---|
-| 🥇 | **Podestplätze** | Startnummer 043 fuhr mit dem umgebauten Scooter auf Podestplätze |
-| 🤝 | **Rennvertrag** | Der Pilot unterschrieb einen Vertrag bei einem Madrider Rennteam und fährt heute Rennen auf Elektro-Einrädern und E-Scootern |
-| ⚡ | **Neue Firmware-Aufträge** | Nach den Rennen bestellten Fahrer und Firmen bei mir Firmware für ihre eigenen Projekte |
+| 01 ⚡ | **Viele Firmware-Aufträge** | Nach den Rennen bestellten Fahrer und Firmen bei mir Controller-Firmware für ihre eigenen Projekte |
+| 02 💡 | **Viel dazugelernt** | Leistungselektronik, Batteriemanagement und Embedded-LispBM — jede Reparatur und Testfahrt hat mir etwas Neues beigebracht |
+| 03 🤝 | **Rennvertrag** | Mein Freund (Startnummer 043, Podestplätze) unterschrieb bei einem Madrider Rennteam und fährt heute Rennen auf Elektro-Einrädern und E-Scootern |
 
 <img src="docs/assets/photos/20-race-start-grid.jpg" width="66%" alt="Rennstart der Elektro-Einrad-Klasse auf einer Rennstrecke" />
 
 ## 🎬 Der Film
 
-Ein dreiminütiger englischer Film mit Untertiteln, erzählt von **Astra** — einem animierten Roboter (Kopf, Augen, Mund, Hand und Körper bewegen sich mit der Stimme). Jeder Satz passt zum Bild — Fotos für Hardware und Rennen, der echte Firmware-Code und animierte Kurven für die Software.
+Ein englischer Film (3:37) mit Untertiteln, erzählt von **Astra** — einem animierten Roboter: Lippensynchronität, Blinzeln, Kopf- und Körperbewegung, und die Hand löst sich vom Kinn, um beim Erklären zu gestikulieren. Er beginnt mit einer animierten Skizze des Scooters vor dem ersten echten Foto, zeigt die typischen Reparaturen, zeichnet das Smart-BMS auf den Zellen als Schema und endet mit dem, was aus dem Projekt wurde. Jeder Satz passt zum Bild; die Musik ist ein eigens erzeugter, schwungvoller 120-BPM-Track.
 
 - 🎞️ [`champion-of-madrid.mp4`](docs/assets/video/champion-of-madrid.mp4) (1080p, englische Untertitel eingebrannt)
 - 💬 Untertitel: [`.srt`](docs/assets/video/champion-of-madrid.en.srt) · [`.vtt`](docs/assets/video/champion-of-madrid.en.vtt) · deutsches Transkript auf der [Projektseite](https://tyr2604-cyber.github.io/madrid-race-scooter-vesc/?lang=de#film)
@@ -192,7 +193,10 @@ Ein dreiminütiger englischer Film mit Untertiteln, erzählt von **Astra** — e
 │   ├── index.html                    ← erzeugt von scripts/build_site.py
 │   ├── en/ · de/engineering-log.md   ← vollständige Prozessdokumentation
 │   ├── video/storyboard.md           ← Storyboard mit Timecodes · narration.json (EN/DE)
-│   └── assets/{photos,img,video,css,js,fonts,vendor}
+│   └── assets/
+│       ├── js/main.js · core/ · features/   ← ES-Module, ein Feature pro Datei
+│       ├── photos/ (Originale) · ph/ (WebP 800/1600)
+│       └── img · video · css · fonts · vendor
 ├── firmware/
 │   ├── README.md                     ← Parameter, Abstimmung, Telemetrierahmen
 │   └── vesc/
@@ -201,7 +205,8 @@ Ein dreiminütiger englischer Film mit Untertiteln, erzählt von **Astra** — e
 │       └── race.lisp                 ← beide Module als ein Programm (erzeugt)
 ├── tools/accel_timer.py              ← 0–60 / 0–100 aus Geschwindigkeitslogs
 ├── tests/                            ← pytest-Suite
-├── scripts/                          ← Site- und Firmware-Builder, CI-Prüfungen
+├── scripts/                          ← Site- und Firmware-Builder, CI-Prüfungen (Links, i18n, Lisp)
+├── ARCHITECTURE.md                   ← wie die Teile zusammenspielen
 └── .github/workflows/                ← CI + Pages-Deployment
 ```
 

@@ -1,171 +1,200 @@
 1
-00:00:03,100 --> 00:00:04,226
+00:00:03,100 --> 00:00:04,342
 Hi, I'm Astra.
 
 2
-00:00:04,566 --> 00:00:08,827
-This is the story of how a city e-scooter became a race machine in Madrid.
+00:00:04,682 --> 00:00:08,502
+This scooter had one job: to win e-scooter races in Madrid.
 
 3
-00:00:09,167 --> 00:00:12,476
-And why, in the end, the software made the difference.
+00:00:08,842 --> 00:00:14,345
+That means a hard launch without wheelspin, stable power, and a battery
+that lasts the whole race.
 
 4
-00:00:13,576 --> 00:00:18,371
+00:00:14,685 --> 00:00:16,160
+And here is the real machine.
+
+5
+00:00:16,500 --> 00:00:21,109
+This is how we built it, and why, in the end, the software made the
+difference.
+
+6
+00:00:22,209 --> 00:00:26,992
 In Spain, e-scooter speed racing is real racing, and a friend of mine wanted
 in.
 
-5
-00:00:18,711 --> 00:00:25,572
+7
+00:00:27,332 --> 00:00:34,031
 His scooter was a stock sixty-volt machine, built for the city, with a
 sixteen-cell battery and a factory controller.
 
-6
-00:00:25,912 --> 00:00:31,276
+8
+00:00:34,371 --> 00:00:39,919
 The goal was clear: maximum launch, stable power, and a battery that lasts
 the whole race.
 
-7
-00:00:32,376 --> 00:00:38,402
+9
+00:00:41,019 --> 00:00:45,408
+Before any tuning, there were repairs, the kind every race scooter goes
+through.
+
+10
+00:00:45,748 --> 00:00:53,201
+Burned power transistors, melted connectors, loose phase wires, and tired
+cells that sag under load. We fixed them one by one.
+
+11
+00:00:54,301 --> 00:01:00,304
 Stock controllers have thin power traces, so first we reinforced them by
 hand with solid bus bars.
 
-8
-00:00:38,742 --> 00:00:44,756
+12
+00:01:00,644 --> 00:01:06,217
 It helped, but under race current even a reinforced board burned, and a
 factory controller can't be reprogrammed.
 
-9
-00:00:45,096 --> 00:00:49,628
+13
+00:01:06,557 --> 00:01:11,203
 So the race build got a new heart: a VESC-based MKS seventy-five two
 hundred,
 
-10
-00:00:49,628 --> 00:00:54,337
+14
+00:01:11,203 --> 00:01:16,030
 rated for eighty-four volts and two hundred amps continuous, with open
 firmware.
 
-11
-00:00:55,437 --> 00:00:56,470
+15
+00:01:17,130 --> 00:01:18,245
 Current needs copper.
 
-12
-00:00:56,810 --> 00:01:02,604
+16
+00:01:18,585 --> 00:01:24,425
 The wiring was redone with thick, high-strand silicone cable and
 high-current XT90 connectors.
 
-13
-00:01:02,944 --> 00:01:07,623
+17
+00:01:24,765 --> 00:01:29,478
 Less resistance means less heat, less voltage sag, and more power at the
 wheel.
 
-14
-00:01:08,723 --> 00:01:09,512
+18
+00:01:30,578 --> 00:01:31,379
 Then the battery.
 
-15
-00:01:09,852 --> 00:01:14,472
+19
+00:01:31,719 --> 00:01:36,282
 The cells were sorted, laid out, and spot-welded with nickel strip, cell by cell.
 
-16
-00:01:14,812 --> 00:01:21,186
+20
+00:01:36,622 --> 00:01:43,088
 A weld takes milliseconds, so the cells never overheat, and every joint stays
 strong and low-resistance.
 
-17
-00:01:22,286 --> 00:01:27,870
-A smart BMS went onto the race pack, and I read the schematics to connect
-it to the controller.
+21
+00:01:44,188 --> 00:01:49,703
+Then the brain of the battery: a smart BMS, connected to the controller from
+the schematics.
 
-18
-00:01:28,210 --> 00:01:31,357
-Now both sides share one live picture of the pack.
+22
+00:01:50,043 --> 00:01:52,847
+It watches every cell group and keeps them balanced.
 
-19
-00:01:32,457 --> 00:01:33,502
+23
+00:01:53,187 --> 00:01:56,751
+Now battery and controller share one live picture of the pack.
+
+24
+00:01:57,851 --> 00:01:58,861
 Now the software.
 
-20
-00:01:33,842 --> 00:01:38,938
+25
+00:01:59,201 --> 00:02:04,263
 I wrote custom firmware logic for the VESC, in LispBM, running on the
 controller itself.
 
-21
-00:01:39,278 --> 00:01:43,702
+26
+00:02:04,603 --> 00:02:09,131
 At launch, it ramps the motor current instead of stepping it, and it watches
 the wheel.
 
-22
-00:01:44,042 --> 00:01:50,706
+27
+00:02:09,471 --> 00:02:15,903
 If the wheel accelerates faster than the current can explain, that's slip, so it
 backs off for a moment and ramps up again.
 
-23
-00:01:51,046 --> 00:01:55,609
+28
+00:02:16,243 --> 00:02:21,061
 No wheelspin, no wasted energy. All the power goes into acceleration.
 
-24
-00:01:56,709 --> 00:01:59,031
+29
+00:02:22,161 --> 00:02:24,471
 The battery side got custom firmware too.
 
-25
-00:01:59,371 --> 00:02:05,698
+30
+00:02:24,811 --> 00:02:31,081
 It streams live data from the pilot's pack: voltage, cell voltages, current,
 temperature and charge.
 
-26
-00:02:06,038 --> 00:02:12,916
+31
+00:02:31,421 --> 00:02:38,038
 If the cells get too hot, power is reduced step by step, never cut, so the pilot
 still reaches the finish.
 
-27
-00:02:13,256 --> 00:02:15,799
+32
+00:02:38,378 --> 00:02:40,828
 And the team can lower the limit remotely from the pit.
 
-28
-00:02:16,899 --> 00:02:17,723
+33
+00:02:41,928 --> 00:02:42,741
 Then we measured.
 
-29
-00:02:18,063 --> 00:02:22,208
+34
+00:02:43,081 --> 00:02:47,005
 Zero to sixty kilometres per hour: two point five two seconds.
 
-30
-00:02:22,548 --> 00:02:26,760
+35
+00:02:47,345 --> 00:02:51,442
 Zero to one hundred: under five point three seven seconds. On a scooter.
 
-31
-00:02:27,860 --> 00:02:31,448
+36
+00:02:52,542 --> 00:02:55,898
 Then came race day. My friend lined up as number zero four three.
 
-32
-00:02:31,788 --> 00:02:38,464
+37
+00:02:56,238 --> 00:03:02,879
 On the track, the scooter did exactly what it was built for: clean launches,
 and full power all the way to the finish.
 
-33
-00:02:38,804 --> 00:02:40,833
+38
+00:03:03,219 --> 00:03:05,191
 He took prize places in the races.
 
-34
-00:02:41,933 --> 00:02:44,081
+39
+00:03:06,291 --> 00:03:08,451
 Those results opened doors for both of us.
 
-35
-00:02:44,421 --> 00:02:50,191
-My friend signed a contract with a Madrid racing team. Today he races
-electric unicycles and scooters.
+40
+00:03:08,791 --> 00:03:14,038
+First, I started getting a lot of orders to write controller firmware for other
+riders and companies.
 
-36
-00:02:50,531 --> 00:02:54,803
-And I started receiving new orders to develop firmware for other riders and
-companies.
+41
+00:03:14,378 --> 00:03:18,546
+Second, I learned a huge amount, from power electronics to embedded
+code.
 
-37
-00:02:55,903 --> 00:02:58,551
+42
+00:03:18,886 --> 00:03:25,574
+And third, my friend signed a racing contract with a Madrid team. Today he
+races electric unicycles and scooters.
+
+43
+00:03:26,674 --> 00:03:29,309
 Hardware, firmware, real results.
 
-38
-00:02:58,891 --> 00:03:02,385
+44
+00:03:29,649 --> 00:03:33,341
 Every step is documented in this repository. Thanks for watching.
 

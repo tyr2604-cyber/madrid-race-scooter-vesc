@@ -14,7 +14,7 @@
 <meta property="og:image" content="https://tyr2604-cyber.github.io/madrid-race-scooter-vesc/assets/img/poster.jpg" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="theme-color" content="#08090c" />
-<link rel="icon" href="assets/img/astra-avatar.png" />
+<link rel="icon" href="assets/img/favicon.png" />
 <link rel="preload" href="assets/fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="preload" href="assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="preload" href="assets/img/mks-75200.webp" as="image" />
@@ -31,7 +31,7 @@
 </div>
 
 <header class="nav">
-  <a class="brand" href="#top"><img src="assets/img/astra-avatar.png" alt="" width="34" height="34" /><span><b>CHAMPION</b> OF MADRID</span></a>
+  <a class="brand" href="#top"><img src="assets/img/astra-avatar.webp" alt="" width="34" height="34" /><span><b>CHAMPION</b> OF MADRID</span></a>
   <nav aria-label="Sections">
     <a href="#story" data-i18n="nav.story">Story</a>
     <a href="#numbers" data-i18n="nav.results">Results</a>
@@ -73,9 +73,9 @@
 <!-- 2 · MASK: photo inside the word, zoom through it -->
 <section class="mask" aria-labelledby="mask-word">
   <div class="mask-stage">
-    <div class="mask-photo" style="background-image:url(assets/photos/16-track-service.jpg)" aria-hidden="true"></div>
+    <div class="mask-photo" style="background-image:url(assets/ph/16-track-service-1600.webp)" aria-hidden="true"></div>
     <p class="kicker mask-kicker" data-i18n="mask.kicker">Spain · e-scooter speed racing</p>
-    <h2 class="mask-word" id="mask-word" style="background-image:url(assets/photos/16-track-service.jpg)" data-i18n="mask.word">MADRID</h2>
+    <h2 class="mask-word" id="mask-word" style="background-image:url(assets/ph/16-track-service-1600.webp)" data-i18n="mask.word">MADRID</h2>
     <p class="mask-sub" data-i18n="mask.sub">Real races. A friend who wanted in. A stock scooter that wasn&#x27;t ready.</p>
   </div>
 </section>
@@ -95,12 +95,12 @@
     <div class="num-panel" data-n="1">
       <div class="num-fig"><span class="num-v" data-to="2.52">2.52</span><em>s</em></div>
       <div class="num-txt"><h3 data-i18n="num.1.t">0 to 60 km/h</h3><p data-i18n="num.1.d">Measured from logged speed data. Launch control puts every amp into grip, not wheelspin.</p></div>
-      <img class="num-img" src="assets/photos/16-track-service.jpg" alt="" loading="lazy" />
+      <img class="num-img" src="assets/ph/16-track-service-1600.webp" alt="" loading="lazy" />
     </div>
     <div class="num-panel" data-n="2">
       <div class="num-fig"><b>&lt;</b><span class="num-v" data-to="5.37">5.37</span><em>s</em></div>
       <div class="num-txt"><h3 data-i18n="num.2.t">0 to 100 km/h</h3><p data-i18n="num.2.d">Under 5.37 seconds — on a scooter. Stable power all the way, thanks to new copper and a race battery.</p></div>
-      <img class="num-img" src="assets/photos/02-cockpit.jpg" alt="" loading="lazy" />
+      <img class="num-img" src="assets/ph/02-cockpit-1600.webp" alt="" loading="lazy" />
     </div>
     <div class="num-panel" data-n="3">
       <div class="num-fig"><span class="num-v" data-to="200" data-dec="0">200</span><em>A</em></div>
@@ -120,25 +120,25 @@
       <p class="hint" data-i18n="build.hint">Hover or tap a step</p>
     </header>
     <ol class="rows">
-      <li class="row" data-img="assets/photos/04-stock-controller-burnt.jpg">
+      <li class="row" data-img="assets/ph/04-stock-controller-burnt-800.webp">
         <button class="row-head" type="button" aria-expanded="false"><span class="row-no">01</span><span class="row-t" data-i18n="b1.t">Stock limits</span><span class="row-arrow" aria-hidden="true">→</span></button>
         <div class="row-body"><div class="row-inner"><p data-i18n="b1.d">Stock controllers have thin power traces. I reinforced them by hand with solid bus bars — it helped, but under race current even a reinforced board burned, and a factory controller can&#x27;t be reprogrammed.</p><div class="row-media" data-photos="05,06,04"></div></div></div>
       </li>
-      <li class="row" data-img="assets/photos/08-vesc-mks-75200.jpg">
+      <li class="row" data-img="assets/ph/08-vesc-mks-75200-800.webp">
         <button class="row-head" type="button" aria-expanded="false"><span class="row-no">02</span><span class="row-t" data-i18n="b2.t">A VESC heart</span><span class="row-arrow" aria-hidden="true">→</span></button>
         <div class="row-body"><div class="row-inner"><p data-i18n="b2.d">The race build got a VESC-based MKS ESC 75200: 84 V, 200 A continuous, 300 A peak, with an STM32F4 running open firmware — the foundation for my own control logic.</p><div class="row-media" data-photos="08,16"></div></div></div>
       </li>
-      <li class="row" data-img="assets/photos/10-xt90-wiring.jpg">
+      <li class="row" data-img="assets/ph/10-xt90-wiring-800.webp">
         <button class="row-head" type="button" aria-expanded="false"><span class="row-no">03</span><span class="row-t" data-i18n="b3.t">New copper</span><span class="row-arrow" aria-hidden="true">→</span></button>
         <div class="row-body"><div class="row-inner"><p data-i18n="b3.d">Thick high-strand silicone cable and XT90 high-current connectors. Loss grows with the square of the current (P = I²·R): less resistance means less heat, less sag, more power at the wheel.</p><div class="row-media" data-photos="09,10"></div></div></div>
       </li>
-      <li class="row" data-img="assets/photos/21-race-pack-cells.jpg">
+      <li class="row" data-img="assets/ph/21-race-pack-cells-800.webp">
         <button class="row-head" type="button" aria-expanded="false"><span class="row-no">04</span><span class="row-t" data-i18n="b4.t">Hand-welded battery</span><span class="row-arrow" aria-hidden="true">→</span></button>
         <div class="row-body"><div class="row-inner"><p data-i18n="b4.d">Cells sorted, laid out and spot-welded with nickel strip, cell by cell. A weld takes milliseconds, so the cells never overheat and every joint stays strong and low-resistance.</p><div class="row-media" data-photos="21,12,14"></div></div></div>
       </li>
-      <li class="row" data-img="assets/photos/22-race-pack-bms.jpg">
+      <li class="row" data-img="assets/img/bms-schematic.svg">
         <button class="row-head" type="button" aria-expanded="false"><span class="row-no">05</span><span class="row-t" data-i18n="b5.t">Schematics &amp; BMS</span><span class="row-arrow" aria-hidden="true">→</span></button>
-        <div class="row-body"><div class="row-inner"><p data-i18n="b5.d">A smart BMS with 10 AWG silicone leads went onto the race pack. Reading the schematics, I connected it to the controller — so both sides share one live picture of the pack.</p><div class="row-media" data-photos="22,07,03"></div></div></div>
+        <div class="row-body"><div class="row-inner"><p data-i18n="b5.d">A smart BMS with 10 AWG silicone leads went onto the race pack. Reading the schematics, I connected it to the controller — so both sides share one live picture of the pack.</p><img class="schematic" src="assets/img/bms-schematic.svg" width="1000" height="620" loading="lazy" alt="Schematic: smart BMS on the race pack with balance leads to every cell group and 10 AWG main leads" data-i18n-attr="alt:b5.alt" /><div class="row-media" data-photos="07,03"></div></div></div>
       </li>
     </ol>
   </div>
@@ -219,8 +219,8 @@
     </div>
     <ul class="race-stats">
       <li><strong>#043</strong><span data-i18n="race.s1">prize places</span></li>
-      <li><strong>🤝</strong><span data-i18n="race.s2">racing contract</span></li>
-      <li><strong>⚡</strong><span data-i18n="race.s3">new firmware orders</span></li>
+      <li><strong>⚡</strong><span data-i18n="race.s2">firmware orders</span></li>
+      <li><strong>🤝</strong><span data-i18n="race.s3">racing contract</span></li>
     </ul>
   </div>
 </section>
@@ -228,19 +228,19 @@
 <!-- 9 · FILM -->
 <section class="film section" id="film">
   <div class="wrap film-grid">
-    <div class="film-robot" aria-hidden="true"><div class="film-halo"></div><video class="astra-loop" autoplay muted loop playsinline preload="metadata" poster="assets/img/astra.webp" width="480" height="525"><source src="assets/video/astra-loop.webm" type="video/webm" /></video></div>
+    <div class="film-robot" aria-hidden="true"><div class="film-halo"></div><video class="astra-loop" muted loop playsinline preload="none" poster="assets/img/astra.webp" width="480" height="525"><source src="assets/video/astra-loop.webm" type="video/webm" /></video></div>
     <div>
       <p class="kicker" data-i18n="film.kicker">07 · The film</p>
       <h2 data-i18n="film.title">Meet Astra</h2>
-      <p class="lead" data-i18n="film.lead">A three-minute English film with subtitles. Astra, my animated AI narrator, walks through every step — from burned stock boards to the podium.</p>
+      <p class="lead" data-i18n="film.lead">A film in English with subtitles. Astra, my animated AI narrator, walks through every step — from the first blueprint and the repairs to the podium.</p>
     </div>
   </div>
   <div class="wrap">
-    <div class="player">
-      <video controls preload="metadata" playsinline poster="assets/img/poster.jpg">
-        <source src="assets/video/champion-of-madrid.mp4" type="video/mp4" />
-      </video>
-    </div>
+    <a class="poster" id="film-open" href="assets/video/champion-of-madrid.mp4">
+      <img src="assets/img/poster.webp" width="1600" height="900" loading="lazy" alt="" />
+      <span class="poster-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+      <span class="poster-meta"><b data-i18n="film.play">Play the film</b><span>3:37 · EN · CC</span></span>
+    </a>
     <div class="film-links">
       <a class="chip" href="assets/video/champion-of-madrid.mp4" download data-i18n="film.download">Download MP4</a>
       <a class="chip" href="assets/video/champion-of-madrid.en.srt" download data-i18n="film.subs">Subtitles (.srt)</a>
@@ -248,7 +248,7 @@
     </div>
     <details class="transcript">
       <summary data-i18n="film.transcript">Read the transcript</summary>
-      <ol id="transcript"><li><b>Champion of Madrid</b>Hi, I&#x27;m Astra. This is the story of how a city e-scooter became a race machine in Madrid. And why, in the end, the software made the difference.</li><li><b>The challenge</b>In Spain, e-scooter speed racing is real racing, and a friend of mine wanted in. His scooter was a stock sixty-volt machine, built for the city, with a sixteen-cell battery and a factory controller. The goal was clear: maximum launch, stable power, and a battery that lasts the whole race.</li><li><b>Stock limits</b>Stock controllers have thin power traces, so first we reinforced them by hand with solid bus bars. It helped, but under race current even a reinforced board burned, and a factory controller can&#x27;t be reprogrammed. So the race build got a new heart: a VESC-based MKS seventy-five two hundred, rated for eighty-four volts and two hundred amps continuous, with open firmware.</li><li><b>Rewired for current</b>Current needs copper. The wiring was redone with thick, high-strand silicone cable and high-current XT90 connectors. Less resistance means less heat, less voltage sag, and more power at the wheel.</li><li><b>A battery built by hand</b>Then the battery. The cells were sorted, laid out, and spot-welded with nickel strip, cell by cell. A weld takes milliseconds, so the cells never overheat, and every joint stays strong and low-resistance.</li><li><b>Schematics &amp; BMS</b>A smart BMS went onto the race pack, and I read the schematics to connect it to the controller. Now both sides share one live picture of the pack.</li><li><b>Launch control</b>Now the software. I wrote custom firmware logic for the VESC, in LispBM, running on the controller itself. At launch, it ramps the motor current instead of stepping it, and it watches the wheel. If the wheel accelerates faster than the current can explain, that&#x27;s slip, so it backs off for a moment and ramps up again. No wheelspin, no wasted energy. All the power goes into acceleration.</li><li><b>Battery telemetry</b>The battery side got custom firmware too. It streams live data from the pilot&#x27;s pack: voltage, cell voltages, current, temperature and charge. If the cells get too hot, power is reduced step by step, never cut, so the pilot still reaches the finish. And the team can lower the limit remotely from the pit.</li><li><b>The numbers</b>Then we measured. Zero to sixty kilometres per hour: two point five two seconds. Zero to one hundred: under five point three seven seconds. On a scooter.</li><li><b>Race day</b>Then came race day. My friend lined up as number zero four three. On the track, the scooter did exactly what it was built for: clean launches, and full power all the way to the finish. He took prize places in the races.</li><li><b>What it led to</b>Those results opened doors for both of us. My friend signed a contract with a Madrid racing team. Today he races electric unicycles and scooters. And I started receiving new orders to develop firmware for other riders and companies.</li><li><b>Hardware. Firmware. Results.</b>Hardware, firmware, real results. Every step is documented in this repository. Thanks for watching.</li></ol>
+      <ol id="transcript"><li><b>Champion of Madrid</b>Hi, I&#x27;m Astra. This scooter had one job: to win e-scooter races in Madrid. That means a hard launch without wheelspin, stable power, and a battery that lasts the whole race. And here is the real machine. This is how we built it, and why, in the end, the software made the difference.</li><li><b>The challenge</b>In Spain, e-scooter speed racing is real racing, and a friend of mine wanted in. His scooter was a stock sixty-volt machine, built for the city, with a sixteen-cell battery and a factory controller. The goal was clear: maximum launch, stable power, and a battery that lasts the whole race.</li><li><b>Repairs first</b>Before any tuning, there were repairs, the kind every race scooter goes through. Burned power transistors, melted connectors, loose phase wires, and tired cells that sag under load. We fixed them one by one.</li><li><b>Stock limits</b>Stock controllers have thin power traces, so first we reinforced them by hand with solid bus bars. It helped, but under race current even a reinforced board burned, and a factory controller can&#x27;t be reprogrammed. So the race build got a new heart: a VESC-based MKS seventy-five two hundred, rated for eighty-four volts and two hundred amps continuous, with open firmware.</li><li><b>Rewired for current</b>Current needs copper. The wiring was redone with thick, high-strand silicone cable and high-current XT90 connectors. Less resistance means less heat, less voltage sag, and more power at the wheel.</li><li><b>A battery built by hand</b>Then the battery. The cells were sorted, laid out, and spot-welded with nickel strip, cell by cell. A weld takes milliseconds, so the cells never overheat, and every joint stays strong and low-resistance.</li><li><b>Schematics &amp; BMS</b>Then the brain of the battery: a smart BMS, connected to the controller from the schematics. It watches every cell group and keeps them balanced. Now battery and controller share one live picture of the pack.</li><li><b>Launch control</b>Now the software. I wrote custom firmware logic for the VESC, in LispBM, running on the controller itself. At launch, it ramps the motor current instead of stepping it, and it watches the wheel. If the wheel accelerates faster than the current can explain, that&#x27;s slip, so it backs off for a moment and ramps up again. No wheelspin, no wasted energy. All the power goes into acceleration.</li><li><b>Battery telemetry</b>The battery side got custom firmware too. It streams live data from the pilot&#x27;s pack: voltage, cell voltages, current, temperature and charge. If the cells get too hot, power is reduced step by step, never cut, so the pilot still reaches the finish. And the team can lower the limit remotely from the pit.</li><li><b>The numbers</b>Then we measured. Zero to sixty kilometres per hour: two point five two seconds. Zero to one hundred: under five point three seven seconds. On a scooter.</li><li><b>Race day</b>Then came race day. My friend lined up as number zero four three. On the track, the scooter did exactly what it was built for: clean launches, and full power all the way to the finish. He took prize places in the races.</li><li><b>What it led to</b>Those results opened doors for both of us. First, I started getting a lot of orders to write controller firmware for other riders and companies. Second, I learned a huge amount, from power electronics to embedded code. And third, my friend signed a racing contract with a Madrid team. Today he races electric unicycles and scooters.</li><li><b>Hardware. Firmware. Results.</b>Hardware, firmware, real results. Every step is documented in this repository. Thanks for watching.</li></ol>
     </details>
   </div>
 </section>
@@ -261,9 +261,9 @@
       <h2 data-i18n="imp.title">What it led to</h2>
     </header>
     <div class="cards3">
-      <article class="card"><span class="card-no">01 · #043</span><h3 data-i18n="imp.1.t">Prize places</h3><p data-i18n="imp.1.d">Number 043 took prize places in the races with the rebuilt scooter — launch control and the thermal guard did their job.</p></article>
-      <article class="card"><span class="card-no">02</span><h3 data-i18n="imp.2.t">Racing contract</h3><p data-i18n="imp.2.d">The pilot signed a contract with a Madrid racing team. Today he races electric unicycles and e-scooters.</p></article>
-      <article class="card"><span class="card-no">03</span><h3 data-i18n="imp.3.t">New firmware orders</h3><p data-i18n="imp.3.d">After the races, riders and companies started ordering firmware from me for their own projects.</p></article>
+      <article class="card"><span class="card-no">01</span><h3 data-i18n="imp.1.t">Lots of firmware orders</h3><p data-i18n="imp.1.d">After the races, riders and companies started ordering controller firmware from me for their own projects.</p></article>
+      <article class="card"><span class="card-no">02</span><h3 data-i18n="imp.2.t">Learned a lot</h3><p data-i18n="imp.2.d">Power electronics, battery management and embedded LispBM — every repair and every test run taught me something new.</p></article>
+      <article class="card"><span class="card-no">03 · #043</span><h3 data-i18n="imp.3.t">Racing contract</h3><p data-i18n="imp.3.d">My friend, number 043, took prize places and signed a contract with a Madrid racing team. Today he races electric unicycles and e-scooters.</p></article>
     </div>
   </div>
 </section>
@@ -276,7 +276,7 @@
       <h2 data-i18n="sk.title">What this project demonstrates</h2>
     </header>
     <div class="skills">
-      <div><h3 data-i18n="sk.1">Embedded &amp; firmware</h3><ul class="tags"><li>VESC</li><li>LispBM</li><li>Motor-current control</li><li>Slip detection</li><li>BMS integration</li><li>CAN</li><li>Telemetry</li><li>Fail-safe design</li></ul></div>
+      <div><h3 data-i18n="sk.1">Embedded &amp; firmware</h3><ul class="tags"><li>VESC</li><li>LispBM</li><li>Motor-current control</li><li>Slip detection</li><li>BMS integration</li><li>Data links</li><li>Telemetry</li><li>Fail-safe design</li></ul></div>
       <div><h3 data-i18n="sk.2">Power electronics</h3><ul class="tags"><li>High-current wiring</li><li>PCB power-stage rework</li><li>Li-ion pack design</li><li>Spot welding</li><li>Reading schematics</li><li>Soldering</li></ul></div>
       <div><h3 data-i18n="sk.3">Engineering practice</h3><ul class="tags"><li>Requirements</li><li>Track testing</li><li>Data-driven tuning</li><li>Docs EN / DE</li></ul></div>
       <div><h3 data-i18n="sk.4">Tooling</h3><ul class="tags"><li>Python</li><li>pytest</li><li>GitHub Actions</li><li>GitHub Pages</li></ul></div>
@@ -308,10 +308,15 @@
   <button class="lb-next" type="button" data-i18n-attr="aria-label:lb.next" aria-label="Next">›</button>
 </div>
 
+<div class="cinema" id="cinema" role="dialog" aria-modal="true" aria-label="Champion of Madrid — film" hidden>
+  <button class="cinema-close" type="button" data-i18n-attr="aria-label:lb.close" aria-label="Close">×</button>
+  <div class="cinema-frame"><video controls playsinline preload="none" poster="assets/img/poster.webp" data-src="assets/video/champion-of-madrid.mp4"></video></div>
+</div>
+
 <script src="assets/vendor/gsap.min.js" defer></script>
 <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
 <script src="assets/vendor/lenis.min.js" defer></script>
 <script src="assets/js/i18n.js" defer></script>
-<script src="assets/js/app.js" defer></script>
+<script type="module" src="assets/js/main.js"></script>
 </body>
 </html>

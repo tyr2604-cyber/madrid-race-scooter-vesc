@@ -76,23 +76,25 @@ window.I18N = {
   "race.title": "Number 043 on the podium",
   "race.lead": "On race day the scooter did exactly what it was built for: clean launches, stable power and a battery that lasted to the finish. My friend lined up as number 043 and took prize places in the races.",
   "race.s1": "prize places",
-  "race.s2": "racing contract",
-  "race.s3": "new firmware orders",
+  "race.s2": "firmware orders",
+  "race.s3": "racing contract",
+  "film.play": "Play the film",
+  "b5.alt": "Schematic: smart BMS on the race pack with balance leads to every cell group and 10 AWG main leads",
   "film.kicker": "07 · The film",
   "film.title": "Meet Astra",
-  "film.lead": "A three-minute English film with subtitles. Astra, my animated AI narrator, walks through every step — from burned stock boards to the podium.",
+  "film.lead": "A film in English with subtitles. Astra, my animated AI narrator, walks through every step — from the first blueprint and the repairs to the podium.",
   "film.transcript": "Read the transcript",
   "film.download": "Download MP4",
   "film.subs": "Subtitles (.srt)",
   "film.storyboard": "Storyboard",
   "imp.kicker": "08 · Impact",
   "imp.title": "What it led to",
-  "imp.1.t": "Prize places",
-  "imp.1.d": "Number 043 took prize places in the races with the rebuilt scooter — launch control and the thermal guard did their job.",
-  "imp.2.t": "Racing contract",
-  "imp.2.d": "The pilot signed a contract with a Madrid racing team. Today he races electric unicycles and e-scooters.",
-  "imp.3.t": "New firmware orders",
-  "imp.3.d": "After the races, riders and companies started ordering firmware from me for their own projects.",
+  "imp.1.t": "Lots of firmware orders",
+  "imp.1.d": "After the races, riders and companies started ordering controller firmware from me for their own projects.",
+  "imp.2.t": "Learned a lot",
+  "imp.2.d": "Power electronics, battery management and embedded LispBM — every repair and every test run taught me something new.",
+  "imp.3.t": "Racing contract",
+  "imp.3.d": "My friend, number 043, took prize places and signed a contract with a Madrid racing team. Today he races electric unicycles and e-scooters.",
   "sk.kicker": "09 · Skills",
   "sk.title": "What this project demonstrates",
   "sk.1": "Embedded & firmware",
@@ -184,23 +186,25 @@ window.I18N = {
   "race.title": "Startnummer 043 auf dem Podest",
   "race.lead": "Am Renntag tat der Scooter genau das, wofür er gebaut wurde: saubere Starts, stabile Leistung und ein Akku, der bis ins Ziel hielt. Mein Freund ging mit der Startnummer 043 an den Start und fuhr in den Rennen auf Podestplätze.",
   "race.s1": "Podestplätze",
-  "race.s2": "Rennvertrag",
-  "race.s3": "neue Firmware-Aufträge",
+  "race.s2": "Firmware-Aufträge",
+  "race.s3": "Rennvertrag",
+  "film.play": "Film abspielen",
+  "b5.alt": "Schema: Smart-BMS auf dem Rennakku mit Balancer-Leitungen zu jeder Zellgruppe und 10-AWG-Hauptleitungen",
   "film.kicker": "07 · Der Film",
   "film.title": "Das ist Astra",
-  "film.lead": "Ein dreiminütiger englischer Film mit Untertiteln. Astra, meine animierte KI-Erzählerin, führt durch jeden Schritt — von durchgebrannten Serienplatinen bis aufs Podest.",
+  "film.lead": "Ein englischer Film mit Untertiteln. Astra, meine animierte KI-Erzählerin, führt durch jeden Schritt — von der ersten Skizze und den Reparaturen bis aufs Podest.",
   "film.transcript": "Transkript lesen (Deutsch)",
   "film.download": "MP4 herunterladen",
   "film.subs": "Untertitel (.srt)",
   "film.storyboard": "Storyboard",
   "imp.kicker": "08 · Wirkung",
   "imp.title": "Was daraus wurde",
-  "imp.1.t": "Podestplätze",
-  "imp.1.d": "Startnummer 043 fuhr mit dem umgebauten Scooter in den Rennen auf Podestplätze — Launch Control und Thermoschutz haben ihren Job gemacht.",
-  "imp.2.t": "Rennvertrag",
-  "imp.2.d": "Der Pilot unterschrieb einen Vertrag bei einem Madrider Rennteam. Heute fährt er Rennen auf Elektro-Einrädern und E-Scootern.",
-  "imp.3.t": "Neue Firmware-Aufträge",
-  "imp.3.d": "Nach den Rennen bestellten Fahrer und Firmen bei mir Firmware für ihre eigenen Projekte.",
+  "imp.1.t": "Viele Firmware-Aufträge",
+  "imp.1.d": "Nach den Rennen bestellten Fahrer und Firmen bei mir Controller-Firmware für ihre eigenen Projekte.",
+  "imp.2.t": "Viel dazugelernt",
+  "imp.2.d": "Leistungselektronik, Batteriemanagement und Embedded-LispBM — jede Reparatur und jede Testfahrt hat mir etwas Neues beigebracht.",
+  "imp.3.t": "Rennvertrag",
+  "imp.3.d": "Mein Freund, Startnummer 043, fuhr auf Podestplätze und unterschrieb einen Vertrag bei einem Madrider Rennteam. Heute fährt er Rennen auf Elektro-Einrädern und E-Scootern.",
   "sk.kicker": "09 · Kompetenzen",
   "sk.title": "Was dieses Projekt zeigt",
   "sk.1": "Embedded & Firmware",
@@ -321,25 +325,26 @@ window.I18N = {
    "id": "21-race-pack-cells",
    "en": "Race pack: cells in assembly",
    "de": "Rennakku: Zellen in der Montage"
-  },
-  {
-   "id": "22-race-pack-bms",
-   "en": "Smart BMS on the race pack · 10 AWG leads",
-   "de": "Smart-BMS auf dem Rennakku · 10-AWG-Leitungen"
   }
  ],
  "transcript": [
   {
    "title_en": "Champion of Madrid",
    "title_de": "Champion of Madrid",
-   "en": "Hi, I'm Astra. This is the story of how a city e-scooter became a race machine in Madrid. And why, in the end, the software made the difference.",
-   "de": "Hallo, ich bin Astra. Das ist die Geschichte, wie ein Stadt-E-Scooter in Madrid zur Rennmaschine wurde. Und warum am Ende die Software den Unterschied gemacht hat."
+   "en": "Hi, I'm Astra. This scooter had one job: to win e-scooter races in Madrid. That means a hard launch without wheelspin, stable power, and a battery that lasts the whole race. And here is the real machine. This is how we built it, and why, in the end, the software made the difference.",
+   "de": "Hallo, ich bin Astra. Dieser Scooter hatte eine Aufgabe: E-Scooter-Rennen in Madrid zu gewinnen. Das heißt: ein harter Start ohne Durchdrehen, stabile Leistung und ein Akku, der das ganze Rennen hält. Und hier ist die echte Maschine. So haben wir sie gebaut — und darum hat am Ende die Software den Unterschied gemacht."
   },
   {
    "title_en": "The challenge",
    "title_de": "Die Herausforderung",
    "en": "In Spain, e-scooter speed racing is real racing, and a friend of mine wanted in. His scooter was a stock sixty-volt machine, built for the city, with a sixteen-cell battery and a factory controller. The goal was clear: maximum launch, stable power, and a battery that lasts the whole race.",
    "de": "In Spanien sind E-Scooter-Speedrennen echter Rennsport, und ein Freund von mir wollte dabei sein. Sein Scooter war ein Serienmodell mit sechzig Volt, gebaut für die Stadt, mit einem 16-Zellen-Akku und einem Werkscontroller. Das Ziel war klar: maximaler Start, stabile Leistung und ein Akku, der das ganze Rennen durchhält."
+  },
+  {
+   "title_en": "Repairs first",
+   "title_de": "Erst reparieren",
+   "en": "Before any tuning, there were repairs, the kind every race scooter goes through. Burned power transistors, melted connectors, loose phase wires, and tired cells that sag under load. We fixed them one by one.",
+   "de": "Vor jedem Tuning standen Reparaturen, wie sie jeder Renn-Scooter durchmacht. Durchgebrannte Leistungstransistoren, geschmolzene Stecker, lose Phasenkabel und müde Zellen, deren Spannung unter Last einbricht. Wir haben sie eins nach dem anderen behoben."
   },
   {
    "title_en": "Stock limits",
@@ -362,8 +367,8 @@ window.I18N = {
   {
    "title_en": "Schematics & BMS",
    "title_de": "Schaltpläne & BMS",
-   "en": "A smart BMS went onto the race pack, and I read the schematics to connect it to the controller. Now both sides share one live picture of the pack.",
-   "de": "Auf den Rennakku kam ein Smart-BMS, und ich habe die Schaltpläne gelesen, um es mit dem Controller zu verbinden. Jetzt teilen beide Seiten ein gemeinsames Live-Bild des Akkus."
+   "en": "Then the brain of the battery: a smart BMS, connected to the controller from the schematics. It watches every cell group and keeps them balanced. Now battery and controller share one live picture of the pack.",
+   "de": "Dann das Gehirn des Akkus: ein Smart-BMS, anhand der Schaltpläne mit dem Controller verbunden. Es überwacht jede Zellgruppe und hält sie im Gleichgewicht. Jetzt teilen Akku und Controller ein gemeinsames Live-Bild des Akkus."
   },
   {
    "title_en": "Launch control",
@@ -392,8 +397,8 @@ window.I18N = {
   {
    "title_en": "What it led to",
    "title_de": "Was daraus wurde",
-   "en": "Those results opened doors for both of us. My friend signed a contract with a Madrid racing team. Today he races electric unicycles and scooters. And I started receiving new orders to develop firmware for other riders and companies.",
-   "de": "Diese Ergebnisse haben uns beiden Türen geöffnet. Mein Freund unterschrieb einen Vertrag bei einem Madrider Rennteam. Heute fährt er Rennen auf Elektro-Einrädern und Scootern. Und ich bekam neue Aufträge, Firmware für andere Fahrer und Firmen zu entwickeln."
+   "en": "Those results opened doors for both of us. First, I started getting a lot of orders to write controller firmware for other riders and companies. Second, I learned a huge amount, from power electronics to embedded code. And third, my friend signed a racing contract with a Madrid team. Today he races electric unicycles and scooters.",
+   "de": "Diese Ergebnisse haben uns beiden Türen geöffnet. Erstens bekam ich viele Aufträge, Controller-Firmware für andere Fahrer und Firmen zu schreiben. Zweitens habe ich enorm viel gelernt, von Leistungselektronik bis Embedded-Code. Und drittens unterschrieb mein Freund einen Rennvertrag bei einem Madrider Team. Heute fährt er Rennen auf Elektro-Einrädern und Scootern."
   },
   {
    "title_en": "Hardware. Firmware. Results.",

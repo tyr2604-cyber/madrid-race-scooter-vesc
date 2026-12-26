@@ -87,7 +87,7 @@ Jeder spätere Zielkonflikt lässt sich auf diese Tabelle zurückführen. R5 bev
 
 **Warum:** Das BMS kennt Zellspannungen und Temperaturen, der Controller kennt Strom und Geschwindigkeit. Erst zusammen ergibt sich das vollständige Bild — und nur verbunden kann Software darauf reagieren (Phasen 6–7).
 
-<img src="../assets/photos/22-race-pack-bms.jpg" width="45%" alt="Smart-BMS auf dem Rennakku" /> <img src="../assets/photos/07-controller-signal-pads.jpg" width="45%" alt="Signalleitungen an Controller-Pads" />
+<img src="../assets/img/bms-schematic.svg" width="55%" alt="Schema: Smart-BMS auf dem Rennakku" /> <img src="../assets/photos/07-controller-signal-pads.jpg" width="45%" alt="Signalleitungen an Controller-Pads" />
 
 ## Phase 6 — VESC-Firmware: Launch Control
 

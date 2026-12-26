@@ -53,16 +53,17 @@ EN = {
 
     "race.kicker": "06 · Race day", "race.title": "Number 043 on the podium",
     "race.lead": "On race day the scooter did exactly what it was built for: clean launches, stable power and a battery that lasted to the finish. My friend lined up as number 043 and took prize places in the races.",
-    "race.s1": "prize places", "race.s2": "racing contract", "race.s3": "new firmware orders",
+    "race.s1": "prize places", "race.s2": "firmware orders", "race.s3": "racing contract",
 
+    "film.play": "Play the film", "b5.alt": "Schematic: smart BMS on the race pack with balance leads to every cell group and 10 AWG main leads",
     "film.kicker": "07 · The film", "film.title": "Meet Astra",
-    "film.lead": "A three-minute English film with subtitles. Astra, my animated AI narrator, walks through every step — from burned stock boards to the podium.",
+    "film.lead": "A film in English with subtitles. Astra, my animated AI narrator, walks through every step — from the first blueprint and the repairs to the podium.",
     "film.transcript": "Read the transcript", "film.download": "Download MP4", "film.subs": "Subtitles (.srt)", "film.storyboard": "Storyboard",
 
     "imp.kicker": "08 · Impact", "imp.title": "What it led to",
-    "imp.1.t": "Prize places", "imp.1.d": "Number 043 took prize places in the races with the rebuilt scooter — launch control and the thermal guard did their job.",
-    "imp.2.t": "Racing contract", "imp.2.d": "The pilot signed a contract with a Madrid racing team. Today he races electric unicycles and e-scooters.",
-    "imp.3.t": "New firmware orders", "imp.3.d": "After the races, riders and companies started ordering firmware from me for their own projects.",
+    "imp.1.t": "Lots of firmware orders", "imp.1.d": "After the races, riders and companies started ordering controller firmware from me for their own projects.",
+    "imp.2.t": "Learned a lot", "imp.2.d": "Power electronics, battery management and embedded LispBM — every repair and every test run taught me something new.",
+    "imp.3.t": "Racing contract", "imp.3.d": "My friend, number 043, took prize places and signed a contract with a Madrid racing team. Today he races electric unicycles and e-scooters.",
 
     "sk.kicker": "09 · Skills", "sk.title": "What this project demonstrates",
     "sk.1": "Embedded & firmware", "sk.2": "Power electronics", "sk.3": "Engineering practice", "sk.4": "Tooling",
@@ -121,16 +122,17 @@ DE = {
 
     "race.kicker": "06 · Renntag", "race.title": "Startnummer 043 auf dem Podest",
     "race.lead": "Am Renntag tat der Scooter genau das, wofür er gebaut wurde: saubere Starts, stabile Leistung und ein Akku, der bis ins Ziel hielt. Mein Freund ging mit der Startnummer 043 an den Start und fuhr in den Rennen auf Podestplätze.",
-    "race.s1": "Podestplätze", "race.s2": "Rennvertrag", "race.s3": "neue Firmware-Aufträge",
+    "race.s1": "Podestplätze", "race.s2": "Firmware-Aufträge", "race.s3": "Rennvertrag",
 
+    "film.play": "Film abspielen", "b5.alt": "Schema: Smart-BMS auf dem Rennakku mit Balancer-Leitungen zu jeder Zellgruppe und 10-AWG-Hauptleitungen",
     "film.kicker": "07 · Der Film", "film.title": "Das ist Astra",
-    "film.lead": "Ein dreiminütiger englischer Film mit Untertiteln. Astra, meine animierte KI-Erzählerin, führt durch jeden Schritt — von durchgebrannten Serienplatinen bis aufs Podest.",
+    "film.lead": "Ein englischer Film mit Untertiteln. Astra, meine animierte KI-Erzählerin, führt durch jeden Schritt — von der ersten Skizze und den Reparaturen bis aufs Podest.",
     "film.transcript": "Transkript lesen (Deutsch)", "film.download": "MP4 herunterladen", "film.subs": "Untertitel (.srt)", "film.storyboard": "Storyboard",
 
     "imp.kicker": "08 · Wirkung", "imp.title": "Was daraus wurde",
-    "imp.1.t": "Podestplätze", "imp.1.d": "Startnummer 043 fuhr mit dem umgebauten Scooter in den Rennen auf Podestplätze — Launch Control und Thermoschutz haben ihren Job gemacht.",
-    "imp.2.t": "Rennvertrag", "imp.2.d": "Der Pilot unterschrieb einen Vertrag bei einem Madrider Rennteam. Heute fährt er Rennen auf Elektro-Einrädern und E-Scootern.",
-    "imp.3.t": "Neue Firmware-Aufträge", "imp.3.d": "Nach den Rennen bestellten Fahrer und Firmen bei mir Firmware für ihre eigenen Projekte.",
+    "imp.1.t": "Viele Firmware-Aufträge", "imp.1.d": "Nach den Rennen bestellten Fahrer und Firmen bei mir Controller-Firmware für ihre eigenen Projekte.",
+    "imp.2.t": "Viel dazugelernt", "imp.2.d": "Leistungselektronik, Batteriemanagement und Embedded-LispBM — jede Reparatur und jede Testfahrt hat mir etwas Neues beigebracht.",
+    "imp.3.t": "Rennvertrag", "imp.3.d": "Mein Freund, Startnummer 043, fuhr auf Podestplätze und unterschrieb einen Vertrag bei einem Madrider Rennteam. Heute fährt er Rennen auf Elektro-Einrädern und E-Scootern.",
 
     "sk.kicker": "09 · Kompetenzen", "sk.title": "Was dieses Projekt zeigt",
     "sk.1": "Embedded & Firmware", "sk.2": "Leistungselektronik", "sk.3": "Ingenieurpraxis", "sk.4": "Tooling",
@@ -162,5 +164,4 @@ PHOTOS = [
     ("19-race-scooter-043", "Number 043 after the race", "Startnummer 043 nach dem Rennen"),
     ("20-race-start-grid", "Race start · electric unicycle class", "Rennstart · Elektro-Einrad-Klasse"),
     ("21-race-pack-cells", "Race pack: cells in assembly", "Rennakku: Zellen in der Montage"),
-    ("22-race-pack-bms", "Smart BMS on the race pack · 10 AWG leads", "Smart-BMS auf dem Rennakku · 10-AWG-Leitungen"),
 ]

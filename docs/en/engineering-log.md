@@ -87,7 +87,7 @@ Every later trade-off traces back to this table. R5 explicitly prefers *finishin
 
 **Why:** the BMS knows cell voltages and temperatures, the controller knows current and speed. Only together do they give the full picture — and only when connected can software act on it (Phases 6–7).
 
-<img src="../assets/photos/22-race-pack-bms.jpg" width="45%" alt="Smart BMS on the race pack" /> <img src="../assets/photos/07-controller-signal-pads.jpg" width="45%" alt="Signal wires on controller pads" />
+<img src="../assets/img/bms-schematic.svg" width="55%" alt="Schematic: smart BMS on the race pack" /> <img src="../assets/photos/07-controller-signal-pads.jpg" width="45%" alt="Signal wires on controller pads" />
 
 ## Phase 6 — VESC firmware: launch control
 
