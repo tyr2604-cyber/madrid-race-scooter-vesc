@@ -1,0 +1,16 @@
+[project]
+name = "madrid-race-scooter-tools"
+version = "1.0.0"
+description = "Analysis tools for the Champion of Madrid race scooter (acceleration timing from speed logs)"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "RUF"]
