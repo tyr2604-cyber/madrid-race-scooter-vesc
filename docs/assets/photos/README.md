@@ -1,31 +1,50 @@
 # Photo inventory
 
-Every photo in this folder, where it comes from and what it shows. Photos were cropped (distractions and overlay text removed) and graded consistently by the build scripts.
+Photos by tyr26, cropped and graded; metadata (EXIF, GPS) removed. Captions describe only what is visible.
 
-| File | Source | Shows | Used in |
-|---|---|---|---|
-| 01-scooter-workshop | IMG_3525 | The race scooter in the workshop | site gallery, README |
-| 02-cockpit | IMG_2574 | Cockpit: display, thumb throttle, voltmeter | numbers, film |
-| 03-stock-pack-16s | IMG_4592 | Stock Minimotors pack 16S6P · 60 V · 24 Ah | build step 5, film |
-| 04-stock-controller-burnt | IMG_2663 | Reinforced factory controller, burned under race current | build step 1, film |
-| 05-reinforced-power-stage | IMG_1073 | Hand-soldered bus bars on a factory power stage | build step 1, film |
-| 06-reinforced-phases | IMG_8153 | Phases U / V / W reinforced | build step 1, film |
-| 07-controller-signal-pads | IMG_3543 | Signal wires soldered to controller pads | build step 5 |
-| 08-vesc-mks-75200 | product photo (Makerbase) | MKS ESC 75200, the VESC-based race controller | hero, build step 2, film |
-| 09-silicone-wire | IMG_4903 | High-strand silicone cable | build step 3, film |
-| 10-xt90-wiring | IMG_5799 | XT90 main lead and new wiring | build step 3, film |
-| 11-cell | IMG_9308 | Li-ion cell | gallery |
-| 12-cells-spot-welder | IMG_3901 | Cells next to the spot welder | build step 4, film |
-| 13-nickel-strip | 8753EED7 | Nickel strip | film |
-| 14-welded-pack | 4C6A2BFF | Spot-welded parallel groups | build step 4, film |
-| 15-workbench | IMG_3635 | Workbench and soldering station | gallery |
-| 16-track-service | IMG_2094 | Track-side service on the VESC race deck | mask section, film |
-| 17-race-scooter-madrid | IMG_5729 | The race scooter in Madrid | film intro, README race day |
-| 18-race-number-043 | IMG_5730 | Race day: the pilot as number 043 | race section, film, README |
-| 19-race-scooter-043 | IMG_5731 | The race scooter with number plate 043 | race section, film, README |
-| 20-race-start-grid | IMG_5732 | Race start, electric unicycle class (the pilot's class today) | race section, film, README |
-| 21-race-pack-cells | IMG_5743 | Race pack: cells in assembly | build step 4, film |
-
-The BMS is shown as a drawn schematic (`docs/assets/img/bms-schematic.svg`, animated in the film) instead of a photo. Web copies in `docs/assets/ph/` are 800 px and 1600 px WebP generated from these files.
-
-Not used (other projects in the same Drive folders): drones (IMG_5736–5742, 5758–5763), solar / inverter installations (IMG_5745–5757), a car listing (IMG_5604–5636), a personal photo (IMG_5602).
+| file | source | shows |
+|---|---|---|
+| rider-043.jpg | IMG_5730 | Race number 043 |
+| q5-city.jpg | IMG_5729 | The race scooter and a helmet in the city |
+| q5-vesc.jpg | IMG_2375 | “VESC” on the deck, two controllers on the stem |
+| rider-q5.jpg | IMG_2105 | Rider with the yellow-armed race scooter |
+| wheelspin-marks.jpg | IMG_3423 | Wheelspin marks on gravel |
+| shop-1.jpg | IMG_3623 | In front of an e-vehicle workshop |
+| shop-2.jpg | IMG_3624 | At the workshop, helmet on the bar |
+| cell.jpg | IMG_9308 | A lithium-ion cell |
+| cells-welder.jpg | IMG_3901 | Cells next to the spot welder |
+| nickel-strip.jpg | 8753EED7 | Nickel strip for welding |
+| welded-groups.jpg | 4C6A2BFF | Spot-welded cell groups |
+| pack-assembly.jpg | IMG_5743 | The pack in assembly |
+| red-bar.jpg | IMG_5819 | Bare-metal scooter with heavy phase cables |
+| nami-rear-wheel.jpg | IMG_5811 | Rear wheel and phase cable |
+| cockpit-display.jpg | IMG_5813 | Cockpit with colour display and steering damper |
+| night-voltmeter-1.jpg | IMG_3503 (video still) | Night ride: voltmeter at the bar |
+| night-voltmeter-2.jpg | IMG_3503 (video still) | Night ride: cockpit in the dark |
+| dualtron-night.jpg | IMG_8532 | Night on a granite square |
+| dualtron-lights.jpg | IMG_8654 | Lights on, indoors |
+| sunset-scooter.jpg | IMG_2499 | Red sunset and street lamps |
+| sunset-street.jpg | IMG_2499 | Sunset over the street |
+| sand-track.jpg | IMG_9050 | On a sand track |
+| street-scooter.jpg | IMG_0994 | On the street |
+| field-sun.jpg | IMG_1947 | In the field |
+| pine-park.jpg | IMG_1961 | Pine park |
+| riders-track.jpg | IMG_2122 | Two riders on a dirt track |
+| two-scooters.jpg | IMG_2138 | Two scooters after a ride |
+| ride-pov-1.jpg | IMG_4910 (video still) | Riding with an open battery deck |
+| ride-pov-3.jpg | IMG_4910 (video still) | Test ride, seen from the rider |
+| field-sunset.jpg | IMG_4603 | Field at sunset |
+| pine-bench.jpg | IMG_5389 | By a bench under a pine |
+| night-043.jpg | IMG_5731 | Scooters at night, number 043 |
+| start-grid.jpg | IMG_5732 | Start line, electric unicycles |
+| circuit.jpg | IMG_5814 | Kart circuit |
+| nami-daylight.jpg | IMG_5805 | Nami in daylight |
+| nami-front-1.jpg | IMG_5807 | Nami in dry grass |
+| nami-front-2.jpg | IMG_5808 | Nami from the front |
+| nami-taillight-wide.jpg | IMG_5809 | Nami with the tail light on |
+| nami-taillight.jpg | IMG_5810 | Tail light by a wooden fence |
+| nami-fence.jpg | IMG_5812 | Nami by the fence |
+| dualtron-kerb.jpg | IMG_5815 | Dualtron on a kerb |
+| ewatts-side.jpg | IMG_5816 | Dualtron with a gold deck, side view |
+| ewatts-cliff.jpg | IMG_5817 | Dualtron above a cliff |
+| ewatts-front.jpg | IMG_5818 | Dualtron from the front |

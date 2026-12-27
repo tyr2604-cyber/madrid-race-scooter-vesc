@@ -1,6 +1,7 @@
 [project]
 name = "madrid-race-scooter-tools"
-version = "1.0.0"
+version = "4.0.0"
+authors = [{ name = "tyr26" }]
 description = "Analysis tools for the Champion of Madrid race scooter (acceleration timing from speed logs)"
 requires-python = ">=3.10"
 license = { text = "MIT" }

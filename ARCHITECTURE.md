@@ -15,7 +15,8 @@ flowchart LR
     subgraph Docs
       STR[scripts/site/strings.py<br/>EN + DE text] --> BUILD[scripts/build_site.py]
       FW[firmware/vesc/*.lisp] --> BUILD
-      BUILD --> PAGE[docs/index.html + i18n.js]
+      NARR[docs/video/narration.json] --> BUILD
+      BUILD --> PAGE[docs/index.html + docs/de/index.html]
     end
 ```
 
@@ -36,20 +37,18 @@ Each module runs in its own LispBM thread (`spawn`), so a slow message handler c
 
 ## Project page (`docs/`)
 
-Static, no build step in the browser, no tracking, no external requests.
+Two static HTML pages generated from one template and one bilingual string table. No libraries, no tracking, no external requests.
 
 | File | Responsibility |
 |---|---|
-| `js/main.js` | Boots the features in order; loads motion only when allowed |
-| `js/core/dom.js` | Query helpers, storage that never throws, scroll lock, focus trap, swipe recogniser |
-| `js/core/i18n.js` | Language state, `t()`, locale number format, change events |
-| `js/features/photos.js` | Photo figures with responsive WebP |
-| `js/features/lightbox.js` | Full-screen viewer: keys, buttons, swipe left/right, swipe down to close |
-| `js/features/film.js` | Film in a cinema overlay (the video loads only on click), transcript, narrator loop that plays only on screen |
-| `js/features/build-rows.js` | Build-step accordion with hover preview |
-| `js/features/firmware.js` | Real firmware excerpts with highlighting, linked to the chart |
-| `js/features/localized-content.js` | Decimal separators, story words, log link per language |
-| `js/features/nav.js` | Top bar state and reading progress |
-| `js/features/motion.js` | GSAP ScrollTrigger + Lenis scenes; skipped for reduced motion or without JS |
+| `js/main.js` | Boots the features; each one does nothing if its markup is missing |
+| `js/features/menu.js` | Menu on small screens |
+| `js/features/viewer.js` | Full-screen photo viewer: buttons, keys, swipe |
+| `js/features/player.js` | Film overlay; the video loads only when asked |
+| `js/features/launch.js` | Replays 0–60 and 0–100 km/h in real time |
+| `js/features/launch-sim.js` | Simplified model of the launch-control logic |
+| `js/features/heat.js` | The firmware's derating formula on a slider |
+| `js/features/strip.js`, `machines.js` | Photo strip arrows and scooter carousel |
+| `js/features/words.js` | Statement text darkens while scrolling |
 
-Progressive enhancement: without JavaScript every text, photo and the film link are still there; with `prefers-reduced-motion` the page is static.
+Without JavaScript every text, photo, the code and the film link remain; with `prefers-reduced-motion` nothing moves by itself.

@@ -27,7 +27,7 @@ jobs:
       - name: Combined firmware is up to date
         run: python scripts/build_firmware.py --check
       - name: Site i18n completeness (EN/DE keys match)
-        run: python scripts/check_i18n.py docs/assets/js/i18n.js
+        run: python scripts/check_i18n.py
       - name: Generated project page is up to date
         run: python scripts/build_site.py --check
       - uses: actions/setup-node@v4

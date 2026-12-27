@@ -1,161 +1,121 @@
-**🇬🇧 English** · Storyboard of the project film · [← README](../../README.md)
+# Storyboard
 
-# Film storyboard — “Champion of Madrid” (v4)
+1920×1080, 30 fps, 3:17.0. English narration (Astra, synthetic voice) with English subtitles.
 
-**Duration:** 03:37.541 · **Format:** 1920×1080, 25 fps, H.264 + AAC · **Language:** English, burned-in subtitles + SRT/VTT · **Narrator:** Astra (animated)
+Generated from the film timeline. "Picture" lists the layout and the photo ids or graphics on screen.
 
-Timecodes are `mm:ss.mmm`, generated from the same timeline that rendered the film (1 frame = 40 ms). **Rule of the edit: every sentence gets its own shot, and the shot shows exactly what the sentence says.** Illustrative telemetry values are labelled on screen.
+## 0:00.0–0:17.5 · The job
 
-## Narrator animation (all procedural, frame-exact)
+| time | narration | picture |
+|---|---|---|
+| 0:01.0 | Hi, I'm Astra. | title |
+| 0:02.7 | This scooter had one job: to win e-scooter races in Madrid. | graphic: sketch1 |
+| 0:06.3 | That takes a hard launch without wheelspin, steady power, and a battery that lasts the whole race. | graphic: sketch2 |
+| 0:11.6 | And here is the real machine. | full: q5-city |
+| 0:13.7 | It was rebuilt and programmed by tyr26. | sign: q5-vesc |
 
-| Motion | Driven by |
-|---|---|
-| Mouth opens / closes, head nods | voice envelope of the narration (25 values per second) |
-| Head turns towards the stage | every new shot (1.8 s ease in/out) |
-| Eye blinks | randomised every 2.6–5.2 s, occasional double blink |
-| Breathing, body sway, idle head sway | slow sine motions |
-| Hand on the chin follows the head, finger taps while silent | rig constraint + idle timer |
-| Hand leaves the chin and gestures on longer explanations | every second sentence longer than 2.6 s |
-| Music: upbeat 120 BPM track (kick, clap, hats, bass, arpeggio, hook), ducked under the voice | scripts in the film pipeline |
-| Ear-ring “processor” spins faster while speaking | voice envelope |
+## 0:17.5–0:37.0 · Scooters in Spain
 
-## Shot list
+| time | narration | picture |
+|---|---|---|
+| 0:18.0 | In Spain, electric scooters are everywhere: on the bridge at sunset, on the street, in the park, even in a hotel room. | words: sunset-scooter, street-scooter, pine-park, dualtron-lights |
+| 0:24.9 | Some are built purely for speed. | montage: nami-daylight, ewatts-side, dualtron-kerb, ewatts-cliff, red-bar, ewatts-front, nami-fence, nami-taillight-wide, nami-taillight |
+| 0:30.8 | And some of them race. | full: circuit |
+| 0:32.8 | A friend of tyr26 wanted in, on his own scooter. | cols: rider-q5, riders-track |
 
-### 01 · Champion of Madrid — 00:02.600 → 00:21.709
+## 0:37.0–0:48.5 · Repairs first
 
-*A race scooter, rebuilt from the copper up*
+| time | narration | picture |
+|---|---|---|
+| 0:37.5 | But first came repairs. Race scooters live a hard life. | cols: shop-1, shop-2, two-scooters |
+| 0:41.1 | Burned power transistors, melted connectors, loose phase wires, tired cells. Each was fixed, one by one. | graphic: repairs |
 
-| # | Voice in → out | Narration | Picture |
-|---|---|---|---|
-| 1 | 00:03.100 → 00:04.342 | Hi, I'm Astra. | Stage: “ASTRA — your AI narrator for this build” |
-| 2 | 00:04.682 → 00:08.502 | This scooter had one job: to win e-scooter races in Madrid. | Stage: animated blueprint — the scooter draws itself line by line, wheels turn (no real photo yet) |
-| 3 | 00:08.842 → 00:14.345 | That means a hard launch without wheelspin, stable power, and a battery that lasts the whole race. | Stage: blueprint rolls; callouts BATTERY · POWER · LAUNCH |
-| 4 | 00:14.685 → 00:16.160 | And here is the real machine. | Photo `17-race-scooter-madrid.jpg` |
-| 5 | 00:16.500 → 00:21.109 | This is how we built it, and why, in the end, the software made the difference. | Stage: MKS ESC 75200 floating over a giant “VESC” |
+## 0:48.5–1:00.0 · A new brain
 
-### 02 · The challenge — 00:21.709 → 00:40.519
+| time | narration | picture |
+|---|---|---|
+| 0:49.0 | Then the scooter got a new brain: a VESC controller, the MKS 75200. | graphic: product |
+| 0:54.3 | Eighty-four volts, two hundred amps continuous, three hundred at peak. And open firmware. | graphic: specs |
 
-*Spain · e-scooter speed racing*
+## 1:00.0–1:12.0 · Thicker copper
 
-| # | Voice in → out | Narration | Picture |
-|---|---|---|---|
-| 6 | 00:22.209 → 00:26.992 | In Spain, e-scooter speed racing is real racing, and a friend of mine wanted in. | Photo `16-track-service.jpg` |
-| 7 | 00:27.332 → 00:34.031 | His scooter was a stock sixty-volt machine, built for the city, with a sixteen-cell battery and a factory controller. | Photo `03-stock-pack-16s.jpg` |
-| 8 | 00:34.371 → 00:39.919 | The goal was clear: maximum launch, stable power, and a battery that lasts the whole race. | Photo `02-cockpit.jpg` |
+| time | narration | picture |
+|---|---|---|
+| 1:00.5 | Big current needs thick copper. | cols: nami-rear-wheel, nami-front-1, nami-front-2 |
+| 1:03.0 | So the thin wires came out, and heavy silicone cable went in. | detail: q5-vesc, rider-q5, red-bar |
+| 1:07.2 | Less resistance means less heat, less voltage sag, and more power at the wheel. | graphic: formula |
 
-### 03 · Repairs first — 00:40.519 → 00:53.801
+## 1:12.0–1:24.0 · Built by hand
 
-*What breaks on race scooters*
+| time | narration | picture |
+|---|---|---|
+| 1:12.5 | The battery was built by hand. | full: pack-assembly |
+| 1:15.0 | Cells sorted, laid out, and spot welded with nickel strip, group by group. | words: cell, cells-welder, nickel-strip |
+| 1:19.2 | A weld takes milliseconds, so the cells stay cool and every joint stays strong. | full: welded-groups |
 
-| # | Voice in → out | Narration | Picture |
-|---|---|---|---|
-| 9 | 00:41.019 → 00:45.408 | Before any tuning, there were repairs, the kind every race scooter goes through. | Stage: “REPAIRS FIRST”, a turning wrench |
-| 10 | 00:45.748 → 00:53.201 | Burned power transistors, melted connectors, loose phase wires, and tired cells that sag under load. We fixed them one by one. | Stage: four animated failure cards (burned MOSFETs with smoke, melted connector, sparking loose wire, sagging cell), then ticks: fixed |
+## 1:24.0–1:36.0 · The smart BMS
 
-### 04 · Stock limits — 00:53.801 → 01:16.630
+| time | narration | picture |
+|---|---|---|
+| 1:24.5 | Then a smart BMS, wired to the controller straight from the schematics. | graphic: bms1 |
+| 1:28.5 | It watches every cell group and keeps them balanced. | graphic: bms2 |
+| 1:31.8 | Now battery and controller share one live picture of the pack. | graphic: diagram |
 
-*Why the factory controller had to go*
+## 1:36.0–1:58.0 · Launch control
 
-| # | Voice in → out | Narration | Picture |
-|---|---|---|---|
-| 11 | 00:54.301 → 01:00.304 | Stock controllers have thin power traces, so first we reinforced them by hand with solid bus bars. | Photo `05-reinforced-power-stage.jpg` → Photo `06-reinforced-phases.jpg` |
-| 12 | 01:00.644 → 01:06.217 | It helped, but under race current even a reinforced board burned, and a factory controller can't be reprogrammed. | Photo `04-stock-controller-burnt.jpg` |
-| 13 | 01:06.557 → 01:16.030 | So the race build got a new heart: a VESC-based MKS seventy-five two hundred, rated for eighty-four volts and two hundred amps continuous, with open firmware. | Stage: MKS ESC 75200 + spec callouts 84 V · 200 A · 300 A · LispBM |
+| time | narration | picture |
+|---|---|---|
+| 1:36.5 | Raw power alone just digs a hole. | full: wheelspin-marks |
+| 1:39.4 | So tyr26 wrote custom launch control that runs on the controller itself. | graphic: code_head |
+| 1:44.5 | It ramps the motor current up instead of dumping it all at once. | graphic: chart1 |
+| 1:47.8 | If the wheel spins faster than the current can explain, that is slip. It backs off for a moment, then pushes again. | graphic: code_slip |
+| 1:54.2 | No wheelspin. All the power goes into acceleration. | graphic: chart2 |
 
-### 05 · Rewired for current — 01:16.630 → 01:30.078
+## 1:58.0–2:15.0 · Live data
 
-*Silicone cable · XT90 connectors*
+| time | narration | picture |
+|---|---|---|
+| 1:58.5 | The rider sees speed and voltage on the bar. | cols: cockpit-display, night-voltmeter-1 |
+| 2:01.7 | And the team sees the battery live: voltage, current, temperature and charge. | graphic: telemetry1 |
+| 2:06.1 | If the cells get too hot, power steps down, never to zero, so the pilot still reaches the finish. | graphic: derate |
+| 2:11.8 | The team can even lower the limit from the pit. | graphic: telemetry2 |
 
-| # | Voice in → out | Narration | Picture |
-|---|---|---|---|
-| 14 | 01:17.130 → 01:18.245 | Current needs copper. | Photo `09-silicone-wire.jpg` |
-| 15 | 01:18.585 → 01:24.425 | The wiring was redone with thick, high-strand silicone cable and high-current XT90 connectors. | Photo `10-xt90-wiring.jpg` |
-| 16 | 01:24.765 → 01:29.478 | Less resistance means less heat, less voltage sag, and more power at the wheel. | Stage: “P = I² · R” over the XT90 photo, chips: less resistance → less heat → less sag → more power |
+## 2:15.0–2:26.0 · Test, repeat
 
-### 06 · A battery built by hand — 01:30.078 → 01:43.688
+| time | narration | picture |
+|---|---|---|
+| 2:15.5 | Then test, and test again. | pov: ride-pov-1, ride-pov-2, ride-pov-3, ride-pov-4, ride-pov-5, ride-pov-6 |
+| 2:18.8 | On sand and gravel, in the fields, under the pines, and at night in the city. | words: sand-track, pine-park, field-sun, pine-bench, dualtron-night |
+| 2:23.2 | Ride, change one number, ride again. | cols: riders-track, two-scooters, night-voltmeter-2 |
 
-*Sorting · spot welding · nickel strip*
+## 2:26.0–2:37.0 · The numbers
 
-| # | Voice in → out | Narration | Picture |
-|---|---|---|---|
-| 17 | 01:30.578 → 01:31.379 | Then the battery. | Photo `21-race-pack-cells.jpg` |
-| 18 | 01:31.719 → 01:36.282 | The cells were sorted, laid out, and spot-welded with nickel strip, cell by cell. | Photo `12-cells-spot-welder.jpg` → Photo `13-nickel-strip.jpg` |
-| 19 | 01:36.622 → 01:43.088 | A weld takes milliseconds, so the cells never overheat, and every joint stays strong and low-resistance. | Photo `14-welded-pack.jpg` |
+| time | narration | picture |
+|---|---|---|
+| 2:26.5 | The result? Zero to sixty kilometres per hour in two point five two seconds. | stats |
+| 2:31.7 | Zero to one hundred in under five point three seven. On a scooter. | stats |
 
-### 07 · Schematics & BMS — 01:43.688 → 01:57.351
+## 2:37.0–2:48.5 · Race day
 
-*The brain of the battery*
+| time | narration | picture |
+|---|---|---|
+| 2:37.5 | Race day. His friend lines up as number 043. | hero043 |
+| 2:41.8 | Clean launches, and full power all the way to the finish. | cols: night-043, q5-city |
+| 2:45.3 | He takes prize places. | graphic: podium |
 
-| # | Voice in → out | Narration | Picture |
-|---|---|---|---|
-| 20 | 01:44.188 → 01:49.703 | Then the brain of the battery: a smart BMS, connected to the controller from the schematics. | Stage: schematic — cells appear group by group, the smart BMS board drops onto the pack, balance leads draw in |
-| 21 | 01:50.043 → 01:52.847 | It watches every cell group and keeps them balanced. | Stage: BMS LEDs blink, per-group voltage bars balance to 3.93 V |
-| 22 | 01:53.187 → 01:56.751 | Now battery and controller share one live picture of the pack. | Stage: BMS ⇄ VESC ⇄ TEAM diagram with data pulses |
+## 2:48.5–3:07.5 · What it led to
 
-### 08 · Launch control — 01:57.351 → 02:21.661
+| time | narration | picture |
+|---|---|---|
+| 2:49.0 | And that opened doors. | graphic: led0 |
+| 2:50.7 | First, orders: more riders and companies asked tyr26 for controller firmware. | graphic: led1 |
+| 2:56.1 | Second, knowledge: from power electronics to embedded code. | graphic: led2 |
+| 3:00.1 | Third, his friend signed with a Madrid racing team. | graphic: led3 |
+| 3:03.1 | Today he races electric unicycles and scooters. | full: start-grid |
 
-*Custom VESC firmware · LispBM*
+## 3:07.5–3:17.0 · tyr26
 
-| # | Voice in → out | Narration | Picture |
-|---|---|---|---|
-| 23 | 01:57.851 → 01:58.861 | Now the software. | Stage: real code — launch_control.lisp header, typed in |
-| 24 | 01:59.201 → 02:04.263 | I wrote custom firmware logic for the VESC, in LispBM, running on the controller itself. | Stage: real code — launch_control.lisp tunables, ramp/slip lines highlighted |
-| 25 | 02:04.603 → 02:09.131 | At launch, it ramps the motor current instead of stepping it, and it watches the wheel. | Stage: launch chart — current ramp to the first slip point |
-| 26 | 02:09.471 → 02:15.903 | If the wheel accelerates faster than the current can explain, that's slip, so it backs off for a moment and ramps up again. | Stage: real code — lc-step, slip test highlighted |
-| 27 | 02:16.243 → 02:21.061 | No wheelspin, no wasted energy. All the power goes into acceleration. | Stage: launch chart — full curve, two slip recoveries, “NO WHEELSPIN” |
-
-### 09 · Battery telemetry — 02:21.661 → 02:41.428
-
-*Custom BMS firmware · thermal guard*
-
-| # | Voice in → out | Narration | Picture |
-|---|---|---|---|
-| 28 | 02:22.161 → 02:24.471 | The battery side got custom firmware too. | Stage: real code — bms_guard.lisp header & thresholds |
-| 29 | 02:24.811 → 02:31.081 | It streams live data from the pilot's pack: voltage, cell voltages, current, temperature and charge. | Stage: telemetry dashboard (labelled “visualisation — values illustrative”) |
-| 30 | 02:31.421 → 02:38.038 | If the cells get too hot, power is reduced step by step, never cut, so the pilot still reaches the finish. | Stage: derating curve, temperature marker sweeps to the 40 % floor |
-| 31 | 02:38.378 → 02:40.828 | And the team can lower the limit remotely from the pit. | Stage: dashboard + team remote power cap 100 % → 70 % |
-
-### 10 · The numbers — 02:41.428 → 02:52.042
-
-*Measured from speed logs*
-
-| # | Voice in → out | Narration | Picture |
-|---|---|---|---|
-| 32 | 02:41.928 → 02:42.741 | Then we measured. | Photo `02-cockpit.jpg` |
-| 33 | 02:43.081 → 02:47.005 | Zero to sixty kilometres per hour: two point five two seconds. | Stage: “0 → 60 km/h 2.52 s” counter |
-| 34 | 02:47.345 → 02:51.442 | Zero to one hundred: under five point three seven seconds. On a scooter. | Stage: + “0 → 100 km/h < 5.37 s” counter |
-
-### 11 · Race day — 02:52.042 → 03:05.791
-
-*Number 043 · prize places*
-
-| # | Voice in → out | Narration | Picture |
-|---|---|---|---|
-| 35 | 02:52.542 → 02:55.898 | Then came race day. My friend lined up as number zero four three. | Photo `18-race-number-043.jpg` |
-| 36 | 02:56.238 → 03:02.879 | On the track, the scooter did exactly what it was built for: clean launches, and full power all the way to the finish. | Photo `19-race-scooter-043.jpg` |
-| 37 | 03:03.219 → 03:05.191 | He took prize places in the races. | Stage: podium rises, “043 · PRIZE PLACES IN THE RACES”, confetti |
-
-### 12 · What it led to — 03:05.791 → 03:26.174
-
-*Firmware orders · new skills · racing contract*
-
-| # | Voice in → out | Narration | Picture |
-|---|---|---|---|
-| 38 | 03:06.291 → 03:08.451 | Those results opened doors for both of us. | Stage: “WHAT IT LED TO” |
-| 39 | 03:08.791 → 03:14.038 | First, I started getting a lot of orders to write controller firmware for other riders and companies. | Stage: card 01 LOTS OF FIRMWARE ORDERS (pulsing chip) |
-| 40 | 03:14.378 → 03:18.546 | Second, I learned a huge amount, from power electronics to embedded code. | Stage: + card 02 LEARNED A LOT (glowing bulb) |
-| 41 | 03:18.886 → 03:25.574 | And third, my friend signed a racing contract with a Madrid team. Today he races electric unicycles and scooters. | Stage: + card 03 RACING CONTRACT (signature draws itself) over the race-start photo |
-
-### 13 · Hardware. Firmware. Results. — 03:26.174 → 03:37.541
-
-*Full documentation in the repository*
-
-| # | Voice in → out | Narration | Picture |
-|---|---|---|---|
-| 42 | 03:26.674 → 03:29.309 | Hardware, firmware, real results. | Stage: HARDWARE. FIRMWARE. RESULTS. |
-| 43 | 03:29.649 → 03:33.341 | Every step is documented in this repository. Thanks for watching. | Stage: + repository URL |
-
-## Title and end cards
-
-Title card 00:00.000 → 00:02.950. End card from 03:33.741: avatar, “HARDWARE. FIRMWARE. RESULTS.”, repository URL; music fades out over the last 2.8 s.
-
+| time | narration | picture |
+|---|---|---|
+| 3:08.0 | Hardware, firmware, results. | cols: field-sunset, sunset-street |
+| 3:10.3 | Built by tyr26. | end |

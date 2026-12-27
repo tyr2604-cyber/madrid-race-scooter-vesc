@@ -1,5 +1,13 @@
 # Changelog
 
+## 4.0.0 — 2026-12-27
+Rebuilt by tyr26 around new photos.
+- **What did not work before:** the first screen showed a controller instead of the scooter; a zoom effect turned into huge pixels; build photos were hidden behind arrows; counters showed wrong numbers while running; the phone layout had no menu; animation libraries weighed about 260 KB; the story attributed parts of another scooter to the race scooter and claimed timing logs that were never part of the project.
+- **Story corrected:** the race scooter is an ICe Q5 with VESC; unsupported statements removed.
+- **Photos:** 44 photos, all on the page, EXIF-free.
+- **Film (3:17):** re-made with the new photos, a new voice, new music and tyr26 as creator.
+- **Page:** two static pages (EN `/`, DE `/de/`), no JavaScript libraries, launch replay, launch-control and heat-protection simulations, scooter carousel, photo viewer, film overlay.
+
 ## 3.0.0 — 2026-12-26
 - **Film v4 (3:37):** opens with an animated blueprint of the scooter (the real photo comes after it); new "Repairs first" chapter with animated failure cards; the BMS is drawn as a schematic on the cells (photo removed); animated podium; ending reordered: 01 lots of firmware orders · 02 learned a lot · 03 racing contract.
 - **Astra** now has two layers: the hand leaves the chin and gestures while explaining, on top of lip-sync, blinks, head and body motion.
