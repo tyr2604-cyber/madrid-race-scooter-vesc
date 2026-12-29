@@ -9,8 +9,8 @@ Generated from the film timeline. "Picture" lists the layout and the photo ids o
 | time | narration | picture |
 |---|---|---|
 | 0:01.0 | Hi, I'm Astra. | title |
-| 0:02.7 | This scooter had one job: to win e-scooter races in Madrid. | graphic: sketch1 |
-| 0:06.3 | That takes a hard launch without wheelspin, steady power, and a battery that lasts the whole race. | graphic: sketch2 |
+| 0:02.7 | This scooter had one job: to win e-scooter races in Madrid. | 3D scooter, orbit |
+| 0:06.3 | That takes a hard launch without wheelspin, steady power, and a battery that lasts the whole race. | 3D scooter comes apart: launch, power, battery |
 | 0:11.6 | And here is the real machine. | full: q5-city |
 | 0:13.7 | It was rebuilt and programmed by tyr26. | sign: q5-vesc |
 

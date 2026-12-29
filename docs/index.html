@@ -2,313 +2,260 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Champion of Madrid: race e-scooter firmware and build by tyr26</title>
-<meta name="description" content="Custom VESC launch control, live BMS telemetry and a hand-welded battery for a racing e-scooter in Madrid. 0 to 60 km/h in 2.52 s. Built and programmed by tyr26.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Champion of Madrid: a race e-scooter by tyr26</title>
+<meta name="description" content="Case study by tyr26: VESC launch control, a spot-welded battery, live telemetry and heat protection for a racing e-scooter in Madrid. 0 to 60 km/h in 2.52 s.">
 <meta name="author" content="tyr26">
+<meta name="theme-color" content="#dee3e6">
 <link rel="canonical" href="https://tyr2604-cyber.github.io/madrid-race-scooter-vesc/">
 <link rel="alternate" hreflang="en" href="https://tyr2604-cyber.github.io/madrid-race-scooter-vesc/">
 <link rel="alternate" hreflang="de" href="https://tyr2604-cyber.github.io/madrid-race-scooter-vesc/de/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Champion of Madrid: race e-scooter firmware and build by tyr26">
-<meta property="og:description" content="Custom VESC launch control, live BMS telemetry and a hand-welded battery for a racing e-scooter in Madrid. 0 to 60 km/h in 2.52 s. Built and programmed by tyr26.">
-<meta property="og:image" content="https://tyr2604-cyber.github.io/madrid-race-scooter-vesc/assets/img/poster.jpg">
+<meta property="og:title" content="Champion of Madrid: a race e-scooter by tyr26">
+<meta property="og:description" content="Case study by tyr26: VESC launch control, a spot-welded battery, live telemetry and heat protection for a racing e-scooter in Madrid. 0 to 60 km/h in 2.52 s.">
+<meta property="og:url" content="https://tyr2604-cyber.github.io/madrid-race-scooter-vesc/">
+<meta property="og:image" content="https://tyr2604-cyber.github.io/madrid-race-scooter-vesc/assets/img/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#86c4ea">
 <link rel="icon" href="assets/img/favicon.png">
-<link rel="preload" href="assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/style.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CreativeWork", "name": "Champion of Madrid", "url": "https://tyr2604-cyber.github.io/madrid-race-scooter-vesc/", "inLanguage": "en", "description": "Custom VESC launch control, live BMS telemetry and a hand-welded battery for a racing e-scooter in Madrid. 0 to 60 km/h in 2.52 s. Built and programmed by tyr26.", "author": {"@type": "Person", "name": "tyr26"}, "creator": {"@type": "Person", "name": "tyr26"}}</script>
+<link rel="preload" href="assets/seq/d/000.avif" as="image" type="image/avif" media="(min-width:761px)" fetchpriority="high">
+<link rel="preload" href="assets/seq/m/000.avif" as="image" type="image/avif" media="(max-width:760px)" fetchpriority="high">
+<link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family: Archivo;src: url(assets/fonts/archivo.woff2) format('woff2');font-weight: 400 900;font-stretch: 100% 125%;font-display: swap}@view-transition{navigation: auto}:root{--studio: #dee3e6;--ink: #14171a;--soft: #4c545c;--yellow: #ffc30b;--paper: #f4f6f7;--red: #c8242b;--line: rgb(20 23 26 / .18);--pad: max(clamp(20px,5vw,88px),env(safe-area-inset-left));--out: cubic-bezier(.2,.8,.2,1)}*{box-sizing: border-box;margin: 0;padding: 0}html{overflow-x: clip;scroll-behavior: smooth;scroll-padding-top: 70px;-webkit-text-size-adjust: 100%}body{font: 400 1.0625rem/1.6 Archivo,system-ui,sans-serif;color: var(--ink);background: var(--studio);overflow-x: clip}img,video,canvas,svg{display: block;max-width: 100%}img{height: auto}a{color: inherit;text-underline-offset: .2em}button,input{font: inherit;color: inherit}button{background: none;border: 0;cursor: pointer}ul,ol{list-style: none}:focus-visible{outline: 3px solid var(--ink);outline-offset: 3px;border-radius: 4px}.dark :focus-visible,dialog :focus-visible{outline-color: var(--yellow)}h1,h2,h3{line-height: 1.04;text-wrap: balance;overflow-wrap: break-word}h1{font-size: clamp(1.9rem,min(4.5vw,7.6vh),4.4rem);font-weight: 850;font-stretch: 112%;letter-spacing: -.025em}h2{font-size: clamp(1.9rem,5vw,4.4rem);font-weight: 850;font-stretch: 112%;letter-spacing: -.025em;margin-bottom: .5em;max-width: 18ch;hyphens: manual}h3{font-size: clamp(1.3rem,2.3vw,2.1rem);font-weight: 800;font-stretch: 106%;letter-spacing: -.01em}p{max-width: 62ch;text-wrap: pretty}.lead{font-size: clamp(1.1rem,1.5vw,1.35rem);margin-bottom: 2.2rem;max-width: 52ch}.note{font-size: .875rem;opacity: .78;margin-top: 1.2rem}.links{display: flex;flex-wrap: wrap;gap: 10px 26px;font-weight: 650}html:not(.js) .needs-js,html:not(.js) .menu-btn{display: none !important}.skip{position: absolute;left: -999px}.skip:focus{left: 12px;top: 12px;z-index: 40;background: var(--yellow);padding: 8px 14px}.sec{padding: clamp(72px,12vh,150px) max(var(--pad),(100% - 1360px) / 2)}.dark{background: var(--ink);color: #eef1f3}.btn{display: inline-flex;align-items: center;min-height: 50px;padding: 10px 26px;border-radius: 999px;border: 2px solid currentColor;font-weight: 750;text-decoration: none;transition: transform .25s var(--out),background-color .2s,color .2s}.btn:hover{transform: translateY(-2px)}.btn:active{transform: scale(.97)}.btn:disabled{opacity: .55;cursor: default;transform: none}.solid{background: var(--yellow);border-color: var(--yellow);color: var(--ink)}.ink{background: var(--ink);border-color: var(--ink);color: #fff}.acts{max-width: none !important;display: flex;flex-wrap: wrap;gap: 12px;margin-top: 1.5rem}.top{position: fixed;inset: 0 0 auto;z-index: 20;height: 58px;padding: 0 var(--pad);display: flex;align-items: center;justify-content: space-between;background: rgb(223 227 230 / .9);backdrop-filter: blur(10px);view-transition-name: top}.brand{font-weight: 900;font-stretch: 125%;font-size: 1.2rem;text-decoration: none}.menu{display: flex;gap: clamp(14px,2vw,30px);font-size: .95rem;font-weight: 600}.menu a{text-decoration: none;padding: 8px 0;background: linear-gradient(currentColor,currentColor) 0 90% / 0 2px no-repeat;transition: background-size .3s var(--out)}.menu a:hover{background-size: 100% 2px}.menu-btn{display: none}.lang{position: fixed;z-index: 25;right: 0;top: 50%;translate: 0 -50%;display: flex;flex-direction: column;background: var(--ink);color: #fff;border-radius: 12px 0 0 12px;overflow: hidden}.lang a{padding: 12px;font-weight: 700;font-size: .875rem;text-decoration: none}.lang [aria-current]{background: var(--yellow);color: var(--ink)}.pin{position: relative;min-height: 100svh;overflow: hidden;padding: 0 var(--pad)}.frame{position: absolute;top: 34px;right: -9vw;width: min(104vw,172vh);aspect-ratio: 16 / 9;--floor: 98.5%;mask: linear-gradient(90deg,transparent,#000 14%,#000 90%,transparent) intersect,linear-gradient(#000 var(--floor),transparent);mask-composite: intersect}.frame img,.frame canvas{position: absolute;inset: 0;width: 100%;height: 100%}.frame canvas{opacity: 0}.live .frame canvas{opacity: 1}.cap{position: relative;max-width: 28rem;padding: 12vh 0 3vh}.cap h2{font-size: clamp(1.8rem,3.6vw,3.4rem);margin-bottom: .4em}.cap.hero{max-width: min(38rem,46vw);padding-top: 22vh}.cap.hero p{margin-top: 1.1rem;max-width: 34ch;font-size: 1.15rem}.tag{position: absolute;right: var(--pad);bottom: 16px;font-size: .8125rem;color: var(--soft)}.anim .stage{height: 520vh}.anim .pin{position: sticky;top: 0;height: 100vh;height: 100svh}.anim .cap{position: absolute;left: var(--pad);top: calc(50% + 20px);padding: 0;translate: 0 -50%;opacity: 0;visibility: hidden;transform: translateY(28px);transition: opacity .35s,transform .6s var(--out),visibility 0s .35s}.anim .cap.on{opacity: 1;visibility: visible;transform: none;transition-delay: 0s}.sum{background: var(--paper)}.sumgrid{display: grid;grid-template-columns: minmax(0,1.5fr) minmax(0,1fr);gap: clamp(30px,6vw,100px);align-items: center}.sum dl > div{display: grid;grid-template-columns: 9.5rem 1fr;gap: 8px 24px;padding: 20px 0;border-top: 2px solid var(--ink)}.sum dt{font-weight: 800}.portrait .ph{aspect-ratio: 4 / 5}.ph{display: block;width: 100%;overflow: hidden;border-radius: 10px;background: var(--c);cursor: zoom-in}picture{display: contents}.ph img{width: 100%;height: 100%;object-fit: cover;transition: scale .7s var(--out)}.ph:hover img{scale: 1.035}figcaption{font-size: .875rem;padding-top: 8px;color: var(--soft)}.dark figcaption{color: #b9c1c8}.why{overflow-x: clip}.why > h2{max-width: 14ch}.prob{display: grid;grid-template-columns: minmax(0,1.35fr) minmax(0,1fr);gap: clamp(28px,5vw,84px);align-items: center;padding: clamp(40px,8vh,90px) 0}.prob:nth-of-type(even){grid-template-columns: minmax(0,1fr) minmax(0,1.35fr)}.prob:nth-of-type(even) .shot{order: 2}.shot{position: relative}.render img{width: 100%;mask: linear-gradient(90deg,transparent,#000 9% 91%,transparent) intersect,linear-gradient(transparent,#000 9% 88%,transparent);mask-composite: intersect}.render figcaption{position: absolute;left: 0;top: 0;padding: 0}.inset{position: absolute;right: 0;bottom: -28px;width: clamp(120px,34%,240px)}.inset .ph{aspect-ratio: 1;border: 5px solid var(--studio);border-radius: 16px}.inset figcaption{text-align: right;padding: 2px 6px}.txt h3{font-size: clamp(1.6rem,2.9vw,2.8rem);margin-bottom: 1.4rem}.txt dl > div{padding: 12px 0}.txt dt{font-weight: 800}.txt .res{margin-top: 8px;padding: 16px 20px;background: var(--yellow);border-radius: 12px}.txt .res dd{font-weight: 650}.txt .links{margin-top: 16px}.run{background: var(--yellow)}.speed{display: flex;align-items: baseline;gap: 2vw;line-height: .82;max-width: none;margin: .1em 0}.speed output{font-size: clamp(7.5rem,31vw,27rem);font-weight: 900;font-stretch: 112%;letter-spacing: -.05em;font-variant-numeric: tabular-nums}.speed span{font-size: clamp(1.3rem,3vw,2.6rem);font-weight: 800}.road{position: relative;height: 22px;margin: 34px 0;background: repeating-linear-gradient(90deg,rgb(20 23 26 / .2) 0 34px,transparent 34px 56px)}.road i{position: absolute;inset: 0;background: var(--ink);transform: scaleX(0);transform-origin: left}.road b{position: absolute;left: 60%;top: -9px;bottom: -9px;width: 4px;background: var(--red)}.times{display: flex;flex-wrap: wrap;gap: 20px clamp(36px,9vw,150px);margin-bottom: 32px}.times dd{font-size: clamp(2rem,5vw,4.4rem);font-weight: 850;line-height: 1.1;font-stretch: 112%;transition: scale .5s linear(0,.6 18%,1.12 36%,.97 58%,1);transform-origin: left}.times .hit dd{scale: 1.12}.controls{display: flex;flex-wrap: wrap;gap: 14px;margin-bottom: 30px}.seg{display: inline-flex;border: 2px solid currentColor;border-radius: 999px;padding: 3px}.seg button{padding: 8px 18px;border-radius: 999px;font-weight: 650}.seg [aria-pressed="true"]{background: #eef1f3;color: var(--ink)}.lane{display: grid;grid-template-columns: 1fr auto;gap: 4px 30px;align-items: end;border-bottom: 1px solid rgb(255 255 255 / .2);padding: 22px 0 18px}.lane h3{font-size: 1.15rem;grid-column: 1 / -1}.lane[data-lane="on"] h3{color: var(--yellow)}.lane dl{display: flex;gap: 26px}.lane dt{font-size: .8125rem;color: #b9c1c8}.lane dd{font-size: 1.6rem;font-weight: 850;font-variant-numeric: tabular-nums;min-width: 4.4em}.track{position: relative;height: 132px;overflow: hidden;border-radius: 12px;background: repeating-linear-gradient(90deg,#fff 0 30px,transparent 30px 64px) 0 calc(100% - 7px) / 100% 4px no-repeat,linear-gradient(var(--studio) 82%,#8d959c 82%)}.track img{position: absolute;left: 0;bottom: 15px;height: 108px;width: auto;max-width: none;background: none;border-radius: 8px;will-change: transform}.trace{margin-top: 34px}.trace svg{width: 100%;height: clamp(180px,28vw,330px);margin-top: 8px}.plot{position: relative}.plot span{position: absolute;left: 0;translate: 0 -105%;font-size: .75rem;color: #b9c1c8}.plot span:nth-child(1){top: 20%}.plot span:nth-child(2){top: 50%}.plot span:nth-child(3){top: 80%}.trace polyline,.curve polyline{fill: none;stroke-width: 3;vector-effect: non-scaling-stroke}.grid{stroke: rgb(127 135 143 / .4);stroke-width: 1;vector-effect: non-scaling-stroke}polyline.on{stroke: var(--yellow)}polyline.off{stroke: #ff6b62}polyline.wheel{stroke-dasharray: 3 5;stroke-width: 2}.legend{display: flex;flex-wrap: wrap;gap: 6px 24px;font-size: .875rem;margin-top: 12px}.legend li::before{content: '';display: inline-block;width: 24px;border-top: 3px solid #eef1f3;margin-right: 8px;vertical-align: middle}.legend .on::before{border-color: var(--yellow)}.legend .off::before{border-color: #ff6b62}.legend .dash::before{border-top-style: dotted}details{margin-top: 26px}summary{cursor: pointer;font-weight: 750;padding: 10px 0}pre{overflow-x: auto;margin-top: 12px;padding: 20px;border-radius: 12px;background: #1f2429;font: .8125rem/1.65 ui-monospace,'SF Mono',Menlo,Consolas,monospace}mark{background: rgb(255 195 11 / .18);color: var(--yellow)}.use{background: var(--paper)}.usegrid{display: grid;grid-template-columns: minmax(0,1.4fr) minmax(0,1fr);gap: clamp(36px,6vw,100px)}fieldset{border: 0;margin-bottom: 26px}legend{font-weight: 800;font-size: 1.3rem;padding: 0 0 6px}.use label{display: grid;grid-template-columns: 1fr auto;gap: 0 16px;padding: 10px 0}.use output{font-weight: 800;font-variant-numeric: tabular-nums}.use input{grid-column: 1 / -1;width: 100%;height: 34px;accent-color: var(--ink);cursor: pointer}.curve{margin-top: 14px}.curve svg{width: 100%}.curve polyline{stroke: var(--red);stroke-width: 4}.axis{display: flex;justify-content: space-between;font-size: .8125rem;color: var(--soft);max-width: none}.status{min-height: 1.6em;margin-top: 10px;font-weight: 650}.use ol{counter-reset: n;margin: 18px 0 24px}.use ol li{counter-increment: n;position: relative;padding: 14px 0 14px 52px;border-top: 1px solid var(--line)}.use ol li::before{content: counter(n);position: absolute;left: 0;top: 10px;font-weight: 900;font-size: 1.7rem;line-height: 1.2}.warn{padding: 16px 20px;border-left: 6px solid var(--red);background: #fff;margin-bottom: 20px}.scene{position: relative;height: min(100svh,62vw);min-height: 460px;overflow: hidden;background: #6fb3df}.sky{position: absolute;inset: -6% 0;width: 100%;height: 112%;object-fit: cover;object-position: 50% 52%}.word{position: absolute;inset: 9% 0 auto;max-width: none;text-align: center;font-size: 21.5vw;line-height: 1;font-weight: 900;text-transform: uppercase;color: #fff}.rider{position: absolute;left: 60%;bottom: 0;height: 84%;width: auto;max-width: none;translate: -50% 0;filter: drop-shadow(0 14px 16px rgb(0 0 0 / .4))}.photos > h3{margin: 48px 0 16px}.strip{display: flex;gap: 12px;overflow-x: auto;scroll-snap-type: x proximity;margin: 0 calc(50% - 50vw);padding: 4px max(var(--pad),(100vw - 1360px) / 2) 16px;scroll-padding: var(--pad);scrollbar-width: thin;scrollbar-color: var(--ink) transparent}.strip li{flex: none;height: clamp(250px,44vh,430px);aspect-ratio: var(--r);scroll-snap-align: start}.tile{height: 100%;width: auto;aspect-ratio: var(--r)}.screen{display: block;position: relative;overflow: hidden;border-radius: 16px;background: #23282d;max-width: 1180px}.screen img{width: 100%;aspect-ratio: 16 / 9;object-fit: cover}.screen span{position: absolute;left: clamp(12px,3vw,40px);bottom: clamp(12px,3vw,40px);padding: 16px 32px;border-radius: 999px;background: var(--yellow);color: var(--ink);font-weight: 800;white-space: nowrap;transition: scale .3s var(--out)}.screen:hover span{scale: 1.06}.film .links{margin-top: 20px}.transcript{max-width: 66ch}.transcript li{margin: 14px 0}.transcript b{display: block;color: var(--yellow)}.skills li{display: grid;grid-template-columns: minmax(0,1fr) minmax(0,1.3fr) auto;gap: 8px 30px;align-items: baseline;padding: 24px 0;border-top: 2px solid var(--ink);transition: padding .4s var(--out),background-color .25s}.skills li:hover{background: var(--yellow);padding-inline: 20px}.skills a{font-weight: 700}.foot{background: var(--yellow);padding: clamp(72px,12vh,150px) var(--pad) 0;overflow: hidden}.signature{max-width: none;margin: 40px calc(-1 * var(--pad)) -.03em;text-align: center;font-size: 30vw;line-height: .84;font-weight: 900;font-stretch: 112%;letter-spacing: -.04em}.fine{position: relative;margin: 0 calc(-1 * var(--pad));padding: 34px var(--pad) calc(34px + env(safe-area-inset-bottom));background: var(--ink);color: #dfe3e6;display: grid;grid-template-columns: repeat(auto-fit,minmax(230px,1fr));gap: 18px 40px;font-size: .9rem}dialog{border: 0;padding: 0;width: 100vw;height: 100dvh;max-width: none;max-height: none;background: rgb(12 14 16 / .97);color: #fff;opacity: 0;transition: opacity .25s,display .25s allow-discrete,overlay .25s allow-discrete}dialog[open]{display: flex;align-items: center;justify-content: center;opacity: 1}@starting-style{dialog[open]{opacity: 0}}[data-close]{position: absolute;top: max(14px,env(safe-area-inset-top));right: 16px;z-index: 2;min-height: 44px;padding: 8px 18px;border: 2px solid currentColor;border-radius: 999px;font-weight: 700;background: rgb(12 14 16 / .6)}[data-step]{flex: none;width: 64px;height: 64px;padding: 16px}[data-step] svg{fill: none;stroke: currentColor;stroke-width: 2.5;stroke-linecap: round;stroke-linejoin: round}.viewer figure{flex: 1;min-width: 0;text-align: center;touch-action: pan-y}.viewer figure img{margin: auto;width: auto;max-height: calc(100dvh - 150px);border-radius: 8px;user-select: none;-webkit-user-drag: none}.viewer figcaption{color: #dfe3e6;font-size: 1rem}.player video{width: min(100vw,calc((100dvh - 130px) * 16 / 9));aspect-ratio: 16 / 9;background: #000}@supports (animation-timeline: view()){@media (prefers-reduced-motion: no-preference){.render img{animation: near linear both;animation-timeline: view();animation-range: cover 0% cover 60%}.inset{animation: pop linear both;animation-timeline: view();animation-range: entry 40% cover 45%}.sky{animation: drift linear both;animation-timeline: view()}.word{animation: fall linear both;animation-timeline: view()}.rider{animation: ride linear both;animation-timeline: view();animation-range: cover 0% cover 55%}.signature{animation: rise linear both;animation-timeline: view();animation-range: entry 0% entry 90%}@keyframes near{from{scale: .8;opacity: .2}}@keyframes pop{from{transform: translate(40px,60px) rotate(7deg);opacity: 0}}@keyframes drift{from{transform: translateY(-5%)}to{transform: translateY(5%)}}@keyframes fall{from{transform: translateY(-16%)}to{transform: translateY(26%)}}@keyframes ride{from{transform: translateX(26vw) scale(.72)}}@keyframes rise{from{transform: translateY(55%)}}}}@media (max-width: 900px){.menu-btn{display: block;min-height: 38px;border: 2px solid currentColor;border-radius: 999px;padding: 3px 16px;font-weight: 700}.js .menu{position: absolute;top: 58px;left: 0;right: 0;display: none;flex-direction: column;gap: 0;background: var(--studio);padding: 6px var(--pad) 22px;border-bottom: 2px solid var(--ink)}.js .menu.open{display: flex}.menu a{padding: 12px 0;font-size: 1.15rem}html:not(.js) .menu{overflow-x: auto;margin-left: 18px;white-space: nowrap}.lang{top: 10px;right: 128px;translate: none;flex-direction: row;border-radius: 999px}.lang a{padding: 8px 12px;line-height: 22px}html:not(.js) .lang{top: auto;bottom: 10px;right: 10px}.sumgrid,.usegrid,.prob,.prob:nth-of-type(even){grid-template-columns: minmax(0,1fr)}.prob:nth-of-type(even) .shot{order: 0}.lane{grid-template-columns: minmax(0,1fr)}.portrait{max-width: 440px}}@media (max-width: 760px),(orientation: portrait) and (max-width: 1100px){.frame{--floor: 94%;top: 58px;right: 50%;translate: 50% 0;width: min(160vw,86svh)}.cap,.cap.hero{max-width: none;padding-top: 0}.cap.hero{padding-top: calc(70px + min(97vw,55svh))}.cap.hero p{margin-top: .7rem;font-size: 1.05rem;max-width: none}.acts{margin-top: 1rem;gap: 10px}.btn{padding: 10px 18px}.anim .cap,.anim .cap.hero{top: auto;bottom: 44px;right: var(--pad);translate: none;padding: 0}.tag{left: var(--pad);right: auto;bottom: 12px;font-size: .75rem}}@media (max-width: 760px){body{font-size: 1rem}h1{font-size: clamp(1.55rem,min(8vw,4.3svh),2.6rem)}.sum dl > div{grid-template-columns: 1fr;padding: 14px 0}.shot{margin-inline: calc(-.6 * var(--pad))}.render figcaption{left: 12px}.lane dd{font-size: 1.35rem}.skills li{grid-template-columns: 1fr}.scene{height: 130vw}.rider{left: 54%;height: 78%}.strip li{height: min(66vw,300px)}[data-step]{position: absolute;bottom: 10px;z-index: 2}[data-step="-1"]{left: 8px}[data-step="1"]{right: 8px}.fine{font-size: .875rem}}@media (max-height: 560px) and (min-width: 761px){h1{font-size: 2rem}.cap.hero p{font-size: 1rem;margin-top: .6rem}.cap.hero{padding-top: 70px}.anim .cap{padding-top: 40px}}@media (prefers-reduced-motion: reduce){html{scroll-behavior: auto}*,*::before,*::after{animation: none !important;transition: none !important}@view-transition{navigation: none}}</style>
+<script>document.documentElement.className = 'js' + (matchMedia('(prefers-reduced-motion: reduce)').matches ? '' : ' anim')</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CreativeWork", "name": "Champion of Madrid", "url": "https://tyr2604-cyber.github.io/madrid-race-scooter-vesc/", "inLanguage": "en", "description": "Case study by tyr26: VESC launch control, a spot-welded battery, live telemetry and heat protection for a racing e-scooter in Madrid. 0 to 60 km/h in 2.52 s.", "author": {"@type": "Person", "name": "tyr26", "url": "https://github.com/tyr2604-cyber"}, "creator": {"@type": "Person", "name": "tyr26", "url": "https://github.com/tyr2604-cyber"}}</script>
 </head>
 <body>
-<script>document.documentElement.classList.add('js')</script>
 <a class="skip" href="#main">Skip to content</a>
-
 <header class="top">
-  <a class="brand" href="#main">tyr26</a>
-  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
-  <nav class="menu" id="menu">
-    <a href="#story">Story</a>
-    <a href="#build">Build</a>
-    <a href="#firmware">Firmware</a>
-    <a href="#race">Race</a>
-    <a href="#machines">Scooters</a>
-    <a href="#film">Film</a>
-    <a href="https://github.com/tyr2604-cyber/madrid-race-scooter-vesc">GitHub</a>
-  </nav>
-</header>
-
-<nav class="lang" aria-label="Language">
-  <a href="./" hreflang="en" lang="en" aria-current="page">EN</a>
-  <a href="de/" hreflang="de" lang="de" >DE</a>
+<a class="brand" href="#main">tyr26</a>
+<button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+<nav class="menu" id="menu">
+<a href="#build">Build</a>
+<a href="#engineering">Engineering</a>
+<a href="#simulator">Simulator</a>
+<a href="#use">Use it</a>
+<a href="#photos">Photos</a>
+<a href="#film">Film</a>
 </nav>
-
+</header>
+<nav class="lang" aria-label="Language">
+<a href="./" hreflang="en" lang="en" aria-current="page">EN</a>
+<a href="de/" hreflang="de" lang="de" >DE</a>
+</nav>
 <main id="main">
-
-<section class="hero">
-  <picture class="hero-sky"><source media="(max-width:760px)" srcset="assets/img/hero-sky-sm.webp"><img src="assets/img/hero-sky.webp" alt="" fetchpriority="high" width="2826" height="1590"></picture>
-  <p class="hero-word" aria-hidden="true">Madrid</p>
-  <img class="hero-rider" src="assets/img/hero-rider.webp" alt="Rider with race number 043 on the race scooter" width="619" height="991">
-  <div class="hero-copy">
-    <p class="hero-name">Champion of Madrid</p>
-    <h1>I built and programmed the scooter my friend raced.</h1>
-    <p class="hero-by">Built and programmed by tyr26</p>
-    <a class="btn btn-solid" href="#film" data-film>Watch the film</a>
-  </div>
+<section class="stage" id="build" data-seq="assets/seq/" data-frames="66">
+<div class="pin">
+<div class="frame">
+<picture>
+<source media="(max-width:760px)" srcset="assets/seq/m/000.avif" type="image/avif">
+<source srcset="assets/seq/d/000.avif" type="image/avif">
+<img src="assets/seq/first.webp" alt="3D render, modelled from photos of the real scooter" width="1280" height="720" fetchpriority="high">
+</picture>
+<canvas width="1280" height="720" aria-hidden="true"></canvas>
+</div>
+<div class="cap hero on" data-from="0" data-to=".2">
+<h1>I built the brain, wiring and battery of a race scooter.</h1>
+<p>0 to 60 km/h in 2.52 seconds. Champion of Madrid is my project for a friend who races e-scooters. By tyr26.</p>
+<p class="acts"><a class="btn solid" href="#film" data-film>Watch the film</a><a class="btn" href="https://github.com/tyr2604-cyber/madrid-race-scooter-vesc">See the code</a></p>
+</div>
+<div class="cap" data-from=".29" data-to=".45"><h2>Two controllers, one job</h2><p>Aluminium VESC controllers sit in the airflow on the stem. The firmware I wrote for them decides how much current the motors get, 200 times a second.</p></div>
+<div class="cap" data-from=".53" data-to=".7"><h2>Lift the deck</h2><p>Underneath is the battery: lithium-ion cells in holders, joined with nickel strip by spot welding. Next to it, the board that watches every cell group.</p></div>
+<div class="cap" data-from=".79" data-to="1.1"><h2>Everything carries current or load</h2><p>I replaced thin leads with heavy silicone cable, so more of the energy reaches the wheels and less turns into heat.</p></div>
+<p class="tag">3D render, modelled from photos of the real scooter</p>
+</div>
 </section>
-
-<section class="story sec light" id="story">
-  <p class="statement" data-reveal-words>A friend of mine wanted to race electric scooters in Madrid. His scooter needed a start without wheelspin, power that stays steady, and a battery that survives the whole race. So I wrote the complete firmware for its VESC controller, replaced the wiring, welded the battery and connected the battery management to the controller.</p>
-  <div class="chevrons">
-    <button type="button" class="ph chev" data-view="q5-city" aria-label="Open photo: The race scooter and a helmet in the city"><img src="assets/ph/q5-city-800.webp" srcset="assets/ph/q5-city-800.webp 566w, assets/ph/q5-city-1600.webp 1132w" sizes="(max-width:760px) 92vw, 33vw" width="1132" height="1600" alt="The race scooter and a helmet in the city" loading="lazy" decoding="async"></button>
-    <button type="button" class="ph chev" data-view="wheelspin-marks" aria-label="Open photo: Wheelspin marks on gravel"><img src="assets/ph/wheelspin-marks-800.webp" srcset="assets/ph/wheelspin-marks-800.webp 600w, assets/ph/wheelspin-marks-1600.webp 1200w" sizes="(max-width:760px) 92vw, 33vw" width="1200" height="1600" alt="Wheelspin marks on gravel" loading="lazy" decoding="async"></button>
-    <button type="button" class="ph chev" data-view="dualtron-night" aria-label="Open photo: Night on a granite square"><img src="assets/ph/dualtron-night-800.webp" srcset="assets/ph/dualtron-night-800.webp 600w, assets/ph/dualtron-night-1600.webp 1200w" sizes="(max-width:760px) 92vw, 33vw" width="1200" height="1600" alt="Night on a granite square" loading="lazy" decoding="async"></button>
-  </div>
+<section class="sum sec">
+<h2>The project in one minute</h2>
+<div class="sumgrid">
+<dl>
+<div><dt>Goal</dt><dd>Win time at the start, keep full power to the finish, and never leave the rider with a dead scooter on the track.</dd></div>
+<div><dt>My role</dt><dd>Everything electrical: firmware, repairs, wiring, battery and battery monitoring. My friend rides.</dd></div>
+<div><dt>Result</dt><dd>0 to 60 km/h in 2.52 s, 0 to 100 km/h in under 5.37 s. Start number 043 took prize places.</dd></div>
+<div><dt>What followed</dt><dd>Many orders for controller firmware, and a contract with a Madrid racing team for my friend.</dd></div>
+<div><dt>Tools</dt><dd>VESC and LispBM on an STM32F405, Python, spot welder, soldering station, schematics.</dd></div>
+</dl>
+<figure class="portrait"><button type="button" class="ph " data-view="rider-043" style="--c:#587e97;--r:0.686" aria-label="Open photo: Race number 043"><picture><source srcset="assets/ph/rider-043-640.avif 439w, assets/ph/rider-043-1600.avif 1097w" sizes="(max-width:760px) 92vw, 34vw" type="image/avif"><img src="assets/photos/rider-043.jpg" width="1097" height="1600" alt="Race number 043" loading="lazy" decoding="async"></picture></button><figcaption>Race number 043</figcaption></figure>
+</div>
 </section>
-
-<section class="launch sec dark" data-launch data-again="Run it again">
-  <h2>From standstill</h2>
-  <div class="speed" aria-hidden="true"><output data-speed>100</output><span>km/h</span></div>
-  <div class="bar" aria-hidden="true"><i data-bar></i><b class="m60"></b></div>
-  <dl class="times">
-    <div data-mark="60"><dt>0 to 60 km/h</dt><dd>2.52 s</dd></div>
-    <div data-mark="100"><dt>0 to 100 km/h</dt><dd>&lt; 5.37 s</dd></div>
-  </dl>
-  <button class="btn btn-solid needs-js" type="button" data-run>Run the launch in real time</button>
-  <p class="note">2.52 s and under 5.37 s are the race scooter’s times. The needle between these two points is interpolated.</p>
+<section class="why sec" id="engineering">
+<h2>Four problems and how I solved them</h2>
+<article class="prob">
+<div class="shot">
+<figure class="render"><img src="assets/img/r-wheel-1600.avif" srcset="assets/img/r-wheel-800.avif 800w, assets/img/r-wheel-1600.avif 1600w" sizes="(max-width:900px) 100vw, 60vw" width="1800" height="1200" alt="" loading="lazy" decoding="async"><figcaption>3D render</figcaption></figure>
+<figure class="inset"><button type="button" class="ph " data-view="wheelspin-marks" style="--c:#979997;--r:0.750" aria-label="Open photo: Wheelspin marks on gravel"><picture><source srcset="assets/ph/wheelspin-marks-640.avif 480w, assets/ph/wheelspin-marks-1600.avif 1200w" sizes="240px" type="image/avif"><img src="assets/photos/wheelspin-marks.jpg" width="1200" height="1600" alt="Wheelspin marks on gravel" loading="lazy" decoding="async"></picture></button><figcaption>Real photo</figcaption></figure>
+</div>
+<div class="txt">
+<h3>The wheel spins instead of pushing</h3>
+<dl><div><dt>Problem</dt><dd>From standstill the motors can make more force than the tyre can hold. Full throttle just digs.</dd></div><div><dt>What I did</dt><dd>I wrote launch control that runs on the controller itself. It ramps the current up, compares how fast the wheel accelerates with what the current should achieve, and cuts briefly when the wheel runs away.</dd></div><div class="res"><dt>Effect</dt><dd>A sharp start without wheelspin.</dd></div></dl>
+<p class="links"><a href="https://github.com/tyr2604-cyber/madrid-race-scooter-vesc/blob/main/firmware/vesc/launch_control.lisp">Read the code</a></p>
+</div>
+</article>
+<article class="prob">
+<div class="shot">
+<figure class="render"><img src="assets/img/r-battery-1600.avif" srcset="assets/img/r-battery-800.avif 800w, assets/img/r-battery-1600.avif 1600w" sizes="(max-width:900px) 100vw, 60vw" width="1800" height="1200" alt="" loading="lazy" decoding="async"><figcaption>3D render</figcaption></figure>
+<figure class="inset"><button type="button" class="ph " data-view="pack-assembly" style="--c:#7d7d7b;--r:0.390" aria-label="Open photo: The pack in assembly"><picture><source srcset="assets/ph/pack-assembly-640.avif 250w, assets/ph/pack-assembly-1600.avif 624w" sizes="240px" type="image/avif"><img src="assets/photos/pack-assembly.jpg" width="624" height="1600" alt="The pack in assembly" loading="lazy" decoding="async"></picture></button><figcaption>Real photo</figcaption></figure>
+</div>
+<div class="txt">
+<h3>The battery overheats before the finish</h3>
+<dl><div><dt>Problem</dt><dd>Hot cells age, sag and can become dangerous. A simple cut-off protects the cells but ends the race.</dd></div><div><dt>What I did</dt><dd>Above 50 °C the firmware takes power away gradually and never goes below 40 percent. If the battery data stops, a fixed safe limit takes over.</dd></div><div class="res"><dt>Effect</dt><dd>The rider keeps enough power to reach the finish.</dd></div></dl>
+<p class="links"><a href="https://github.com/tyr2604-cyber/madrid-race-scooter-vesc/blob/main/firmware/vesc/bms_guard.lisp">Read the code</a></p>
+</div>
+</article>
+<article class="prob">
+<div class="shot">
+<figure class="render"><img src="assets/img/r-power-1600.avif" srcset="assets/img/r-power-800.avif 800w, assets/img/r-power-1600.avif 1600w" sizes="(max-width:900px) 100vw, 60vw" width="1800" height="1200" alt="" loading="lazy" decoding="async"><figcaption>3D render</figcaption></figure>
+<figure class="inset"><button type="button" class="ph " data-view="welded-groups" style="--c:#a8b19b;--r:0.816" aria-label="Open photo: Spot-welded cell groups"><picture><source srcset="assets/ph/welded-groups-640.avif 522w, assets/ph/welded-groups-1600.avif 1306w" sizes="240px" type="image/avif"><img src="assets/photos/welded-groups.jpg" width="1306" height="1600" alt="Spot-welded cell groups" loading="lazy" decoding="async"></picture></button><figcaption>Real photo</figcaption></figure>
+</div>
+<div class="txt">
+<h3>Power gets lost on the way</h3>
+<dl><div><dt>Problem</dt><dd>Loss in a cable grows with the square of the current. At race currents, thin leads get hot and the voltage drops.</dd></div><div><dt>What I did</dt><dd>I repaired burned power stages, melted plugs and loose phase wires, then rewired the scooter with thicker cable and spot-welded the battery with nickel strip.</dd></div><div class="res"><dt>Effect</dt><dd>Less heat, less voltage sag, more power at the wheel.</dd></div></dl>
+</div>
+</article>
+<article class="prob">
+<div class="shot">
+<figure class="render"><img src="assets/img/r-cockpit-1600.avif" srcset="assets/img/r-cockpit-800.avif 800w, assets/img/r-cockpit-1600.avif 1600w" sizes="(max-width:900px) 100vw, 60vw" width="1800" height="1200" alt="" loading="lazy" decoding="async"><figcaption>3D render</figcaption></figure>
+<figure class="inset"><button type="button" class="ph " data-view="night-voltmeter-2" style="--c:#8d7e71;--r:0.562" aria-label="Open photo: Night ride: cockpit in the dark"><picture><source srcset="assets/ph/night-voltmeter-2-640.avif 360w, assets/ph/night-voltmeter-2-1600.avif 900w" sizes="240px" type="image/avif"><img src="assets/photos/night-voltmeter-2.jpg" width="900" height="1600" alt="Night ride: cockpit in the dark" loading="lazy" decoding="async"></picture></button><figcaption>Real photo</figcaption></figure>
+</div>
+<div class="txt">
+<h3>The team is blind during the race</h3>
+<dl><div><dt>Problem</dt><dd>From the side of the track nobody knows how hot or empty the battery is.</dd></div><div><dt>What I did</dt><dd>I read the schematics, connected the battery management board to the controller and stream voltage, current, temperature and charge ten times a second. The pit can lower the power limit remotely.</dd></div><div class="res"><dt>Effect</dt><dd>The team sees the battery live and can react.</dd></div></dl>
+<p class="links"><a href="https://github.com/tyr2604-cyber/madrid-race-scooter-vesc/blob/main/firmware/vesc/bms_guard.lisp">Read the code</a></p>
+</div>
+</article>
 </section>
-
-<section class="bike sec light">
-  <div class="split">
-    <div>
-      <h2>The race scooter</h2>
-      <p>An ICe Q5 with yellow swing arms. On its deck it says what runs inside: VESC.</p>
-    </div>
-    <figure class="tall"><button type="button" class="ph " data-view="q5-vesc" aria-label="Open photo: “VESC” on the deck, two controllers on the stem"><img src="assets/ph/q5-vesc-800.webp" srcset="assets/ph/q5-vesc-800.webp 600w, assets/ph/q5-vesc-1600.webp 1200w" sizes="(max-width:760px) 92vw, 50vw" width="1200" height="1600" alt="“VESC” on the deck, two controllers on the stem" loading="lazy" decoding="async"></button><figcaption>“VESC” on the deck, two controllers on the stem</figcaption></figure>
-  </div>
-  <div class="trio">
-    <figure class="r45"><button type="button" class="ph " data-view="rider-q5" aria-label="Open photo: Rider with the yellow-armed race scooter"><img src="assets/ph/rider-q5-800.webp" srcset="assets/ph/rider-q5-800.webp 600w, assets/ph/rider-q5-1600.webp 1200w" sizes="(max-width:760px) 92vw, 33vw" width="1200" height="1600" alt="Rider with the yellow-armed race scooter" loading="lazy" decoding="async"></button><figcaption>Rider with the yellow-armed race scooter</figcaption></figure>
-    <figure class="r45"><button type="button" class="ph " data-view="q5-city" aria-label="Open photo: The race scooter and a helmet in the city"><img src="assets/ph/q5-city-800.webp" srcset="assets/ph/q5-city-800.webp 566w, assets/ph/q5-city-1600.webp 1132w" sizes="(max-width:760px) 92vw, 33vw" width="1132" height="1600" alt="The race scooter and a helmet in the city" loading="lazy" decoding="async"></button><figcaption>The race scooter and a helmet in the city</figcaption></figure>
-    <figure class="r45"><button type="button" class="ph " data-view="two-scooters" aria-label="Open photo: Two scooters after a ride"><img src="assets/ph/two-scooters-800.webp" srcset="assets/ph/two-scooters-800.webp 600w, assets/ph/two-scooters-1600.webp 1200w" sizes="(max-width:760px) 92vw, 33vw" width="1200" height="1600" alt="Two scooters after a ride" loading="lazy" decoding="async"></button><figcaption>Two scooters after a ride</figcaption></figure>
-  </div>
-  <div class="repairs">
-    <div>
-      <h2>First, repairs</h2>
-      <p>Race scooters live a hard life. Before anything could get faster, the typical failures had to be fixed one by one.</p>
-      <ul>
-        <li>Burned power transistors</li><li>Melted connectors</li><li>Loose phase wires</li><li>Tired cells</li>
-      </ul>
-    </div>
-    <div class="pair"><figure class="r34"><button type="button" class="ph " data-view="shop-1" aria-label="Open photo: In front of an e-vehicle workshop"><img src="assets/ph/shop-1-800.webp" srcset="assets/ph/shop-1-800.webp 600w, assets/ph/shop-1-1600.webp 1200w" sizes="(max-width:760px) 92vw, 25vw" width="1200" height="1600" alt="In front of an e-vehicle workshop" loading="lazy" decoding="async"></button><figcaption>In front of an e-vehicle workshop</figcaption></figure><figure class="r34"><button type="button" class="ph " data-view="shop-2" aria-label="Open photo: At the workshop, helmet on the bar"><img src="assets/ph/shop-2-800.webp" srcset="assets/ph/shop-2-800.webp 600w, assets/ph/shop-2-1600.webp 1200w" sizes="(max-width:760px) 92vw, 25vw" width="1200" height="1600" alt="At the workshop, helmet on the bar" loading="lazy" decoding="async"></button><figcaption>At the workshop, helmet on the bar</figcaption></figure></div>
-  </div>
+<section class="run sec" data-launch data-again="Launch again">
+<h2>Feel 2.52 seconds</h2>
+<p class="speed" aria-hidden="true"><output data-speed>0</output><span>km/h</span></p>
+<div class="road" aria-hidden="true"><i data-bar></i><b></b></div>
+<dl class="times"><div data-mark="60"><dt>0 to 60 km/h</dt><dd>2.52 s</dd></div><div data-mark="100"><dt>0 to 100 km/h</dt><dd>&lt; 5.37 s</dd></div></dl>
+<button class="btn ink needs-js" type="button" data-run>Launch</button>
+<p class="note">Real time. The two marks are the scooter’s times; the speed between them is interpolated.</p>
 </section>
-
-<section class="build sec dark" id="build">
-  <h2>What I built</h2>
-  <article class="step">
-    <div><h3>A controller I could program</h3><p>The MKS ESC 75200 runs open VESC firmware: up to 84 V (20S), 200 A continuous and 300 A peak by its data sheet. That made custom logic possible.</p></div>
-    <div class="shots">
-      <figure class="product"><img src="assets/img/mks-75200.webp" alt="MKS ESC 75200 controller (product picture)" loading="lazy" width="978" height="1000"><figcaption>MKS ESC 75200 controller (product picture)</figcaption></figure>
-      <figure class="r34"><button type="button" class="ph " data-view="cockpit-display" aria-label="Open photo: Cockpit with colour display and steering damper"><img src="assets/ph/cockpit-display-800.webp" srcset="assets/ph/cockpit-display-800.webp 680w, assets/ph/cockpit-display-1600.webp 1360w" sizes="(max-width:760px) 92vw, 30vw" width="1360" height="1600" alt="Cockpit with colour display and steering damper" loading="lazy" decoding="async"></button><figcaption>Cockpit with colour display and steering damper</figcaption></figure>
-    </div>
-  </article>
-  <article class="step">
-    <div><h3>Better wires</h3><p>Thin leads came out, heavy silicone cable went in. Losses grow with the square of the current (P = I² · R), so less resistance means less heat, less voltage sag and more power at the wheel.</p></div>
-    <div class="shots"><figure class="r34"><button type="button" class="ph " data-view="red-bar" aria-label="Open photo: Bare-metal scooter with heavy phase cables"><img src="assets/ph/red-bar-800.webp" srcset="assets/ph/red-bar-800.webp 609w, assets/ph/red-bar-1600.webp 1218w" sizes="(max-width:760px) 92vw, 30vw" width="1218" height="1600" alt="Bare-metal scooter with heavy phase cables" loading="lazy" decoding="async"></button><figcaption>Bare-metal scooter with heavy phase cables</figcaption></figure><figure class="r34"><button type="button" class="ph " data-view="nami-rear-wheel" aria-label="Open photo: Rear wheel and phase cable"><img src="assets/ph/nami-rear-wheel-800.webp" srcset="assets/ph/nami-rear-wheel-800.webp 621w, assets/ph/nami-rear-wheel-1600.webp 1242w" sizes="(max-width:760px) 92vw, 30vw" width="1242" height="1600" alt="Rear wheel and phase cable" loading="lazy" decoding="async"></button><figcaption>Rear wheel and phase cable</figcaption></figure></div>
-  </article>
-  <article class="step">
-    <div><h3>A battery welded by hand</h3><p>Cells sorted, laid out and spot welded with nickel strip, group by group. A weld takes milliseconds, so the cells stay cool and every joint stays strong.</p></div>
-    <div class="shots five"><figure class="r11"><button type="button" class="ph " data-view="cell" aria-label="Open photo: A lithium-ion cell"><img src="assets/ph/cell-800.webp" srcset="assets/ph/cell-800.webp 800w, assets/ph/cell-1600.webp 1600w" sizes="(max-width:760px) 92vw, 20vw" width="1600" height="1197" alt="A lithium-ion cell" loading="lazy" decoding="async"></button><figcaption>A lithium-ion cell</figcaption></figure><figure class="r11"><button type="button" class="ph " data-view="cells-welder" aria-label="Open photo: Cells next to the spot welder"><img src="assets/ph/cells-welder-800.webp" srcset="assets/ph/cells-welder-800.webp 800w, assets/ph/cells-welder-1600.webp 1600w" sizes="(max-width:760px) 92vw, 20vw" width="1600" height="1216" alt="Cells next to the spot welder" loading="lazy" decoding="async"></button><figcaption>Cells next to the spot welder</figcaption></figure><figure class="r11"><button type="button" class="ph " data-view="nickel-strip" aria-label="Open photo: Nickel strip for welding"><img src="assets/ph/nickel-strip-800.webp" srcset="assets/ph/nickel-strip-800.webp 681w, assets/ph/nickel-strip-1600.webp 1362w" sizes="(max-width:760px) 92vw, 20vw" width="1362" height="1600" alt="Nickel strip for welding" loading="lazy" decoding="async"></button><figcaption>Nickel strip for welding</figcaption></figure><figure class="r11"><button type="button" class="ph " data-view="welded-groups" aria-label="Open photo: Spot-welded cell groups"><img src="assets/ph/welded-groups-800.webp" srcset="assets/ph/welded-groups-800.webp 653w, assets/ph/welded-groups-1600.webp 1306w" sizes="(max-width:760px) 92vw, 20vw" width="1306" height="1600" alt="Spot-welded cell groups" loading="lazy" decoding="async"></button><figcaption>Spot-welded cell groups</figcaption></figure><figure class="r11"><button type="button" class="ph " data-view="pack-assembly" aria-label="Open photo: The pack in assembly"><img src="assets/ph/pack-assembly-800.webp" srcset="assets/ph/pack-assembly-800.webp 312w, assets/ph/pack-assembly-1600.webp 624w" sizes="(max-width:760px) 92vw, 20vw" width="624" height="1600" alt="The pack in assembly" loading="lazy" decoding="async"></button><figcaption>The pack in assembly</figcaption></figure></div>
-  </article>
-  <article class="step">
-    <div><h3>BMS wired from the schematics</h3><p>A smart BMS watches every cell group. I connected it to the controller by reading the schematics, so battery and controller share one live picture of the pack.</p></div>
-    <div class="shots"><figure class="schematic"><img src="assets/img/bms-schematic.svg" alt="Schematic: smart BMS on the race pack, balance leads to every cell group, heavy main leads" loading="lazy" width="1000" height="620"></figure></div>
-  </article>
-</section>
-
-<section class="fw sec light" id="firmware">
-  <h2>Firmware you can play with</h2>
-  <p class="lead">Two LispBM modules run directly on the controller. Below is the real code, with simplified models of what it does.</p>
-
-  <div class="rig" data-sim>
-    <div>
-      <h3>Launch control</h3>
-      <p>The motor current limit is ramped up instead of stepped. If the wheel speeds up faster than the current explains, that is slip: the limit is cut for a moment, then ramped again. 200 times a second.</p>
-      <div class="seg needs-js" role="group">
-        <button type="button" data-grip="0.82" aria-pressed="true">Asphalt</button>
-        <button type="button" data-grip="0.6" aria-pressed="false">Loose gravel</button>
-      </div>
-      <button class="btn btn-solid needs-js" type="button" data-go>Start the simulation</button>
-    </div>
-    <div class="scope needs-js">
-      <canvas width="900" height="420" role="img" aria-label="Launch control"></canvas>
-      <ul class="legend"><li class="k-with">With launch control</li><li class="k-without">Full current at once</li><li class="k-grip">Grip limit of the tyre</li></ul>
-      <table>
-        <thead><tr><td></td><th scope="col">With launch control</th><th scope="col">Full current at once</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">Slip events</th><td data-out="slips-with">–</td><td data-out="slips-without">–</td></tr>
-          <tr><th scope="row">Time spinning</th><td data-out="spin-with">–</td><td data-out="spin-without">–</td></tr>
-        </tbody>
-      </table>
-      <p class="note">Simplified model with the firmware’s constants. Not a measurement.</p>
-    </div>
-  </div>
-  <details class="code"><summary>Show the launch-control code</summary><p class="file">firmware/vesc/launch_control.lisp</p><pre><code>(defun lc-step ()
-  (let ((v     (abs (get-speed)))       ; vehicle speed from ERPM, m/s
-        (i-mot (abs (get-current))))    ; motor current, A
-    (let ((a-raw (/ (- v lc-v-prev) lc-dt)))
-      (progn
-        ; low-pass filter: a raw derivative at 200 Hz is too noisy for a slip test
-        (setq lc-a-filt (+ lc-a-filt (* lc-alpha (- a-raw lc-a-filt))))
-        (let ((a-exp (* lc-k-accel i-mot)))
-          (progn
-            ; arm on a standing start
-            (if (and (= lc-active 0) (&lt; v lc-arm-speed))
-                (progn (setq lc-active 1) (setq lc-a-filt 0.0) (apply-scale lc-ramp-start 1)))
-            (if (= lc-active 1)
-                (if (&gt; v lc-exit-speed)
-                    ; launch finished -&gt; restore full limits
-                    (progn (setq lc-active 0) (apply-scale 1.0 1))
-                    ; launch running -&gt; back off on slip, otherwise ramp up
-<mark>                    (if (and (&gt; a-exp lc-a-min) (&gt; lc-a-filt (* lc-slip-ratio a-exp)))</mark>
+<section class="sim sec dark" id="simulator" data-sim='{&quot;lc-exit-speed&quot;: 16.7, &quot;lc-arm-speed&quot;: 0.5, &quot;lc-ramp-start&quot;: 0.45, &quot;lc-ramp-rate&quot;: 1.6, &quot;lc-slip-ratio&quot;: 1.35, &quot;lc-slip-cut&quot;: 0.7, &quot;lc-min-scale&quot;: 0.35, &quot;lc-k-accel&quot;: 0.02, &quot;lc-a-min&quot;: 0.5, &quot;lc-alpha&quot;: 0.15, &quot;lc-write-step&quot;: 0.01, &quot;lc-dt&quot;: 0.005, &quot;lc-active&quot;: 0.0, &quot;lc-scale&quot;: 1.0, &quot;lc-written&quot;: 1.0, &quot;lc-v-prev&quot;: 0.0, &quot;lc-a-filt&quot;: 0.0}'>
+<h2>Try the launch control</h2>
+<p class="lead">This runs the same algorithm and the same constants as the firmware, against a simple physics model of a scooter and a tyre.</p>
+<div class="simbox needs-js">
+<div class="controls">
+<div class="seg" role="group" aria-label="Surface">
+<button type="button" data-surface="asphalt" aria-pressed="true">Dry asphalt</button>
+<button type="button" data-surface="gravel" aria-pressed="false">Gravel</button>
+</div>
+<button class="btn solid" type="button" data-go>Start</button>
+</div>
+<div class="lanes">
+<div class="lane" data-lane="on"><h3>Launch control</h3><div class="track"><img src="assets/img/side.avif" alt="" width="420" height="330" loading="lazy"></div>
+<dl><div><dt>0 to 60 km/h</dt><dd data-t60>–</dd></div><div><dt>Wheelspin</dt><dd data-spin>–</dd></div></dl></div>
+<div class="lane" data-lane="off"><h3>Full current at once</h3><div class="track"><img src="assets/img/side.avif" alt="" width="420" height="330" loading="lazy"></div>
+<dl><div><dt>0 to 60 km/h</dt><dd data-t60>–</dd></div><div><dt>Wheelspin</dt><dd data-spin>–</dd></div></dl></div>
+</div>
+<figure class="trace">
+<figcaption>Speed over time, km/h</figcaption>
+<div class="plot"><p aria-hidden="true"><span>80</span><span>50</span><span>20</span></p><svg viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true"><path class="grid" d="M0 240H1000M0 150H1000M0 60H1000"/><polyline class="off wheel"/><polyline class="off"/><polyline class="on wheel"/><polyline class="on"/></svg></div>
+<ul class="legend"><li class="on">Launch control</li><li class="off">Full current at once</li><li class="full">Real speed</li><li class="dash">Wheel speed</li></ul>
+</figure>
+</div>
+<p class="note">A model for comparing strategies, not a measurement of the race scooter. Vehicle values are assumptions; the Python version with tests is in the repository.</p>
+<details><summary>Read the code</summary><p><a href="https://github.com/tyr2604-cyber/madrid-race-scooter-vesc/blob/main/firmware/vesc/launch_control.lisp">firmware/vesc/launch_control.lisp</a></p><pre><code>(defun lc-step ()
+(let ((v     (abs (get-speed)))       ; vehicle speed from ERPM, m/s
+(i-mot (abs (get-current))))    ; motor current, A
+(let ((a-raw (/ (- v lc-v-prev) lc-dt)))
+(progn
+; low-pass filter: a raw derivative at 200 Hz is too noisy for a slip test
+(setq lc-a-filt (+ lc-a-filt (* lc-alpha (- a-raw lc-a-filt))))
+(let ((a-exp (* lc-k-accel i-mot)))
+(progn
+; arm on a standing start
+(if (and (= lc-active 0) (&lt; v lc-arm-speed))
+(progn (setq lc-active 1) (setq lc-a-filt 0.0) (apply-scale lc-ramp-start 1)))
+(if (= lc-active 1)
+(if (&gt; v lc-exit-speed)
+; launch finished -&gt; restore full limits
+(progn (setq lc-active 0) (apply-scale 1.0 1))
+; launch running -&gt; back off on slip, otherwise ramp up
+(if (and (&gt; a-exp lc-a-min) (&gt; lc-a-filt (* lc-slip-ratio a-exp)))
 <mark>                        (apply-scale (* lc-scale lc-slip-cut) 0)</mark>
-                        (apply-scale (+ lc-scale (* lc-ramp-rate lc-dt)) 0))))))
-        (setq lc-v-prev v)))))</code></pre><a href="https://github.com/tyr2604-cyber/madrid-race-scooter-vesc/blob/main/firmware/vesc/launch_control.lisp">Open on GitHub</a></details>
-
-  <div class="rig heat" data-heat>
-    <div>
-      <h3>Heat protection</h3>
-      <p>Above 50 °C the battery current limit falls step by step, never below 40 %, so the pilot still reaches the finish. The team can lower the limit from the pit, and if the battery data stops, a fixed safe limit takes over.</p>
-    </div>
-    <div class="needs-js">
-      <label for="temp">Cell temperature <output data-temp>45 °C</output></label>
-      <input id="temp" type="range" min="25" max="75" value="45">
-      <p class="power"><span>Power available</span> <output data-power>100 %</output></p>
-      <div class="bar"><i data-powerbar></i></div>
-      <p class="note">Thresholds of the reference code. On a real vehicle they are tuned and tested.</p>
-    </div>
-  </div>
-  <details class="code"><summary>Show the heat-protection code</summary><p class="file">firmware/vesc/bms_guard.lisp</p><pre><code>; linear derating: 1.0 below t-warn, p-floor at/above t-max
-(defun thermal-scale (t-cell)
-<mark>  (clamp (- 1.0 (* (- 1.0 p-floor) (/ (- t-cell t-warn) (- t-max t-warn))))</mark>
-         p-floor 1.0))
- 
-(defun sag-scale (v-min)
-  (if (&lt; v-min v-cell-min) 0.7 1.0))</code></pre><a href="https://github.com/tyr2604-cyber/madrid-race-scooter-vesc/blob/main/firmware/vesc/bms_guard.lisp">Open on GitHub</a></details>
-  <div class="pair wide"><figure class="r43"><button type="button" class="ph " data-view="night-voltmeter-1" aria-label="Open photo: Night ride: voltmeter at the bar"><img src="assets/ph/night-voltmeter-1-800.webp" srcset="assets/ph/night-voltmeter-1-800.webp 450w, assets/ph/night-voltmeter-1-1600.webp 900w" sizes="(max-width:760px) 92vw, 50vw" width="900" height="1600" alt="Night ride: voltmeter at the bar" loading="lazy" decoding="async"></button><figcaption>Night ride: voltmeter at the bar</figcaption></figure><figure class="r43"><button type="button" class="ph " data-view="night-voltmeter-2" aria-label="Open photo: Night ride: cockpit in the dark"><img src="assets/ph/night-voltmeter-2-800.webp" srcset="assets/ph/night-voltmeter-2-800.webp 450w, assets/ph/night-voltmeter-2-1600.webp 900w" sizes="(max-width:760px) 92vw, 50vw" width="900" height="1600" alt="Night ride: cockpit in the dark" loading="lazy" decoding="async"></button><figcaption>Night ride: cockpit in the dark</figcaption></figure></div>
+(apply-scale (+ lc-scale (* lc-ramp-rate lc-dt)) 0))))))
+(setq lc-v-prev v)))))</code></pre></details>
 </section>
-
-<section class="ride sec dark">
-  <h2>Test, then test again</h2>
-  <p class="lead">Sand, gravel, fields, pines and the city at night. Change one number, ride, repeat. Swipe or use the arrows.</p>
-  <div class="arrows needs-js"><button type="button" data-strip="-1">← Earlier</button><button type="button" data-strip="1">Later →</button></div>
-  <ol class="strip" tabindex="0">
-    <li><button type="button" class="ph strip" data-view="dualtron-night" aria-label="Open photo: Night on a granite square"><img src="assets/ph/dualtron-night-800.webp" srcset="assets/ph/dualtron-night-800.webp 600w, assets/ph/dualtron-night-1600.webp 1200w" sizes="(max-width:760px) 92vw, 30vw" width="1200" height="1600" alt="Night on a granite square" loading="lazy" decoding="async"></button><time datetime="2023-08">August 2023</time></li>
-    <li><button type="button" class="ph strip" data-view="dualtron-lights" aria-label="Open photo: Lights on, indoors"><img src="assets/ph/dualtron-lights-800.webp" srcset="assets/ph/dualtron-lights-800.webp 600w, assets/ph/dualtron-lights-1600.webp 1200w" sizes="(max-width:760px) 92vw, 30vw" width="1200" height="1600" alt="Lights on, indoors" loading="lazy" decoding="async"></button><time datetime="2023-08">August 2023</time></li>
-    <li><button type="button" class="ph strip" data-view="sunset-scooter" aria-label="Open photo: Red sunset and street lamps"><img src="assets/ph/sunset-scooter-800.webp" srcset="assets/ph/sunset-scooter-800.webp 748w, assets/ph/sunset-scooter-1600.webp 1495w" sizes="(max-width:760px) 92vw, 30vw" width="1495" height="1600" alt="Red sunset and street lamps" loading="lazy" decoding="async"></button><time datetime="2023-10">October 2023</time></li>
-    <li><button type="button" class="ph strip" data-view="sunset-street" aria-label="Open photo: Sunset over the street"><img src="assets/ph/sunset-street-800.webp" srcset="assets/ph/sunset-street-800.webp 752w, assets/ph/sunset-street-1600.webp 1505w" sizes="(max-width:760px) 92vw, 30vw" width="1505" height="1600" alt="Sunset over the street" loading="lazy" decoding="async"></button><time datetime="2023-10">October 2023</time></li>
-    <li><button type="button" class="ph strip" data-view="sand-track" aria-label="Open photo: On a sand track"><img src="assets/ph/sand-track-800.webp" srcset="assets/ph/sand-track-800.webp 600w, assets/ph/sand-track-1600.webp 1200w" sizes="(max-width:760px) 92vw, 30vw" width="1200" height="1600" alt="On a sand track" loading="lazy" decoding="async"></button><time datetime="2024-02">February 2024</time></li>
-    <li><button type="button" class="ph strip" data-view="street-scooter" aria-label="Open photo: On the street"><img src="assets/ph/street-scooter-800.webp" srcset="assets/ph/street-scooter-800.webp 618w, assets/ph/street-scooter-1600.webp 1237w" sizes="(max-width:760px) 92vw, 30vw" width="1237" height="1600" alt="On the street" loading="lazy" decoding="async"></button><time datetime="2024-03">March 2024</time></li>
-    <li><button type="button" class="ph strip" data-view="field-sun" aria-label="Open photo: In the field"><img src="assets/ph/field-sun-800.webp" srcset="assets/ph/field-sun-800.webp 600w, assets/ph/field-sun-1600.webp 1200w" sizes="(max-width:760px) 92vw, 30vw" width="1200" height="1600" alt="In the field" loading="lazy" decoding="async"></button><time datetime="2024-04">April 2024</time></li>
-    <li><button type="button" class="ph strip" data-view="pine-park" aria-label="Open photo: Pine park"><img src="assets/ph/pine-park-800.webp" srcset="assets/ph/pine-park-800.webp 600w, assets/ph/pine-park-1600.webp 1200w" sizes="(max-width:760px) 92vw, 30vw" width="1200" height="1600" alt="Pine park" loading="lazy" decoding="async"></button><time datetime="2024-04">April 2024</time></li>
-    <li><button type="button" class="ph strip" data-view="riders-track" aria-label="Open photo: Two riders on a dirt track"><img src="assets/ph/riders-track-800.webp" srcset="assets/ph/riders-track-800.webp 600w, assets/ph/riders-track-1600.webp 1200w" sizes="(max-width:760px) 92vw, 30vw" width="1200" height="1600" alt="Two riders on a dirt track" loading="lazy" decoding="async"></button><time datetime="2024-04">April 2024</time></li>
-    <li><button type="button" class="ph strip" data-view="ride-pov-1" aria-label="Open photo: Riding with an open battery deck"><img src="assets/ph/ride-pov-1-800.webp" srcset="assets/ph/ride-pov-1-800.webp 450w, assets/ph/ride-pov-1-1600.webp 900w" sizes="(max-width:760px) 92vw, 30vw" width="900" height="1600" alt="Riding with an open battery deck" loading="lazy" decoding="async"></button><time datetime="2024-06">June 2024</time></li>
-    <li><button type="button" class="ph strip" data-view="ride-pov-3" aria-label="Open photo: Test ride, seen from the rider"><img src="assets/ph/ride-pov-3-800.webp" srcset="assets/ph/ride-pov-3-800.webp 450w, assets/ph/ride-pov-3-1600.webp 900w" sizes="(max-width:760px) 92vw, 30vw" width="900" height="1600" alt="Test ride, seen from the rider" loading="lazy" decoding="async"></button><time datetime="2024-06">June 2024</time></li>
-    <li><button type="button" class="ph strip" data-view="field-sunset" aria-label="Open photo: Field at sunset"><img src="assets/ph/field-sunset-800.webp" srcset="assets/ph/field-sunset-800.webp 600w, assets/ph/field-sunset-1600.webp 1200w" sizes="(max-width:760px) 92vw, 30vw" width="1200" height="1600" alt="Field at sunset" loading="lazy" decoding="async"></button><time datetime="2024-06">June 2024</time></li>
-    <li><button type="button" class="ph strip" data-view="pine-bench" aria-label="Open photo: By a bench under a pine"><img src="assets/ph/pine-bench-800.webp" srcset="assets/ph/pine-bench-800.webp 600w, assets/ph/pine-bench-1600.webp 1200w" sizes="(max-width:760px) 92vw, 30vw" width="1200" height="1600" alt="By a bench under a pine" loading="lazy" decoding="async"></button><time datetime="2024-06">June 2024</time></li>
-  </ol>
+<section class="use sec" id="use" data-tune="assets/firmware/race.lisp" data-done="race.lisp downloaded" data-err="The file could not be loaded. Check your connection and press the button again." data-order="“Lowest power at” has to be at least 2 °C above “Limiting starts at”.">
+<h2>Use it on your own VESC</h2>
+<p class="lead">Set your limits and download one file that VESC Tool can upload. It contains launch control and battery protection.</p>
+<div class="usegrid">
+<form class="needs-js" onsubmit="return false">
+<fieldset><legend>Start</legend>
+<label>Current at the first instant<output></output><input type="range" name="lc-ramp-start" min="25" max="70" step="1" value="45" data-factor="100" data-unit="%"></label>
+<label>Ramp speed<output></output><input type="range" name="lc-ramp-rate" min="40" max="300" step="10" value="160" data-factor="100" data-unit="% per second"></label>
+<label>Slip sensitivity<output></output><input type="range" name="lc-slip-ratio" min="1.15" max="1.8" step=".05" value="1.35" data-factor="1" data-unit="× expected"></label>
+<label>Launch ends at<output></output><input type="range" name="lc-exit-speed" min="30" max="80" step="1" value="60.12" data-factor="3.6" data-unit="km/h"></label>
+</fieldset>
+<fieldset><legend>Heat protection</legend>
+<label>Limiting starts at<output></output><input type="range" name="t-warn" min="40" max="55" step="1" value="50" data-factor="1" data-unit="°C"></label>
+<label>Lowest power at<output></output><input type="range" name="t-max" min="45" max="65" step="1" value="60" data-factor="1" data-unit="°C"></label>
+<label>Never below<output></output><input type="range" name="p-floor" min="30" max="70" step="5" value="40" data-factor="100" data-unit="%"></label>
+<figure class="curve"><figcaption>Power over cell temperature</figcaption><svg viewBox="0 0 400 120" aria-hidden="true"><path class="grid" d="M0 20H400M0 110H400"/><polyline/></svg><p class="axis"><span>30 °C</span><span>70 °C</span></p></figure>
+</fieldset>
+<button class="btn solid" type="submit" data-get>Download race.lisp</button>
+<p class="status" role="status"></p>
+</form>
+<div>
+<h3>How to install it</h3>
+<ol><li>Set up motor, wheel diameter and battery limits in VESC Tool. Firmware 7.01 or newer is needed.</li><li>Open the LispBM tab, load race.lisp and upload it.</li><li>Lift the wheel off the ground and check that the limits react.</li><li>Test on a closed track, change one value at a time, and note every change.</li></ol>
+<p class="warn">The values are a starting point and have to be tuned on your vehicle. Wrong limits can cause a fall or a battery fire.</p>
+<p class="links"><a href="https://github.com/tyr2604-cyber/madrid-race-scooter-vesc/tree/main/firmware">All parameters explained</a><noscript> <a href="assets/firmware/race.lisp" download>Download race.lisp</a></noscript></p>
+</div>
+</div>
 </section>
-
-<section class="race sec light" id="race">
-  <div class="split">
-    <figure class="tall"><button type="button" class="ph " data-view="rider-043" aria-label="Open photo: Race number 043"><img src="assets/ph/rider-043-800.webp" srcset="assets/ph/rider-043-800.webp 548w, assets/ph/rider-043-1600.webp 1097w" sizes="(max-width:760px) 92vw, 50vw" width="1097" height="1600" alt="Race number 043" loading="lazy" decoding="async"></button><figcaption>Race number 043</figcaption></figure>
-    <div>
-      <p class="number" aria-hidden="true">043</p>
-      <h2>Race day, number 043</h2>
-      <p>Clean launches and full power to the finish. My friend, start number 043, took prize places.</p>
-    </div>
-  </div>
-  <div class="trio"><figure class="r43"><button type="button" class="ph " data-view="night-043" aria-label="Open photo: Scooters at night, number 043"><img src="assets/ph/night-043-800.webp" srcset="assets/ph/night-043-800.webp 596w, assets/ph/night-043-1600.webp 1193w" sizes="(max-width:760px) 92vw, 33vw" width="1193" height="1600" alt="Scooters at night, number 043" loading="lazy" decoding="async"></button><figcaption>Scooters at night, number 043</figcaption></figure><figure class="r43"><button type="button" class="ph " data-view="start-grid" aria-label="Open photo: Start line, electric unicycles"><img src="assets/ph/start-grid-800.webp" srcset="assets/ph/start-grid-800.webp 628w, assets/ph/start-grid-1600.webp 1255w" sizes="(max-width:760px) 92vw, 33vw" width="1255" height="1600" alt="Start line, electric unicycles" loading="lazy" decoding="async"></button><figcaption>Start line, electric unicycles</figcaption></figure><figure class="r43"><button type="button" class="ph " data-view="circuit" aria-label="Open photo: Kart circuit"><img src="assets/ph/circuit-800.webp" srcset="assets/ph/circuit-800.webp 600w, assets/ph/circuit-1600.webp 1201w" sizes="(max-width:760px) 92vw, 33vw" width="1201" height="1600" alt="Kart circuit" loading="lazy" decoding="async"></button><figcaption>Kart circuit</figcaption></figure></div>
+<section class="scene" aria-label="Madrid">
+<img class="sky" src="assets/img/scene-sky.avif" alt="" loading="lazy" width="1920" height="1080">
+<p class="word" aria-hidden="true">Madrid</p>
+<img class="rider" src="assets/img/scene-rider.avif" alt="Race number 043" loading="lazy" width="619" height="991">
 </section>
-
-<section class="machines sec" id="machines" data-machines>
-  <h2>Scooters of this class</h2>
-  <p class="lead">The yellow one is the race scooter. The others are high-power machines from the same scene.</p>
-  <div class="tabs needs-js" role="tablist">
-    <button type="button" role="tab" id="t0" aria-controls="p0" aria-selected="true">Race scooter</button>
-    <button type="button" role="tab" id="t1" aria-controls="p1" aria-selected="false">Nami</button>
-    <button type="button" role="tab" id="t2" aria-controls="p2" aria-selected="false">Dualtron</button>
-    <button type="button" role="tab" id="t3" aria-controls="p3" aria-selected="false">Bare-metal build</button>
-  </div>
-  <div class="panels">
-    <article class="panel t-yellow" id="p0" role="tabpanel" aria-labelledby="t0">
-      <p class="giant" aria-hidden="true">043</p>
-      <img class="cut" src="assets/cut/race-q5.webp" alt="Race scooter" loading="lazy">
-      <h3>Race scooter</h3><p>ICe Q5, VESC inside, raced as number 043.</p>
-    </article>
-    <article class="panel t-purple" id="p1" role="tabpanel" aria-labelledby="t1">
-      <p class="giant" aria-hidden="true">Nami</p>
-      <img class="cut" src="assets/cut/nami.webp" alt="Nami" loading="lazy">
-      <h3>Nami</h3><p>Purple phase cables, steering damper, colour display.</p>
-      <div class="thumbs"><button type="button" class="ph thumb" data-view="nami-daylight" aria-label="Open photo: Nami in daylight"><img src="assets/ph/nami-daylight-800.webp" srcset="assets/ph/nami-daylight-800.webp 800w, assets/ph/nami-daylight-1600.webp 1600w" sizes="(max-width:760px) 92vw, 10vw" width="1600" height="1560" alt="Nami in daylight" loading="lazy" decoding="async"></button><button type="button" class="ph thumb" data-view="nami-front-1" aria-label="Open photo: Nami in dry grass"><img src="assets/ph/nami-front-1-800.webp" srcset="assets/ph/nami-front-1-800.webp 510w, assets/ph/nami-front-1-1600.webp 1021w" sizes="(max-width:760px) 92vw, 10vw" width="1021" height="1600" alt="Nami in dry grass" loading="lazy" decoding="async"></button><button type="button" class="ph thumb" data-view="nami-front-2" aria-label="Open photo: Nami from the front"><img src="assets/ph/nami-front-2-800.webp" srcset="assets/ph/nami-front-2-800.webp 476w, assets/ph/nami-front-2-1600.webp 951w" sizes="(max-width:760px) 92vw, 10vw" width="951" height="1600" alt="Nami from the front" loading="lazy" decoding="async"></button><button type="button" class="ph thumb" data-view="nami-taillight-wide" aria-label="Open photo: Nami with the tail light on"><img src="assets/ph/nami-taillight-wide-800.webp" srcset="assets/ph/nami-taillight-wide-800.webp 438w, assets/ph/nami-taillight-wide-1600.webp 877w" sizes="(max-width:760px) 92vw, 10vw" width="877" height="1600" alt="Nami with the tail light on" loading="lazy" decoding="async"></button><button type="button" class="ph thumb" data-view="nami-taillight" aria-label="Open photo: Tail light by a wooden fence"><img src="assets/ph/nami-taillight-800.webp" srcset="assets/ph/nami-taillight-800.webp 668w, assets/ph/nami-taillight-1600.webp 1335w" sizes="(max-width:760px) 92vw, 10vw" width="1335" height="1600" alt="Tail light by a wooden fence" loading="lazy" decoding="async"></button><button type="button" class="ph thumb" data-view="nami-fence" aria-label="Open photo: Nami by the fence"><img src="assets/ph/nami-fence-800.webp" srcset="assets/ph/nami-fence-800.webp 614w, assets/ph/nami-fence-1600.webp 1228w" sizes="(max-width:760px) 92vw, 10vw" width="1228" height="1600" alt="Nami by the fence" loading="lazy" decoding="async"></button></div>
-    </article>
-    <article class="panel t-gold" id="p2" role="tabpanel" aria-labelledby="t2">
-      <p class="giant" aria-hidden="true">Dualtron</p>
-      <img class="cut" src="assets/cut/ewatts.webp" alt="Dualtron" loading="lazy">
-      <h3>Dualtron</h3><p>Gold deck, E-WATTS sticker.</p>
-      <div class="thumbs"><button type="button" class="ph thumb" data-view="dualtron-kerb" aria-label="Open photo: Dualtron on a kerb"><img src="assets/ph/dualtron-kerb-800.webp" srcset="assets/ph/dualtron-kerb-800.webp 436w, assets/ph/dualtron-kerb-1600.webp 873w" sizes="(max-width:760px) 92vw, 10vw" width="873" height="1600" alt="Dualtron on a kerb" loading="lazy" decoding="async"></button><button type="button" class="ph thumb" data-view="ewatts-side" aria-label="Open photo: Dualtron with a gold deck, side view"><img src="assets/ph/ewatts-side-800.webp" srcset="assets/ph/ewatts-side-800.webp 800w, assets/ph/ewatts-side-1600.webp 1599w" sizes="(max-width:760px) 92vw, 10vw" width="1599" height="1600" alt="Dualtron with a gold deck, side view" loading="lazy" decoding="async"></button><button type="button" class="ph thumb" data-view="ewatts-cliff" aria-label="Open photo: Dualtron above a cliff"><img src="assets/ph/ewatts-cliff-800.webp" srcset="assets/ph/ewatts-cliff-800.webp 800w, assets/ph/ewatts-cliff-1600.webp 1600w" sizes="(max-width:760px) 92vw, 10vw" width="1600" height="1437" alt="Dualtron above a cliff" loading="lazy" decoding="async"></button><button type="button" class="ph thumb" data-view="ewatts-front" aria-label="Open photo: Dualtron from the front"><img src="assets/ph/ewatts-front-800.webp" srcset="assets/ph/ewatts-front-800.webp 623w, assets/ph/ewatts-front-1600.webp 1246w" sizes="(max-width:760px) 92vw, 10vw" width="1246" height="1600" alt="Dualtron from the front" loading="lazy" decoding="async"></button></div>
-    </article>
-    <article class="panel t-red" id="p3" role="tabpanel" aria-labelledby="t3">
-      <p class="giant" aria-hidden="true">Raw</p>
-      <img class="cut" src="assets/cut/red-bar.webp" alt="Bare-metal build" loading="lazy">
-      <h3>Bare-metal build</h3><p>Red arms and heavy phase cables.</p>
-      <div class="thumbs"><button type="button" class="ph thumb" data-view="red-bar" aria-label="Open photo: Bare-metal scooter with heavy phase cables"><img src="assets/ph/red-bar-800.webp" srcset="assets/ph/red-bar-800.webp 609w, assets/ph/red-bar-1600.webp 1218w" sizes="(max-width:760px) 92vw, 10vw" width="1218" height="1600" alt="Bare-metal scooter with heavy phase cables" loading="lazy" decoding="async"></button></div>
-    </article>
-  </div>
+<section class="photos sec" id="photos">
+<h2>From the workbench to the start line</h2>
+<p class="lead">These are the real photos. Tap one to open it.</p>
+<h3>Battery and workshop</h3><ul class="strip" tabindex="0" aria-label="Battery and workshop"><li><button type="button" class="ph tile" data-view="welded-groups" style="--c:#a8b19b;--r:0.816" aria-label="Open photo: Spot-welded cell groups"><picture><source srcset="assets/ph/welded-groups-640.avif 522w, assets/ph/welded-groups-1600.avif 1306w" sizes="(max-width:760px) 75vw, 480px" type="image/avif"><img src="assets/photos/welded-groups.jpg" width="1306" height="1600" alt="Spot-welded cell groups" loading="lazy" decoding="async"></picture></button></li><li><button type="button" class="ph tile" data-view="cells-welder" style="--c:#7d776b;--r:1.316" aria-label="Open photo: Cells next to the spot welder"><picture><source srcset="assets/ph/cells-welder-640.avif 640w, assets/ph/cells-welder-1600.avif 1600w" sizes="(max-width:760px) 75vw, 480px" type="image/avif"><img src="assets/photos/cells-welder.jpg" width="1600" height="1216" alt="Cells next to the spot welder" loading="lazy" decoding="async"></picture></button></li><li><button type="button" class="ph tile" data-view="pack-assembly" style="--c:#7d7d7b;--r:0.390" aria-label="Open photo: The pack in assembly"><picture><source srcset="assets/ph/pack-assembly-640.avif 250w, assets/ph/pack-assembly-1600.avif 624w" sizes="(max-width:760px) 75vw, 480px" type="image/avif"><img src="assets/photos/pack-assembly.jpg" width="624" height="1600" alt="The pack in assembly" loading="lazy" decoding="async"></picture></button></li><li><button type="button" class="ph tile" data-view="nickel-strip" style="--c:#a6a190;--r:0.851" aria-label="Open photo: Nickel strip for welding"><picture><source srcset="assets/ph/nickel-strip-640.avif 545w, assets/ph/nickel-strip-1600.avif 1362w" sizes="(max-width:760px) 75vw, 480px" type="image/avif"><img src="assets/photos/nickel-strip.jpg" width="1362" height="1600" alt="Nickel strip for welding" loading="lazy" decoding="async"></picture></button></li><li><button type="button" class="ph tile" data-view="cell" style="--c:#9e9788;--r:1.337" aria-label="Open photo: A lithium-ion cell"><picture><source srcset="assets/ph/cell-640.avif 640w, assets/ph/cell-1600.avif 1600w" sizes="(max-width:760px) 75vw, 480px" type="image/avif"><img src="assets/photos/cell.jpg" width="1600" height="1197" alt="A lithium-ion cell" loading="lazy" decoding="async"></picture></button></li><li><button type="button" class="ph tile" data-view="shop-1" style="--c:#777b70;--r:0.750" aria-label="Open photo: In front of an e-vehicle workshop"><picture><source srcset="assets/ph/shop-1-640.avif 480w, assets/ph/shop-1-1600.avif 1200w" sizes="(max-width:760px) 75vw, 480px" type="image/avif"><img src="assets/photos/shop-1.jpg" width="1200" height="1600" alt="In front of an e-vehicle workshop" loading="lazy" decoding="async"></picture></button></li><li><button type="button" class="ph tile" data-view="shop-2" style="--c:#7c7f73;--r:0.750" aria-label="Open photo: At the workshop, helmet on the bar"><picture><source srcset="assets/ph/shop-2-640.avif 480w, assets/ph/shop-2-1600.avif 1200w" sizes="(max-width:760px) 75vw, 480px" type="image/avif"><img src="assets/photos/shop-2.jpg" width="1200" height="1600" alt="At the workshop, helmet on the bar" loading="lazy" decoding="async"></picture></button></li><li><button type="button" class="ph tile" data-view="red-bar" style="--c:#aea29a;--r:0.761" aria-label="Open photo: Bare-metal scooter with heavy phase cables"><picture><source srcset="assets/ph/red-bar-640.avif 487w, assets/ph/red-bar-1600.avif 1218w" sizes="(max-width:760px) 75vw, 480px" type="image/avif"><img src="assets/photos/red-bar.jpg" width="1218" height="1600" alt="Bare-metal scooter with heavy phase cables" loading="lazy" decoding="async"></picture></button></li><li><button type="button" class="ph tile" data-view="nami-rear-wheel" style="--c:#8c453e;--r:0.776" aria-label="Open photo: Rear wheel and phase cable"><picture><source srcset="assets/ph/nami-rear-wheel-640.avif 497w, assets/ph/nami-rear-wheel-1600.avif 1242w" sizes="(max-width:760px) 75vw, 480px" type="image/avif"><img src="assets/photos/nami-rear-wheel.jpg" width="1242" height="1600" alt="Rear wheel and phase cable" loading="lazy" decoding="async"></picture></button></li><li><button type="button" class="ph tile" data-view="cockpit-display" style="--c:#8a8888;--r:0.850" aria-label="Open photo: Cockpit with colour display and steering damper"><picture><source srcset="assets/ph/cockpit-display-640.avif 544w, assets/ph/cockpit-display-1600.avif 1360w" sizes="(max-width:760px) 75vw, 480px" type="image/avif"><img src="assets/photos/cockpit-display.jpg" width="1360" height="1600" alt="Cockpit with colour display and steering damper" loading="lazy" decoding="async"></picture></button></li></ul>
+<h3>Test rides</h3><ul class="strip" tabindex="0" aria-label="Test rides"><li><button type="button" class="ph tile" data-view="rider-q5" style="--c:#6a7f83;--r:0.750" aria-label="Open photo: Rider with the yellow-armed race scooter"><picture><source srcset="assets/ph/rider-q5-640.avif 480w, assets/ph/rider-q5-1600.avif 1200w" sizes="(max-width:760px) 75vw, 480px" type="image/avif"><img src="assets/photos/rider-q5.jpg" width="1200" height="1600" alt="Rider with the yellow-armed race scooter" loading="lazy" decoding="async"></picture></button></li><li><button type="button" class="ph tile" data-view="wheelspin-marks" style="--c:#979997;--r:0.750" aria-label="Open photo: Wheelspin marks on gravel"><picture><source srcset="assets/ph/wheelspin-marks-640.avif 480w, assets/ph/wheelspin-marks-1600.avif 1200w" sizes="(max-width:760px) 75vw, 480px" type="image/avif"><img src="assets/photos/wheelspin-marks.jpg" width="1200" height="1600" alt="Wheelspin marks on gravel" loading="lazy" decoding="async"></picture></button></li><li><button type="button" class="ph tile" data-view="riders-track" style="--c:#74807f;--r:0.750" aria-label="Open photo: Two riders on a dirt track"><picture><source srcset="assets/ph/riders-track-640.avif 480w, assets/ph/riders-track-1600.avif 1200w" sizes="(max-width:760px) 75vw, 480px" type="image/avif"><img src="assets/photos/riders-track.jpg" width="1200" height="1600" alt="Two riders on a dirt track" loading="lazy" decoding="async"></picture></button></li><li><button type="button" class="ph tile" data-view="ride-pov-1" style="--c:#6b7a88;--r:0.562" aria-label="Open photo: Riding with an open battery deck"><picture><source srcset="assets/ph/ride-pov-1-640.avif 360w, assets/ph/ride-pov-1-1600.avif 900w" sizes="(max-width:760px) 75vw, 480px" type="image/avif"><img src="assets/photos/ride-pov-1.jpg" width="900" height="1600" alt="Riding with an open battery deck" loading="lazy" decoding="async"></picture></button></li><li><button type="button" class="ph tile" data-view="field-sun" style="--c:#627b86;--r:0.750" aria-label="Open photo: In the field"><picture><source srcset="assets/ph/field-sun-640.avif 480w, assets/ph/field-sun-1600.avif 1200w" sizes="(max-width:760px) 75vw, 480px" type="image/avif"><img src="assets/photos/field-sun.jpg" width="1200" height="1600" alt="In the field" loading="lazy" decoding="async"></picture></button></li><li><button type="button" class="ph tile" data-view="pine-park" style="--c:#6e7a73;--r:0.750" aria-label="Open photo: Pine park"><picture><source srcset="assets/ph/pine-park-640.avif 480w, assets/ph/pine-park-1600.avif 1200w" sizes="(max-width:760px) 75vw, 480px" type="image/avif"><img src="assets/photos/pine-park.jpg" width="1200" height="1600" alt="Pine park" loading="lazy" decoding="async"></picture></button></li><li><button type="button" class="ph tile" data-view="sand-track" style="--c:#7c8b8e;--r:0.750" aria-label="Open photo: On a sand track"><picture><source srcset="assets/ph/sand-track-640.avif 480w, assets/ph/sand-track-1600.avif 1200w" sizes="(max-width:760px) 75vw, 480px" type="image/avif"><img src="assets/photos/sand-track.jpg" width="1200" height="1600" alt="On a sand track" loading="lazy" decoding="async"></picture></button></li><li><button type="button" class="ph tile" data-view="two-scooters" style="--c:#6d8d96;--r:0.750" aria-label="Open photo: Two scooters after a ride"><picture><source srcset="assets/ph/two-scooters-640.avif 480w, assets/ph/two-scooters-1600.avif 1200w" sizes="(max-width:760px) 75vw, 480px" type="image/avif"><img src="assets/photos/two-scooters.jpg" width="1200" height="1600" alt="Two scooters after a ride" loading="lazy" decoding="async"></picture></button></li><li><button type="button" class="ph tile" data-view="ride-pov-3" style="--c:#627480;--r:0.562" aria-label="Open photo: Test ride, seen from the rider"><picture><source srcset="assets/ph/ride-pov-3-640.avif 360w, assets/ph/ride-pov-3-1600.avif 900w" sizes="(max-width:760px) 75vw, 480px" type="image/avif"><img src="assets/photos/ride-pov-3.jpg" width="900" height="1600" alt="Test ride, seen from the rider" loading="lazy" decoding="async"></picture></button></li><li><button type="button" class="ph tile" data-view="field-sunset" style="--c:#7a7a74;--r:0.750" aria-label="Open photo: Field at sunset"><picture><source srcset="assets/ph/field-sunset-640.avif 480w, assets/ph/field-sunset-1600.avif 1200w" sizes="(max-width:760px) 75vw, 480px" type="image/avif"><img src="assets/photos/field-sunset.jpg" width="1200" height="1600" alt="Field at sunset" loading="lazy" decoding="async"></picture></button></li><li><button type="button" class="ph tile" data-view="pine-bench" style="--c:#919185;--r:0.750" aria-label="Open photo: By a bench under a pine"><picture><source srcset="assets/ph/pine-bench-640.avif 480w, assets/ph/pine-bench-1600.avif 1200w" sizes="(max-width:760px) 75vw, 480px" type="image/avif"><img src="assets/photos/pine-bench.jpg" width="1200" height="1600" alt="By a bench under a pine" loading="lazy" decoding="async"></picture></button></li><li><button type="button" class="ph tile" data-view="street-scooter" style="--c:#8b8782;--r:0.773" aria-label="Open photo: On the street"><picture><source srcset="assets/ph/street-scooter-640.avif 495w, assets/ph/street-scooter-1600.avif 1237w" sizes="(max-width:760px) 75vw, 480px" type="image/avif"><img src="assets/photos/street-scooter.jpg" width="1237" height="1600" alt="On the street" loading="lazy" decoding="async"></picture></button></li><li><button type="button" class="ph tile" data-view="sunset-scooter" style="--c:#757477;--r:0.934" aria-label="Open photo: Red sunset and street lamps"><picture><source srcset="assets/ph/sunset-scooter-640.avif 598w, assets/ph/sunset-scooter-1600.avif 1495w" sizes="(max-width:760px) 75vw, 480px" type="image/avif"><img src="assets/photos/sunset-scooter.jpg" width="1495" height="1600" alt="Red sunset and street lamps" loading="lazy" decoding="async"></picture></button></li><li><button type="button" class="ph tile" data-view="sunset-street" style="--c:#937970;--r:0.941" aria-label="Open photo: Sunset over the street"><picture><source srcset="assets/ph/sunset-street-640.avif 602w, assets/ph/sunset-street-1600.avif 1505w" sizes="(max-width:760px) 75vw, 480px" type="image/avif"><img src="assets/photos/sunset-street.jpg" width="1505" height="1600" alt="Sunset over the street" loading="lazy" decoding="async"></picture></button></li><li><button type="button" class="ph tile" data-view="night-voltmeter-1" style="--c:#776b60;--r:0.562" aria-label="Open photo: Night ride: voltmeter at the bar"><picture><source srcset="assets/ph/night-voltmeter-1-640.avif 360w, assets/ph/night-voltmeter-1-1600.avif 900w" sizes="(max-width:760px) 75vw, 480px" type="image/avif"><img src="assets/photos/night-voltmeter-1.jpg" width="900" height="1600" alt="Night ride: voltmeter at the bar" loading="lazy" decoding="async"></picture></button></li><li><button type="button" class="ph tile" data-view="night-voltmeter-2" style="--c:#8d7e71;--r:0.562" aria-label="Open photo: Night ride: cockpit in the dark"><picture><source srcset="assets/ph/night-voltmeter-2-640.avif 360w, assets/ph/night-voltmeter-2-1600.avif 900w" sizes="(max-width:760px) 75vw, 480px" type="image/avif"><img src="assets/photos/night-voltmeter-2.jpg" width="900" height="1600" alt="Night ride: cockpit in the dark" loading="lazy" decoding="async"></picture></button></li><li><button type="button" class="ph tile" data-view="dualtron-night" style="--c:#4f4c4a;--r:0.750" aria-label="Open photo: Night on a granite square"><picture><source srcset="assets/ph/dualtron-night-640.avif 480w, assets/ph/dualtron-night-1600.avif 1200w" sizes="(max-width:760px) 75vw, 480px" type="image/avif"><img src="assets/photos/dualtron-night.jpg" width="1200" height="1600" alt="Night on a granite square" loading="lazy" decoding="async"></picture></button></li><li><button type="button" class="ph tile" data-view="dualtron-lights" style="--c:#76553e;--r:0.750" aria-label="Open photo: Lights on, indoors"><picture><source srcset="assets/ph/dualtron-lights-640.avif 480w, assets/ph/dualtron-lights-1600.avif 1200w" sizes="(max-width:760px) 75vw, 480px" type="image/avif"><img src="assets/photos/dualtron-lights.jpg" width="1200" height="1600" alt="Lights on, indoors" loading="lazy" decoding="async"></picture></button></li></ul>
+<h3>Race</h3><ul class="strip" tabindex="0" aria-label="Race"><li><button type="button" class="ph tile" data-view="rider-043" style="--c:#587e97;--r:0.686" aria-label="Open photo: Race number 043"><picture><source srcset="assets/ph/rider-043-640.avif 439w, assets/ph/rider-043-1600.avif 1097w" sizes="(max-width:760px) 75vw, 480px" type="image/avif"><img src="assets/photos/rider-043.jpg" width="1097" height="1600" alt="Race number 043" loading="lazy" decoding="async"></picture></button></li><li><button type="button" class="ph tile" data-view="start-grid" style="--c:#7d736d;--r:0.784" aria-label="Open photo: Start line, electric unicycles"><picture><source srcset="assets/ph/start-grid-640.avif 502w, assets/ph/start-grid-1600.avif 1255w" sizes="(max-width:760px) 75vw, 480px" type="image/avif"><img src="assets/photos/start-grid.jpg" width="1255" height="1600" alt="Start line, electric unicycles" loading="lazy" decoding="async"></picture></button></li><li><button type="button" class="ph tile" data-view="night-043" style="--c:#625035;--r:0.746" aria-label="Open photo: Scooters at night, number 043"><picture><source srcset="assets/ph/night-043-640.avif 477w, assets/ph/night-043-1600.avif 1193w" sizes="(max-width:760px) 75vw, 480px" type="image/avif"><img src="assets/photos/night-043.jpg" width="1193" height="1600" alt="Scooters at night, number 043" loading="lazy" decoding="async"></picture></button></li><li><button type="button" class="ph tile" data-view="circuit" style="--c:#858d87;--r:0.751" aria-label="Open photo: Kart circuit"><picture><source srcset="assets/ph/circuit-640.avif 480w, assets/ph/circuit-1600.avif 1201w" sizes="(max-width:760px) 75vw, 480px" type="image/avif"><img src="assets/photos/circuit.jpg" width="1201" height="1600" alt="Kart circuit" loading="lazy" decoding="async"></picture></button></li></ul>
+<h3>Scooters of this class</h3><ul class="strip" tabindex="0" aria-label="Scooters of this class"><li><button type="button" class="ph tile" data-view="q5-city" style="--c:#8794a5;--r:0.708" aria-label="Open photo: The race scooter and a helmet in the city"><picture><source srcset="assets/ph/q5-city-640.avif 453w, assets/ph/q5-city-1600.avif 1132w" sizes="(max-width:760px) 75vw, 480px" type="image/avif"><img src="assets/photos/q5-city.jpg" width="1132" height="1600" alt="The race scooter and a helmet in the city" loading="lazy" decoding="async"></picture></button></li><li><button type="button" class="ph tile" data-view="q5-vesc" style="--c:#8a6b6c;--r:0.750" aria-label="Open photo: “VESC” on the deck, two controllers on the stem"><picture><source srcset="assets/ph/q5-vesc-640.avif 480w, assets/ph/q5-vesc-1600.avif 1200w" sizes="(max-width:760px) 75vw, 480px" type="image/avif"><img src="assets/photos/q5-vesc.jpg" width="1200" height="1600" alt="“VESC” on the deck, two controllers on the stem" loading="lazy" decoding="async"></picture></button></li><li><button type="button" class="ph tile" data-view="nami-daylight" style="--c:#7a7c70;--r:1.026" aria-label="Open photo: Nami in daylight"><picture><source srcset="assets/ph/nami-daylight-640.avif 640w, assets/ph/nami-daylight-1600.avif 1600w" sizes="(max-width:760px) 75vw, 480px" type="image/avif"><img src="assets/photos/nami-daylight.jpg" width="1600" height="1560" alt="Nami in daylight" loading="lazy" decoding="async"></picture></button></li><li><button type="button" class="ph tile" data-view="nami-front-1" style="--c:#534236;--r:0.638" aria-label="Open photo: Nami in dry grass"><picture><source srcset="assets/ph/nami-front-1-640.avif 408w, assets/ph/nami-front-1-1600.avif 1021w" sizes="(max-width:760px) 75vw, 480px" type="image/avif"><img src="assets/photos/nami-front-1.jpg" width="1021" height="1600" alt="Nami in dry grass" loading="lazy" decoding="async"></picture></button></li><li><button type="button" class="ph tile" data-view="nami-front-2" style="--c:#5d493c;--r:0.594" aria-label="Open photo: Nami from the front"><picture><source srcset="assets/ph/nami-front-2-640.avif 380w, assets/ph/nami-front-2-1600.avif 951w" sizes="(max-width:760px) 75vw, 480px" type="image/avif"><img src="assets/photos/nami-front-2.jpg" width="951" height="1600" alt="Nami from the front" loading="lazy" decoding="async"></picture></button></li><li><button type="button" class="ph tile" data-view="nami-taillight-wide" style="--c:#6b4f40;--r:0.548" aria-label="Open photo: Nami with the tail light on"><picture><source srcset="assets/ph/nami-taillight-wide-640.avif 351w, assets/ph/nami-taillight-wide-1600.avif 877w" sizes="(max-width:760px) 75vw, 480px" type="image/avif"><img src="assets/photos/nami-taillight-wide.jpg" width="877" height="1600" alt="Nami with the tail light on" loading="lazy" decoding="async"></picture></button></li><li><button type="button" class="ph tile" data-view="nami-taillight" style="--c:#614336;--r:0.834" aria-label="Open photo: Tail light by a wooden fence"><picture><source srcset="assets/ph/nami-taillight-640.avif 534w, assets/ph/nami-taillight-1600.avif 1335w" sizes="(max-width:760px) 75vw, 480px" type="image/avif"><img src="assets/photos/nami-taillight.jpg" width="1335" height="1600" alt="Tail light by a wooden fence" loading="lazy" decoding="async"></picture></button></li><li><button type="button" class="ph tile" data-view="nami-fence" style="--c:#52453c;--r:0.767" aria-label="Open photo: Nami by the fence"><picture><source srcset="assets/ph/nami-fence-640.avif 491w, assets/ph/nami-fence-1600.avif 1228w" sizes="(max-width:760px) 75vw, 480px" type="image/avif"><img src="assets/photos/nami-fence.jpg" width="1228" height="1600" alt="Nami by the fence" loading="lazy" decoding="async"></picture></button></li><li><button type="button" class="ph tile" data-view="dualtron-kerb" style="--c:#5f595e;--r:0.546" aria-label="Open photo: Dualtron on a kerb"><picture><source srcset="assets/ph/dualtron-kerb-640.avif 349w, assets/ph/dualtron-kerb-1600.avif 873w" sizes="(max-width:760px) 75vw, 480px" type="image/avif"><img src="assets/photos/dualtron-kerb.jpg" width="873" height="1600" alt="Dualtron on a kerb" loading="lazy" decoding="async"></picture></button></li><li><button type="button" class="ph tile" data-view="ewatts-side" style="--c:#796d5a;--r:0.999" aria-label="Open photo: Dualtron with a gold deck, side view"><picture><source srcset="assets/ph/ewatts-side-640.avif 640w, assets/ph/ewatts-side-1600.avif 1599w" sizes="(max-width:760px) 75vw, 480px" type="image/avif"><img src="assets/photos/ewatts-side.jpg" width="1599" height="1600" alt="Dualtron with a gold deck, side view" loading="lazy" decoding="async"></picture></button></li><li><button type="button" class="ph tile" data-view="ewatts-cliff" style="--c:#5c5959;--r:1.113" aria-label="Open photo: Dualtron above a cliff"><picture><source srcset="assets/ph/ewatts-cliff-640.avif 640w, assets/ph/ewatts-cliff-1600.avif 1600w" sizes="(max-width:760px) 75vw, 480px" type="image/avif"><img src="assets/photos/ewatts-cliff.jpg" width="1600" height="1437" alt="Dualtron above a cliff" loading="lazy" decoding="async"></picture></button></li><li><button type="button" class="ph tile" data-view="ewatts-front" style="--c:#716f70;--r:0.779" aria-label="Open photo: Dualtron from the front"><picture><source srcset="assets/ph/ewatts-front-640.avif 498w, assets/ph/ewatts-front-1600.avif 1246w" sizes="(max-width:760px) 75vw, 480px" type="image/avif"><img src="assets/photos/ewatts-front.jpg" width="1246" height="1600" alt="Dualtron from the front" loading="lazy" decoding="async"></picture></button></li></ul>
 </section>
-
 <section class="film sec dark" id="film">
-  <h2>The film</h2>
-  <p class="lead">Three minutes with Astra, an animated robot narrator. English voice with English subtitles.</p>
-  <a class="screen" href="assets/video/champion-of-madrid.mp4" data-film>
-    <img src="assets/img/poster.jpg" alt="" loading="lazy" width="1920" height="1080"><span>Play the film</span>
-  </a>
-  <p class="links"><a href="assets/video/champion-of-madrid.mp4" download>Download MP4</a> <a href="assets/video/champion-of-madrid.en.srt" download>Subtitles (.srt)</a></p>
-  <details class="transcript"><summary>Read the transcript</summary><ol><li><b>The job</b> Hi, I&#x27;m Astra. This scooter had one job: to win e-scooter races in Madrid. That takes a hard launch without wheelspin, steady power, and a battery that lasts the whole race. And here is the real machine. It was rebuilt and programmed by tyr26.</li><li><b>Scooters in Spain</b> In Spain, electric scooters are everywhere: on the bridge at sunset, on the street, in the park, even in a hotel room. Some are built purely for speed. And some of them race. A friend of tyr26 wanted in, on his own scooter.</li><li><b>Repairs first</b> But first came repairs. Race scooters live a hard life. Burned power transistors, melted connectors, loose phase wires, tired cells. Each was fixed, one by one.</li><li><b>A new brain</b> Then the scooter got a new brain: a VESC controller, the MKS 75200. Eighty-four volts, two hundred amps continuous, three hundred at peak. And open firmware.</li><li><b>Thicker copper</b> Big current needs thick copper. So the thin wires came out, and heavy silicone cable went in. Less resistance means less heat, less voltage sag, and more power at the wheel.</li><li><b>Built by hand</b> The battery was built by hand. Cells sorted, laid out, and spot welded with nickel strip, group by group. A weld takes milliseconds, so the cells stay cool and every joint stays strong.</li><li><b>The smart BMS</b> Then a smart BMS, wired to the controller straight from the schematics. It watches every cell group and keeps them balanced. Now battery and controller share one live picture of the pack.</li><li><b>Launch control</b> Raw power alone just digs a hole. So tyr26 wrote custom launch control that runs on the controller itself. It ramps the motor current up instead of dumping it all at once. If the wheel spins faster than the current can explain, that is slip. It backs off for a moment, then pushes again. No wheelspin. All the power goes into acceleration.</li><li><b>Live data</b> The rider sees speed and voltage on the bar. And the team sees the battery live: voltage, current, temperature and charge. If the cells get too hot, power steps down, never to zero, so the pilot still reaches the finish. The team can even lower the limit from the pit.</li><li><b>Test, repeat</b> Then test, and test again. On sand and gravel, in the fields, under the pines, and at night in the city. Ride, change one number, ride again.</li><li><b>The numbers</b> The result? Zero to sixty kilometres per hour in two point five two seconds. Zero to one hundred in under five point three seven. On a scooter.</li><li><b>Race day</b> Race day. His friend lines up as number 043. Clean launches, and full power all the way to the finish. He takes prize places.</li><li><b>What it led to</b> And that opened doors. First, orders: more riders and companies asked tyr26 for controller firmware. Second, knowledge: from power electronics to embedded code. Third, his friend signed with a Madrid racing team. Today he races electric unicycles and scooters.</li><li><b>tyr26</b> Hardware, firmware, results. Built by tyr26.</li></ol></details>
+<h2>The film</h2>
+<p class="lead">Three minutes, told by Astra, an animated robot. English voice and subtitles.</p>
+<a class="screen" href="assets/video/film-720.mp4" data-film><img src="assets/img/poster.avif" alt="" loading="lazy" width="1280" height="720"><span>Play the film</span></a>
+<p class="links"><a href="assets/video/film-1080.mp4" download="champion-of-madrid.mp4">Download (1080p)</a><a href="assets/video/film.en.srt" download>Subtitles</a></p>
+<details><summary>Read the transcript</summary><ol class="transcript"><li><b>The job</b> Hi, I&#x27;m Astra. This scooter had one job: to win e-scooter races in Madrid. That takes a hard launch without wheelspin, steady power, and a battery that lasts the whole race. And here is the real machine. It was rebuilt and programmed by tyr26.</li><li><b>Scooters in Spain</b> In Spain, electric scooters are everywhere: on the bridge at sunset, on the street, in the park, even in a hotel room. Some are built purely for speed. And some of them race. A friend of tyr26 wanted in, on his own scooter.</li><li><b>Repairs first</b> But first came repairs. Race scooters live a hard life. Burned power transistors, melted connectors, loose phase wires, tired cells. Each was fixed, one by one.</li><li><b>A new brain</b> Then the scooter got a new brain: a VESC controller, the MKS 75200. Eighty-four volts, two hundred amps continuous, three hundred at peak. And open firmware.</li><li><b>Thicker copper</b> Big current needs thick copper. So the thin wires came out, and heavy silicone cable went in. Less resistance means less heat, less voltage sag, and more power at the wheel.</li><li><b>Built by hand</b> The battery was built by hand. Cells sorted, laid out, and spot welded with nickel strip, group by group. A weld takes milliseconds, so the cells stay cool and every joint stays strong.</li><li><b>The smart BMS</b> Then a smart BMS, wired to the controller straight from the schematics. It watches every cell group and keeps them balanced. Now battery and controller share one live picture of the pack.</li><li><b>Launch control</b> Raw power alone just digs a hole. So tyr26 wrote custom launch control that runs on the controller itself. It ramps the motor current up instead of dumping it all at once. If the wheel spins faster than the current can explain, that is slip. It backs off for a moment, then pushes again. No wheelspin. All the power goes into acceleration.</li><li><b>Live data</b> The rider sees speed and voltage on the bar. And the team sees the battery live: voltage, current, temperature and charge. If the cells get too hot, power steps down, never to zero, so the pilot still reaches the finish. The team can even lower the limit from the pit.</li><li><b>Test, repeat</b> Then test, and test again. On sand and gravel, in the fields, under the pines, and at night in the city. Ride, change one number, ride again.</li><li><b>The numbers</b> The result? Zero to sixty kilometres per hour in two point five two seconds. Zero to one hundred in under five point three seven. On a scooter.</li><li><b>Race day</b> Race day. His friend lines up as number 043. Clean launches, and full power all the way to the finish. He takes prize places.</li><li><b>What it led to</b> And that opened doors. First, orders: more riders and companies asked tyr26 for controller firmware. Second, knowledge: from power electronics to embedded code. Third, his friend signed with a Madrid racing team. Today he races electric unicycles and scooters.</li><li><b>tyr26</b> Hardware, firmware, results. Built by tyr26.</li></ol></details>
 </section>
-
-<section class="after sec light">
-  <h2>What it led to</h2>
-  <ol class="rows">
-    <li><h3>Firmware orders</h3><p>More riders and companies asked me for controller firmware.</p><img src="assets/ph/nami-taillight-800.webp" alt="" loading="lazy"></li>
-    <li><h3>Knowledge</h3><p>I learned a great deal, from power electronics to embedded code.</p><img src="assets/ph/welded-groups-800.webp" alt="" loading="lazy"></li>
-    <li><h3>A racing contract</h3><p>My friend signed with a Madrid racing team. Today he races electric unicycles and e-scooters.</p><img src="assets/ph/start-grid-800.webp" alt="" loading="lazy"></li>
-  </ol>
+<section class="skills sec">
+<h2>What this project shows</h2>
+<ul>
+<li><h3>Embedded firmware</h3><p>Real-time control on a VESC: slip detection, filtered signals, safe fallbacks.</p><a href="https://github.com/tyr2604-cyber/madrid-race-scooter-vesc/tree/main/firmware" aria-label="See it: Embedded firmware">See it</a></li>
+<li><h3>Power electronics</h3><p>Diagnosis and repair of controllers, phase wiring and connectors at race currents.</p><a href="#engineering" aria-label="See it: Power electronics">See it</a></li>
+<li><h3>Battery building</h3><p>Cell layout, spot welding, BMS integration from schematics.</p><a href="#photos" aria-label="See it: Battery building">See it</a></li>
+<li><h3>Working with a user</h3><p>One rider, one clear goal, tested and changed until it worked on the track.</p><a href="#film" aria-label="See it: Working with a user">See it</a></li>
+<li><h3>Documentation</h3><p>Code, simulation, tests and an engineering log in English and German.</p><a href="https://github.com/tyr2604-cyber/madrid-race-scooter-vesc/blob/main/docs/en/engineering-log.md" aria-label="See it: Documentation">See it</a></li>
+</ul>
 </section>
-
 </main>
-
 <footer class="foot">
-  <p class="by">Project, hardware and firmware by tyr26</p>
-  <p class="links"><a href="https://github.com/tyr2604-cyber/madrid-race-scooter-vesc">Source on GitHub</a> <a href="https://github.com/tyr2604-cyber/madrid-race-scooter-vesc/blob/main/docs/en/engineering-log.md">Engineering log</a> <a href="https://github.com/tyr2604-cyber/madrid-race-scooter-vesc/blob/main/LICENSE">MIT license</a> <a href="#main">Back to top</a></p>
-  <p class="note">High-current lithium batteries and modified controllers can cause fire and injury. This is a race build for closed tracks, not a guide for road use.</p>
-  <p class="signature" aria-hidden="true">tyr26</p>
+<h2>Need firmware for your controller?</h2>
+<p class="lead">Tell me which controller, motor and battery you have and what it should do.</p>
+<p class="acts"><a class="btn ink" href="https://github.com/tyr2604-cyber/madrid-race-scooter-vesc/issues/new">Write to me on GitHub</a><a class="btn" href="https://github.com/tyr2604-cyber/madrid-race-scooter-vesc">Open the repository</a></p>
+<p class="signature" aria-hidden="true">tyr26</p>
+<div class="fine">
+<p><b>Project, hardware and firmware by tyr26</b></p><p>Studio pictures of the scooter are 3D renders made from photos; they show the layout, not every detail. All photos in the photo section are real.</p><p>High-current lithium batteries and modified controllers can cause fire and injury. This was built for closed tracks, not for road use.</p>
+<p class="links"><a href="https://github.com/tyr2604-cyber/madrid-race-scooter-vesc/blob/main/docs/en/engineering-log.md">Engineering log</a><a href="https://github.com/tyr2604-cyber/madrid-race-scooter-vesc/blob/main/LICENSE">MIT license</a></p>
+</div>
 </footer>
-
-<dialog class="viewer" aria-label="Open photo">
-  <button type="button" data-close>Close</button>
-  <button type="button" data-step="-1" aria-label="Previous photo">←</button>
-  <figure><img alt=""><figcaption></figcaption></figure>
-  <button type="button" data-step="1" aria-label="Next photo">→</button>
+<dialog class="viewer" aria-label="From the workbench to the start line" data-photos="assets/ph/">
+<button type="button" data-close>Close</button>
+<button type="button" data-step="-1" aria-label="Previous photo"><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8"/></svg></button>
+<figure><img alt=""><figcaption></figcaption></figure>
+<button type="button" data-step="1" aria-label="Next photo"><svg viewBox="0 0 24 24"><path d="M9 4l8 8-8 8"/></svg></button>
 </dialog>
-<dialog class="player" aria-label="The film">
-  <button type="button" data-close>Close</button>
-  <video controls playsinline preload="none" poster="assets/img/poster.jpg">
-    <source src="assets/video/champion-of-madrid.mp4" type="video/mp4">
-    <track kind="subtitles" src="assets/video/champion-of-madrid.en.vtt" srclang="en" label="English">
-  </video>
+<dialog class="player" aria-label="The film" data-video="assets/video/">
+<button type="button" data-close>Close</button>
+<video controls playsinline preload="none" poster="assets/img/poster.avif"><track kind="subtitles" src="assets/video/film.en.vtt" srclang="en" label="English"></video>
 </dialog>
-<script type="application/json" id="photos">[{"id": "rider-043", "caption": "Race number 043"}, {"id": "q5-city", "caption": "The race scooter and a helmet in the city"}, {"id": "q5-vesc", "caption": "“VESC” on the deck, two controllers on the stem"}, {"id": "rider-q5", "caption": "Rider with the yellow-armed race scooter"}, {"id": "wheelspin-marks", "caption": "Wheelspin marks on gravel"}, {"id": "shop-1", "caption": "In front of an e-vehicle workshop"}, {"id": "shop-2", "caption": "At the workshop, helmet on the bar"}, {"id": "cell", "caption": "A lithium-ion cell"}, {"id": "cells-welder", "caption": "Cells next to the spot welder"}, {"id": "nickel-strip", "caption": "Nickel strip for welding"}, {"id": "welded-groups", "caption": "Spot-welded cell groups"}, {"id": "pack-assembly", "caption": "The pack in assembly"}, {"id": "red-bar", "caption": "Bare-metal scooter with heavy phase cables"}, {"id": "nami-rear-wheel", "caption": "Rear wheel and phase cable"}, {"id": "cockpit-display", "caption": "Cockpit with colour display and steering damper"}, {"id": "night-voltmeter-1", "caption": "Night ride: voltmeter at the bar"}, {"id": "night-voltmeter-2", "caption": "Night ride: cockpit in the dark"}, {"id": "dualtron-night", "caption": "Night on a granite square"}, {"id": "dualtron-lights", "caption": "Lights on, indoors"}, {"id": "sunset-scooter", "caption": "Red sunset and street lamps"}, {"id": "sunset-street", "caption": "Sunset over the street"}, {"id": "sand-track", "caption": "On a sand track"}, {"id": "street-scooter", "caption": "On the street"}, {"id": "field-sun", "caption": "In the field"}, {"id": "pine-park", "caption": "Pine park"}, {"id": "riders-track", "caption": "Two riders on a dirt track"}, {"id": "two-scooters", "caption": "Two scooters after a ride"}, {"id": "ride-pov-1", "caption": "Riding with an open battery deck"}, {"id": "ride-pov-3", "caption": "Test ride, seen from the rider"}, {"id": "field-sunset", "caption": "Field at sunset"}, {"id": "pine-bench", "caption": "By a bench under a pine"}, {"id": "night-043", "caption": "Scooters at night, number 043"}, {"id": "start-grid", "caption": "Start line, electric unicycles"}, {"id": "circuit", "caption": "Kart circuit"}, {"id": "nami-daylight", "caption": "Nami in daylight"}, {"id": "nami-front-1", "caption": "Nami in dry grass"}, {"id": "nami-front-2", "caption": "Nami from the front"}, {"id": "nami-taillight-wide", "caption": "Nami with the tail light on"}, {"id": "nami-taillight", "caption": "Tail light by a wooden fence"}, {"id": "nami-fence", "caption": "Nami by the fence"}, {"id": "dualtron-kerb", "caption": "Dualtron on a kerb"}, {"id": "ewatts-side", "caption": "Dualtron with a gold deck, side view"}, {"id": "ewatts-cliff", "caption": "Dualtron above a cliff"}, {"id": "ewatts-front", "caption": "Dualtron from the front"}]</script>
-<script type="module" src="assets/js/main.js"></script>
+<script type="module" src="assets/js/main.js?v=712d4e44d8" data-sw="sw.js"></script>
 </body>
 </html>

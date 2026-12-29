@@ -1,6 +1,8 @@
+import { $ } from '../core.js';
+
 export function menu() {
-  const button = document.querySelector('.menu-btn');
-  const nav = document.getElementById('menu');
+  const button = $('.menu-btn');
+  const nav = $('#menu');
   if (!button || !nav) return;
   const set = (open) => {
     button.setAttribute('aria-expanded', String(open));

@@ -16,6 +16,10 @@ Two LispBM modules for the VESC-based **MKS ESC 75200** document the control app
 
 VESC runs one LispBM program at a time. Each module therefore starts its own thread with `(spawn …)` instead of blocking in a top-level loop, so the two files can simply be concatenated.
 
+## Try it without a scooter
+
+`python tools/launch_model.py` simulates a start with these constants, and the [configurator](https://tyr2604-cyber.github.io/madrid-race-scooter-vesc/#use) writes your own values into `race.lisp`.
+
 ## Launch logic
 
 ```mermaid
@@ -50,7 +54,7 @@ stateDiagram-v2
 | 20 | f32 | state of charge (0–1) |
 | 24 | f32 | applied power scale (0–1) |
 
-All measurement fields are `-1.0` while BMS data is missing. Remote command (app → controller): **1 byte**, `0…100` = power cap in percent (clamped to the floor, expires after 30 s).
+All measurement fields are `-1.0` while BMS data is missing. `tools/telemetry.py` decodes the frames. Remote command (app → controller): **1 byte**, `0…100` = power cap in percent (clamped to the floor, expires after 30 s).
 
 ## Requirements
 

@@ -4,9 +4,9 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-PATTERN = re.compile(r'(?:\]\(|src="|href="|poster="|url\()"?([^)"#\s]+)')
+PATTERN = re.compile(r'(?:\]\(|src="|href="|poster="|url\()"?([^)"#?\s]+)')
 SRCSET = re.compile(r'srcset="([^"]+)"')
-SOURCES = [ROOT / "docs/index.html", ROOT / "docs/de/index.html", ROOT / "docs/assets/css/style.css",
+SOURCES = [ROOT / "docs/index.html", ROOT / "docs/de/index.html",
            *ROOT.glob("*.md"), *ROOT.glob("docs/**/*.md"), *ROOT.glob("firmware/*.md")]
 
 

@@ -11,7 +11,9 @@ flowchart LR
     end
     BG -- telemetry frame --> PIT[Team / phone]
     PIT -- remote power cap --> BG
-    LOGS[(speed logs)] --> AT[tools/accel_timer.py] --> RES[0–60 · 0–100]
+    BG -- 28-byte frames --> TEL[tools/telemetry.py]
+    LC -- constants --> SIM[tools/launch_model.py]
+    LOGS[(speed logs)] --> AT[tools/accel_timer.py]
     subgraph Docs
       STR[scripts/site/strings.py<br/>EN + DE text] --> BUILD[scripts/build_site.py]
       FW[firmware/vesc/*.lisp] --> BUILD
@@ -32,23 +34,26 @@ Each module runs in its own LispBM thread (`spawn`), so a slow message handler c
 
 ## Tools and checks
 
-- `tools/accel_timer.py` — pure functions, unit-tested (`tests/`): turns a speed log into 0–60 / 0–100 times, interpolating between samples.
-- CI (`.github/workflows/ci.yml`): ruff · pytest · Lisp parenthesis balance · generated firmware up to date · EN/DE keys complete · generated page up to date · JavaScript parses · every local link resolves.
+- `tools/launch_model.py`: one-dimensional launch simulation with the control step ported from the firmware. `tools/lisp_params.py` reads the constants from the `.lisp` file, so firmware, simulation and page cannot drift apart.
+- `tools/telemetry.py`: decodes the telemetry frames and builds the remote power command.
+- `tools/accel_timer.py`: turns a speed log into 0-60 / 0-100 times, interpolating between samples.
+- `tests/`: unit tests for the tools; `test_page_js.py` checks that the JavaScript simulation gives the same result as the Python one and that the configurator only changes the intended lines.
+- CI (`.github/workflows/ci.yml`): lint, tests, Lisp parenthesis balance, generated firmware and pages up to date, EN/DE keys complete, JavaScript parses, every local link resolves.
 
 ## Project page (`docs/`)
 
-Two static HTML pages generated from one template and one bilingual string table. No libraries, no tracking, no external requests.
+Static HTML, generated from one template and one bilingual string table. No libraries, no tracking, no external requests.
 
 | File | Responsibility |
 |---|---|
-| `js/main.js` | Boots the features; each one does nothing if its markup is missing |
-| `js/features/menu.js` | Menu on small screens |
-| `js/features/viewer.js` | Full-screen photo viewer: buttons, keys, swipe |
-| `js/features/player.js` | Film overlay; the video loads only when asked |
-| `js/features/launch.js` | Replays 0–60 and 0–100 km/h in real time |
-| `js/features/launch-sim.js` | Simplified model of the launch-control logic |
-| `js/features/heat.js` | The firmware's derating formula on a slider |
-| `js/features/strip.js`, `machines.js` | Photo strip arrows and scooter carousel |
-| `js/features/words.js` | Statement text darkens while scrolling |
+| `js/main.js`, `js/core.js` | Start the features; shared helpers |
+| `js/features/stage.js` | Scroll-driven 3D sequence on a canvas; frames load coarse to fine |
+| `js/features/launch.js` | Replays 0-60 and 0-100 km/h in real time |
+| `js/features/launch-model.js` | JavaScript port of `tools/launch_model.py` |
+| `js/features/simulator.js` | Two scooters and a speed chart driven by the model |
+| `js/features/configurator.js` | Writes slider values into a downloaded `race.lisp` |
+| `js/features/viewer.js`, `player.js`, `menu.js` | Photo viewer, film overlay, phone menu |
 
-Without JavaScript every text, photo, the code and the film link remain; with `prefers-reduced-motion` nothing moves by itself.
+**Speed budget.** CSS is inlined, the only font is a 33 KB subset, images are AVIF with a plain-colour placeholder, and everything below the first screen loads lazily. On data-saver, 2G and 3G the sequence loads 9 frames instead of all and the film starts in 480p. `sw.js` keeps pages and assets for offline use; video is never cached.
+
+**Fallbacks.** Without JavaScript or with `prefers-reduced-motion` the page is a normal document: nothing is pinned and all text, photos, code and the film link remain. Scroll-driven CSS animations and view transitions are extras for browsers that support them.

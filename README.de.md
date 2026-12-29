@@ -1,105 +1,76 @@
-<div align="center">
-
-[🇬🇧 English](README.md) · **🇩🇪 Deutsch**
+[English](README.md) · **Deutsch**
 
 # Champion of Madrid
 
-### Firmware, Verkabelung und Akku eines Renn-E-Scooters in Madrid
+Ein Renn-E-Scooter in Madrid: Ich habe die Controller-Firmware geschrieben, die Kabel erneuert, den Akku geschweißt und die Live-Überwachung des Akkus angeschlossen.
 
-**Gebaut und programmiert von tyr26**
-
-[**Projektseite**](https://tyr2604-cyber.github.io/madrid-race-scooter-vesc/de/) · [**Film (3:17)**](docs/assets/video/champion-of-madrid.mp4) · [**Engineering-Log**](docs/de/engineering-log.md)
+Gebaut und programmiert von **tyr26** · [**Projektseite**](https://tyr2604-cyber.github.io/madrid-race-scooter-vesc/de/) · [**Film, 3 min**](https://tyr2604-cyber.github.io/madrid-race-scooter-vesc/de/#film) · [**Simulator**](https://tyr2604-cyber.github.io/madrid-race-scooter-vesc/de/#simulator) · [**Engineering-Log**](docs/de/engineering-log.md)
 
 [![CI](https://github.com/tyr2604-cyber/madrid-race-scooter-vesc/actions/workflows/ci.yml/badge.svg)](https://github.com/tyr2604-cyber/madrid-race-scooter-vesc/actions/workflows/ci.yml)
 
-<a href="docs/assets/video/champion-of-madrid.mp4"><img src="docs/assets/img/poster.jpg" width="860" alt="Champion of Madrid, Film (3:17)" /></a>
+<a href="https://tyr2604-cyber.github.io/madrid-race-scooter-vesc/de/"><img src="docs/assets/img/scooter-render.jpg" width="100%" alt="3D-Rendering, modelliert nach Fotos des echten Scooters" /></a>
 
-</div>
+<sub>3D-Rendering, modelliert nach Fotos des echten Scooters</sub>
 
-Ein Freund von mir wollte in Madrid E-Scooter-Rennen fahren. Ich habe die komplette Firmware für seinen VESC-Controller geschrieben, die Kabel durch bessere ersetzt, den Akku punktgeschweißt und das BMS nach Schaltplan mit dem Controller verbunden.
+## Überblick
 
-## Ergebnisse
-
-| Messgröße | Ergebnis |
+| | |
 |---|---|
-| 0 → 60 km/h | **2,52 s** |
-| 0 → 100 km/h | **unter 5,37 s** |
-| Startnummer 043 | Podestplätze |
+| **Ziel** | Beim Start Zeit gewinnen, volle Leistung bis ins Ziel, den Fahrer nie stehen lassen |
+| **Meine Rolle** | Alles Elektrische: Firmware, Reparaturen, Kabel, Akku, Akkuüberwachung. Mein Freund fährt |
+| **Ergebnis** | 0 auf 60 km/h in **2,52 s**, 0 auf 100 km/h in **unter 5,37 s**; Startnummer 043 kam auf **Podestplätze** |
+| **Was folgte** | Viele Aufträge für Controller-Firmware; für meinen Freund ein Vertrag bei einem Madrider Rennteam |
+| **Werkzeuge** | VESC, LispBM auf STM32F405, Python, Punktschweißen, Löten, Schaltpläne |
 
-## Was ich gebaut habe
+## Probleme und Lösungen
 
-| Teil | Was gemacht wurde |
-|---|---|
-| **Zuerst Reparaturen** | Typische Defekte einzeln behoben: durchgebrannte Leistungstransistoren, geschmolzene Stecker, lose Phasenkabel, müde Zellen |
-| **Controller** | VESC-basierter MKS ESC 75200 (laut Datenblatt 84 V / 20S, 200 A dauerhaft, 300 A Spitze) |
-| **Verkabelung** | Dünne Leitungen durch dickes Silikonkabel ersetzt |
-| **Akku** | Von Hand gebaut: Zellen ausgelegt und mit Nickelband punktgeschweißt |
-| **BMS-Anbindung** | Smart-BMS nach Schaltplan mit dem Controller verbunden |
-| **Launch Control** | LispBM auf dem Controller: Stromrampe, Schlupferkennung, Erholung. Harter Start ohne durchdrehendes Rad |
-| **Akkuschutz** | Live-Daten für das Team; wird der Akku zu heiß, wird die Leistung begrenzt, damit der Fahrer ins Ziel kommt |
+| Problem | Was ich getan habe | Wo |
+|---|---|---|
+| Das Rad dreht beim Start durch | Launch Control: Stromrampe, Schlupferkennung aus gefilterter Radbeschleunigung, kurze Rücknahme, Erholung | [`launch_control.lisp`](firmware/vesc/launch_control.lisp) |
+| Der Akku überhitzt vor dem Ziel | Schrittweise weniger Leistung über 50 °C, nie unter 40 %; festes sicheres Limit ohne Akkudaten | [`bms_guard.lisp`](firmware/vesc/bms_guard.lisp) |
+| Dünne Kabel kosten Leistung | Reparaturen, dickeres Silikonkabel, punktgeschweißter Akku mit Nickelband | [Engineering-Log](docs/de/engineering-log.md) |
+| Das Team fährt blind | BMS nach Schaltplan verbunden; Telemetrie mit 10 Hz; Leistungslimit aus der Box | [Telemetrierahmen](firmware/README.md#telemetry-frame-bms_guardlisp-10-hz) |
 
-## Der Renn-Scooter
+## Selbst nutzen
 
-Ein ICe Q5 mit gelben Schwingen und dem Schriftzug „VESC“ auf dem Trittbrett.
+1. Im [Konfigurator](https://tyr2604-cyber.github.io/madrid-race-scooter-vesc/de/#use) die Limits einstellen und `race.lisp` herunterladen oder [`firmware/vesc/race.lisp`](firmware/vesc/race.lisp) nehmen.
+2. In VESC Tool (Firmware 7.01 oder neuer) den Reiter LispBM öffnen und die Datei hochladen.
+3. Rad anheben, prüfen, ob die Limits reagieren, dann auf abgesperrter Strecke immer nur einen Wert abstimmen. [Alle Parameter](firmware/README.md)
 
-<img src="docs/assets/photos/q5-vesc.jpg" width="32%" alt="„VESC“ auf dem Trittbrett, zwei Controller am Lenkschaft" /> <img src="docs/assets/photos/rider-q5.jpg" width="32%" alt="Fahrer mit dem Renn-Scooter mit gelben Schwingen" /> <img src="docs/assets/photos/q5-city.jpg" width="32%" alt="Der Renn-Scooter mit Helm in der Stadt" />
+> Die Firmware-Dateien sind eine dokumentierte Referenzimplementierung des Ansatzes. Jeder Schwellenwert muss am echten Fahrzeug abgestimmt werden. Falsche Limits können zu Stürzen oder Akkubränden führen.
 
-## Ein von Hand gebauter Akku
-
-<img src="docs/assets/photos/cell.jpg" width="19%" alt="Eine Lithium-Ionen-Zelle" /> <img src="docs/assets/photos/cells-welder.jpg" width="19%" alt="Zellen neben dem Punktschweißgerät" /> <img src="docs/assets/photos/nickel-strip.jpg" width="19%" alt="Nickelband zum Schweißen" /> <img src="docs/assets/photos/welded-groups.jpg" width="19%" alt="Punktgeschweißte Zellgruppen" /> <img src="docs/assets/photos/pack-assembly.jpg" width="19%" alt="Der Akku in der Montage" />
-
-## Firmware
-
-Zwei LispBM-Module laufen auf dem VESC. [`race.lisp`](firmware/vesc/race.lisp) fasst sie zu dem einen Programm zusammen, das VESC Tool hochlädt.
-
-- [`launch_control.lisp`](firmware/vesc/launch_control.lisp): fährt das Motorstromlimit als Rampe hoch, wertet zu schnelle Radbeschleunigung als Schlupf, nimmt zurück und fährt wieder hoch.
-- [`bms_guard.lisp`](firmware/vesc/bms_guard.lisp): Telemetrie mit 10 Hz, lineares Derating von `T_warn` bis zur 40-%-Untergrenze bei `T_max`, Limit aus der Box, festes sicheres Limit ohne BMS-Daten.
-
-> Die Firmware-Dateien sind eine dokumentierte Referenzimplementierung des Ansatzes. Jeder Schwellenwert muss am echten Fahrzeug abgestimmt werden. Nur auf abgesperrter Strecke.
-
-## Renntag
-
-Mein Freund fuhr mit der Startnummer 043 und kam auf Podestplätze.
-
-<img src="docs/assets/photos/rider-043.jpg" width="32%" alt="Startnummer 043" /> <img src="docs/assets/photos/night-043.jpg" width="32%" alt="Scooter bei Nacht, Nummer 043" /> <img src="docs/assets/photos/start-grid.jpg" width="32%" alt="Startlinie, Elektro-Einräder" />
-
-## Was daraus wurde
-
-1. Viele Aufträge für Controller-Firmware von Fahrern und Firmen.
-2. Ich habe viel gelernt, von der Leistungselektronik bis zum Embedded-Code.
-3. Mein Freund hat bei einem Madrider Rennteam unterschrieben und fährt heute Rennen auf Elektro-Einrädern und E-Scootern.
-
-## Weitere Maschinen dieser Klasse
-
-Starke Scooter aus derselben Szene.
-
-<img src="docs/assets/photos/nami-front-1.jpg" width="24%" alt="Nami im trockenen Gras" /> <img src="docs/assets/photos/ewatts-side.jpg" width="24%" alt="Dualtron mit goldenem Deck, Seitenansicht" /> <img src="docs/assets/photos/red-bar.jpg" width="24%" alt="Scooter in blankem Metall mit dicken Phasenkabeln" /> <img src="docs/assets/photos/dualtron-kerb.jpg" width="24%" alt="Dualtron am Bordstein" />
-
-## Der Film
-
-Drei Minuten mit Astra, einer animierten Roboter-Erzählerin: synthetische englische Stimme, englische Untertitel, erzeugte Musik. [MP4](docs/assets/video/champion-of-madrid.mp4) · [Untertitel](docs/assets/video/champion-of-madrid.en.srt) · [Storyboard](docs/video/storyboard.md)
-
-## Lokal ausführen
+## Werkzeuge im Repository
 
 ```bash
 pip install -r requirements-dev.txt
+python tools/launch_model.py --surface gravel   # Start mit und ohne Launch Control simulieren
+python tools/telemetry.py capture.bin           # Telemetrierahmen in CSV umwandeln
+python tools/accel_timer.py --help              # 0-60 und 0-100 km/h aus einem Speed-Log
 pytest -q
-python scripts/build_firmware.py
-python scripts/build_site.py
-python -m http.server -d docs 8000
 ```
 
-## Repository
+Die Simulation liest ihre Konstanten direkt aus der Firmware-Datei. Sie vergleicht Strategien und ist keine Messung am Renn-Scooter.
+
+## Echte Fotos
+
+<img src="docs/assets/photos/rider-043.jpg" width="24%" alt="Startnummer 043" /> <img src="docs/assets/photos/q5-vesc.jpg" width="24%" alt="„VESC“ auf dem Trittbrett, zwei Controller am Lenkschaft" /> <img src="docs/assets/photos/rider-q5.jpg" width="24%" alt="Fahrer mit dem Renn-Scooter mit gelben Schwingen" /> <img src="docs/assets/photos/start-grid.jpg" width="24%" alt="Startlinie, Elektro-Einräder" />
+
+<img src="docs/assets/photos/cells-welder.jpg" width="24%" alt="Zellen neben dem Punktschweißgerät" /> <img src="docs/assets/photos/nickel-strip.jpg" width="24%" alt="Nickelband zum Schweißen" /> <img src="docs/assets/photos/welded-groups.jpg" width="24%" alt="Punktgeschweißte Zellgruppen" /> <img src="docs/assets/photos/pack-assembly.jpg" width="24%" alt="Der Akku in der Montage" />
+
+## Aufbau des Repositorys
 
 ```text
-docs/          project page (EN at /, DE at /de/), photos, film, engineering logs
-firmware/      VESC LispBM modules and tuning notes
-scripts/       page and firmware builders, CI checks
-tools/, tests/ acceleration timer and its tests
+firmware/      LispBM modules for the VESC, parameters explained
+tools/         launch simulation, telemetry decoder, acceleration timer
+tests/         tests for the tools
+scripts/       builders for the page and race.lisp, CI checks
+docs/          project page (EN /, DE /de/), film, photos, engineering logs
 ```
 
 [ARCHITECTURE.md](ARCHITECTURE.md) · [CHANGELOG.md](CHANGELOG.md) · [THIRD_PARTY.md](THIRD_PARTY.md)
 
-## Autor
+## Kontakt
 
-Projekt, Hardware und Firmware: **tyr26**. Code unter MIT-Lizenz; Fotos, Film und Texte © tyr26.
+Firmware für deinen Controller? [Issue öffnen](https://github.com/tyr2604-cyber/madrid-race-scooter-vesc/issues/new) und Controller, Motor und Akku nennen.
+
+Code unter [MIT-Lizenz](LICENSE); Fotos, Renderings, Film und Texte © tyr26.

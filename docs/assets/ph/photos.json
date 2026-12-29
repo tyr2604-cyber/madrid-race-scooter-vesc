@@ -1,0 +1,310 @@
+{
+"cell": {
+"size": [
+1600,
+1197
+],
+"color": "#9e9788"
+},
+"cells-welder": {
+"size": [
+1600,
+1216
+],
+"color": "#7d776b"
+},
+"circuit": {
+"size": [
+1201,
+1600
+],
+"color": "#858d87"
+},
+"cockpit-display": {
+"size": [
+1360,
+1600
+],
+"color": "#8a8888"
+},
+"dualtron-kerb": {
+"size": [
+873,
+1600
+],
+"color": "#5f595e"
+},
+"dualtron-lights": {
+"size": [
+1200,
+1600
+],
+"color": "#76553e"
+},
+"dualtron-night": {
+"size": [
+1200,
+1600
+],
+"color": "#4f4c4a"
+},
+"ewatts-cliff": {
+"size": [
+1600,
+1437
+],
+"color": "#5c5959"
+},
+"ewatts-front": {
+"size": [
+1246,
+1600
+],
+"color": "#716f70"
+},
+"ewatts-side": {
+"size": [
+1599,
+1600
+],
+"color": "#796d5a"
+},
+"field-sun": {
+"size": [
+1200,
+1600
+],
+"color": "#627b86"
+},
+"field-sunset": {
+"size": [
+1200,
+1600
+],
+"color": "#7a7a74"
+},
+"nami-daylight": {
+"size": [
+1600,
+1560
+],
+"color": "#7a7c70"
+},
+"nami-fence": {
+"size": [
+1228,
+1600
+],
+"color": "#52453c"
+},
+"nami-front-1": {
+"size": [
+1021,
+1600
+],
+"color": "#534236"
+},
+"nami-front-2": {
+"size": [
+951,
+1600
+],
+"color": "#5d493c"
+},
+"nami-rear-wheel": {
+"size": [
+1242,
+1600
+],
+"color": "#8c453e"
+},
+"nami-taillight-wide": {
+"size": [
+877,
+1600
+],
+"color": "#6b4f40"
+},
+"nami-taillight": {
+"size": [
+1335,
+1600
+],
+"color": "#614336"
+},
+"nickel-strip": {
+"size": [
+1362,
+1600
+],
+"color": "#a6a190"
+},
+"night-043": {
+"size": [
+1193,
+1600
+],
+"color": "#625035"
+},
+"night-voltmeter-1": {
+"size": [
+900,
+1600
+],
+"color": "#776b60"
+},
+"night-voltmeter-2": {
+"size": [
+900,
+1600
+],
+"color": "#8d7e71"
+},
+"pack-assembly": {
+"size": [
+624,
+1600
+],
+"color": "#7d7d7b"
+},
+"pine-bench": {
+"size": [
+1200,
+1600
+],
+"color": "#919185"
+},
+"pine-park": {
+"size": [
+1200,
+1600
+],
+"color": "#6e7a73"
+},
+"q5-city": {
+"size": [
+1132,
+1600
+],
+"color": "#8794a5"
+},
+"q5-vesc": {
+"size": [
+1200,
+1600
+],
+"color": "#8a6b6c"
+},
+"red-bar": {
+"size": [
+1218,
+1600
+],
+"color": "#aea29a"
+},
+"ride-pov-1": {
+"size": [
+900,
+1600
+],
+"color": "#6b7a88"
+},
+"ride-pov-3": {
+"size": [
+900,
+1600
+],
+"color": "#627480"
+},
+"rider-043": {
+"size": [
+1097,
+1600
+],
+"color": "#587e97"
+},
+"rider-q5": {
+"size": [
+1200,
+1600
+],
+"color": "#6a7f83"
+},
+"riders-track": {
+"size": [
+1200,
+1600
+],
+"color": "#74807f"
+},
+"sand-track": {
+"size": [
+1200,
+1600
+],
+"color": "#7c8b8e"
+},
+"shop-1": {
+"size": [
+1200,
+1600
+],
+"color": "#777b70"
+},
+"shop-2": {
+"size": [
+1200,
+1600
+],
+"color": "#7c7f73"
+},
+"start-grid": {
+"size": [
+1255,
+1600
+],
+"color": "#7d736d"
+},
+"street-scooter": {
+"size": [
+1237,
+1600
+],
+"color": "#8b8782"
+},
+"sunset-scooter": {
+"size": [
+1495,
+1600
+],
+"color": "#757477"
+},
+"sunset-street": {
+"size": [
+1505,
+1600
+],
+"color": "#937970"
+},
+"two-scooters": {
+"size": [
+1200,
+1600
+],
+"color": "#6d8d96"
+},
+"welded-groups": {
+"size": [
+1306,
+1600
+],
+"color": "#a8b19b"
+},
+"wheelspin-marks": {
+"size": [
+1200,
+1600
+],
+"color": "#979997"
+}
+}

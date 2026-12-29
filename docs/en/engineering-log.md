@@ -46,6 +46,17 @@ At standstill the motor can make more torque than the tyre can transfer. `launch
 
 <img src="../assets/photos/wheelspin-marks.jpg" width="32%" alt="Wheelspin marks on gravel" />
 
+### Checking the idea on the desk
+
+`tools/launch_model.py` runs the same control step against a simple model of scooter, wheel and tyre. The values of the vehicle are assumptions, so only the comparison counts:
+
+| Surface | Launch control: 0-60 km/h, wheelspin | Full current at once: 0-60 km/h, wheelspin |
+|---|---|---|
+| Asphalt | 2.40 s, 0.00 s | 2.64 s, 2.61 s |
+| Gravel | 3.97 s, 0.21 s | 4.36 s, 4.35 s |
+
+The model also shows a weak spot: at the exit speed the limit jumps back to 100 %. On gravel this makes the wheel spin again for a moment. A ramp instead of the jump would be the next improvement to test.
+
 ## Live data and protection
 
 `bms_guard.lisp` sends a telemetry frame at 10 Hz and derates linearly between `T_warn` and `T_max` down to 40 %. A sudden cut at speed would be dangerous and would end the race. If BMS data goes stale, a fixed conservative limit applies: missing data reads as zeros and must not be trusted.

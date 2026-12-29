@@ -46,6 +46,17 @@ Im Stand kann der Motor mehr Drehmoment liefern, als der Reifen überträgt. `la
 
 <img src="../assets/photos/wheelspin-marks.jpg" width="32%" alt="Spuren eines durchdrehenden Rads im Schotter" />
 
+### Prüfung der Idee am Schreibtisch
+
+`tools/launch_model.py` lässt denselben Regelschritt gegen ein einfaches Modell von Scooter, Rad und Reifen laufen. Die Fahrzeugwerte sind Annahmen, deshalb zählt nur der Vergleich:
+
+| Untergrund | Launch Control: 0-60 km/h, Durchdrehen | Sofort voller Strom: 0-60 km/h, Durchdrehen |
+|---|---|---|
+| Asphalt | 2,40 s, 0,00 s | 2,64 s, 2,61 s |
+| Schotter | 3,97 s, 0,21 s | 4,36 s, 4,35 s |
+
+Das Modell zeigt auch eine Schwachstelle: Bei der Endgeschwindigkeit des Starts springt das Limit zurück auf 100 %. Auf Schotter dreht das Rad dadurch kurz wieder durch. Eine Rampe statt des Sprungs wäre die nächste Verbesserung, die zu testen ist.
+
 ## Live-Daten und Schutz
 
 `bms_guard.lisp` sendet Telemetrie mit 10 Hz und reduziert zwischen `T_warn` und `T_max` linear bis auf 40 %. Ein plötzliches Abschalten bei Tempo wäre gefährlich und das Ende des Rennens. Veralten die BMS-Daten, gilt ein festes vorsichtiges Limit: Fehlende Daten erscheinen als Nullen und dürfen nicht als echt gelten.

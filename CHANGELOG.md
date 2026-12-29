@@ -1,5 +1,15 @@
 # Changelog
 
+## 5.0.0 (2026-12-29)
+The project is now a case study that others can use.
+- **3D scooter:** a detailed model built from photos of the real scooter replaces the drawing. It comes apart while scrolling and opens the film. Renders are labelled as renders.
+- **Page:** rewritten around goal, role, problems, solutions and results. The first screen needs about 100 KB; images are AVIF, the page works offline after the first visit.
+- **Simulator:** launch control against full current, with the constants of the firmware. Python version in `tools/launch_model.py`.
+- **Configurator:** set your own limits and download `race.lisp`.
+- **Tools:** `tools/telemetry.py` decodes the 28-byte telemetry frames; tests for both tools.
+- **Film:** new opening, title and end card; 720p and 480p versions for phones and slow connections.
+- Firmware logic unchanged.
+
 ## 4.0.0 — 2026-12-27
 Rebuilt by tyr26 around new photos.
 - **What did not work before:** the first screen showed a controller instead of the scooter; a zoom effect turned into huge pixels; build photos were hidden behind arrows; counters showed wrong numbers while running; the phone layout had no menu; animation libraries weighed about 260 KB; the story attributed parts of another scooter to the race scooter and claimed timing logs that were never part of the project.

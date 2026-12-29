@@ -1,4 +1,6 @@
-// Replays the measured launch in real time: 0 -> 60 km/h at 2.52 s, 100 km/h at 5.37 s.
+// Replays the launch in real time: 60 km/h after 2.52 s, 100 km/h after 5.37 s.
+import { $, $$ } from '../core.js';
+
 const POINTS = [[0, 0], [2.52, 60], [5.37, 100]];
 
 function speedAt(t) {
@@ -11,29 +13,29 @@ function speedAt(t) {
 }
 
 export function launch() {
-  const root = document.querySelector('[data-launch]');
+  const root = $('[data-launch]');
   if (!root) return;
-  const button = root.querySelector('[data-run]');
-  const output = root.querySelector('[data-speed]');
-  const bar = root.querySelector('[data-bar]');
-  const marks = root.querySelectorAll('[data-mark]');
+  const button = $('[data-run]', root);
+  const output = $('[data-speed]', root);
+  const bar = $('[data-bar]', root);
+  const marks = $$('[data-mark]', root);
 
   const paint = (speed) => {
     output.textContent = Math.floor(speed);
     bar.style.transform = `scaleX(${speed / 100})`;
-    marks.forEach((m) => m.classList.toggle('hit', speed >= Number(m.dataset.mark)));
+    marks.forEach((mark) => mark.classList.toggle('hit', speed >= Number(mark.dataset.mark)));
   };
 
   button.addEventListener('click', () => {
     button.disabled = true;
     const start = performance.now();
     const frame = (now) => {
-      const t = (now - start) / 1000;
+      const t = Math.max(0, now - start) / 1000;
       paint(speedAt(t));
-      if (t < POINTS[2][0]) requestAnimationFrame(frame);
-      else { button.disabled = false; button.textContent = root.dataset.again; }
+      if (t < POINTS[2][0]) { requestAnimationFrame(frame); return; }
+      button.disabled = false;
+      button.textContent = root.dataset.again;
     };
     requestAnimationFrame(frame);
   });
-  paint(0);
 }

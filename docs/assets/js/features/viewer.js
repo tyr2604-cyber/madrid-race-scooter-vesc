@@ -1,26 +1,43 @@
-// Full-screen photo viewer: arrows, swipe and keyboard over every photo of the project.
+// Full-screen photo viewer: buttons, arrow keys and swipe. The tapped photo grows into the viewer.
+import { $, $$, reducedMotion, swipe } from '../core.js';
+
 export function viewer() {
-  const dialog = document.querySelector('.viewer');
-  const data = document.getElementById('photos');
-  if (!dialog || !data) return;
-  const photos = JSON.parse(data.textContent);
-  const image = dialog.querySelector('img');
-  const caption = dialog.querySelector('figcaption');
-  const base = document.querySelector('source[type="video/mp4"]').getAttribute('src').replace(/video\/.*$/, 'ph/');
+  const dialog = $('.viewer');
+  if (!dialog) return;
+  const image = $('img', dialog);
+  const caption = $('figcaption', dialog);
+  const buttons = new Map($$('[data-view]').map((b) => [b.dataset.view, b]));
+  const ids = [...new Set($$('#photos [data-view]').map((b) => b.dataset.view))];
   let index = 0;
 
+  const url = (i) => `${dialog.dataset.photos}${ids[(i + ids.length) % ids.length]}-1600.avif`;
+  image.addEventListener('error', () => {            // browser without AVIF
+    if (!image.src.endsWith('.jpg')) image.src = `${dialog.dataset.photos.replace('ph/', 'photos/')}${ids[index]}.jpg`;
+  });
   const show = (next) => {
-    index = (next + photos.length) % photos.length;
-    image.src = `${base}${photos[index].id}-1600.webp`;
-    image.alt = photos[index].caption;
-    caption.textContent = `${photos[index].caption} (${index + 1} / ${photos.length})`;
+    index = (next + ids.length) % ids.length;
+    const thumb = $('img', buttons.get(ids[index]));
+    image.src = url(index);
+    image.alt = thumb.alt;
+    image.width = thumb.width && Number(thumb.getAttribute('width'));
+    image.height = Number(thumb.getAttribute('height'));
+    caption.textContent = `${thumb.alt} (${index + 1} / ${ids.length})`;
+    [index + 1, index - 1].forEach((i) => { new Image().src = url(i); });
   };
 
   document.addEventListener('click', (event) => {
     const button = event.target.closest('[data-view]');
     if (!button) return;
-    show(photos.findIndex((p) => p.id === button.dataset.view));
-    dialog.showModal();
+    const open = () => { show(ids.indexOf(button.dataset.view)); dialog.showModal(); };
+    if (!document.startViewTransition || reducedMotion()) { open(); return; }
+    const thumb = $('img', button);
+    thumb.style.viewTransitionName = 'photo';
+    const transition = document.startViewTransition(() => {
+      thumb.style.viewTransitionName = '';
+      open();
+      image.style.viewTransitionName = 'photo';
+    });
+    transition.finished.finally(() => { image.style.viewTransitionName = ''; });
   });
   dialog.addEventListener('click', (event) => {
     const step = event.target.closest('[data-step]');
@@ -31,11 +48,5 @@ export function viewer() {
     if (event.key === 'ArrowLeft') show(index - 1);
     if (event.key === 'ArrowRight') show(index + 1);
   });
-
-  let startX = null;
-  dialog.addEventListener('pointerdown', (event) => { startX = event.clientX; });
-  dialog.addEventListener('pointerup', (event) => {
-    if (startX !== null && Math.abs(event.clientX - startX) > 60) show(index + (event.clientX < startX ? 1 : -1));
-    startX = null;
-  });
+  swipe($('figure', dialog), (direction) => show(index + direction));
 }
